@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Cloud Practitioner (CLF-C02) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-aws-clf">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">AWS · CLF-C02</span>
+      <h1>Cloud Practitioner</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What & Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 4 Domains</a>
+      <a href="#ov-services">Core Services Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details &amp; Logistics</a>
+      <a href="#t-concepts">2 · Cloud Concepts</a>
+      <a href="#c-value" class="lvl2">2.1 Value of the Cloud</a>
+      <a href="#c-waf" class="lvl2">2.2 Well-Architected Framework</a>
+      <a href="#c-migration" class="lvl2">2.3 Migration &amp; the 7 Rs</a>
+      <a href="#c-economics" class="lvl2">2.4 Cloud Economics</a>
+
+      <a href="#t-global">3 · AWS Global Infrastructure</a>
+
+      <a href="#t-d2">4 · Domain 2 — Security and Compliance</a>
+      <a href="#d2-shared" class="lvl2">4.1 Shared Responsibility Model</a>
+      <a href="#d2-iam" class="lvl2">4.2 IAM &amp; Access Management</a>
+      <a href="#d2-org" class="lvl2">4.3 Organizations, SCPs &amp; Compliance</a>
+      <a href="#d2-data" class="lvl2">4.4 Encryption &amp; Data Protection</a>
+      <a href="#d2-detect" class="lvl2">4.5 Detective &amp; Protective Services</a>
+
+      <a href="#t-d3">5 · Domain 3 — Cloud Technology and Services</a>
+      <a href="#d3-compute" class="lvl2">5.1 Compute</a>
+      <a href="#d3-storage" class="lvl2">5.2 Storage</a>
+      <a href="#d3-db" class="lvl2">5.3 Databases</a>
+      <a href="#d3-net" class="lvl2">5.4 Networking</a>
+      <a href="#d3-integ" class="lvl2">5.5 App Integration</a>
+      <a href="#d3-analytics" class="lvl2">5.6 Analytics &amp; ML/AI</a>
+      <a href="#d3-mgmt" class="lvl2">5.7 Management &amp; Dev Tools</a>
+
+      <a href="#t-d4">6 · Domain 4 — Billing, Pricing and Support</a>
+      <a href="#d4-purchase" class="lvl2">6.1 Compute Purchasing Options</a>
+      <a href="#d4-freetier" class="lvl2">6.2 Free Tier &amp; Cost Tools</a>
+      <a href="#d4-billing" class="lvl2">6.3 Billing &amp; Organizations</a>
+      <a href="#d4-support" class="lvl2">6.4 Support Plans</a>
+
+      <a href="#t-ref">7 · Service Reference by Category</a>
+      <a href="#t-decision">8 · Decision Guides &amp; "Which Service?"</a>
+      <a href="#t-materials">9 · Recommended Study Materials</a>
+      <a href="#t-plan">10 · Full Study Plan</a>
+      <a href="#t-tips">11 · Exam-Day Tips &amp; Common Traps</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>AWS Certified Cloud Practitioner</h1>
+      <p><b>Exam code CLF-C02.</b> This single page holds two things: a fast <b>high-level overview</b> to orient you, and a <b>thorough study guide</b> covering every exam domain, the in-scope services, decision tables, and community-recommended study materials. This is AWS's foundational exam, no coding, no architecture design, no troubleshooting. It tests whether you can talk sensibly about the cloud, not whether you can build in it. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>65</b> questions</span>
+      <span class="pill"><b>90</b> minutes</span>
+      <span class="pill"><b>700</b>/1000 to pass</span>
+      <span class="pill"><b>$100</b> USD</span>
+      <span class="pill">Valid <b>3 years</b></span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>AWS Certified Cloud Practitioner</b> validates a broad, non-technical understanding of the AWS Cloud: its value proposition, the shared responsibility model, core services by name and purpose, and how billing and support work. AWS aims it at candidates with <b>up to 6 months</b> of exposure to AWS, and explicitly rules out coding, cloud architecture design, troubleshooting, implementation, and load/performance testing as things you'll be tested on.</p>
+      <p>It is the recommended starting point for anyone new to AWS, including non-technical roles (sales, project management, finance) who need to speak the vocabulary of a cloud team. It is <b>not</b> a prerequisite for any other AWS certification, and it does not disappear from your list of active certs when you later earn an Associate-level one.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> If you already have hands-on AWS experience and are aiming at an engineering role, most people skip straight to <b>Solutions Architect – Associate (SAA-C03)</b>. CLF-C02 pays off most for genuine beginners, or for non-technical staff who need cloud literacy fast.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Exam code</td><td>CLF-C02 (CLF-C01 retired September 2023)</td></tr>
+        <tr><td>Questions</td><td>65 total — <b>50 scored</b> + 15 unscored (pretest, not identified)</td></tr>
+        <tr><td>Question types</td><td>Multiple choice (1 of 4) &amp; multiple response (2+ of 5+)</td></tr>
+        <tr><td>Time</td><td>90 minutes</td></tr>
+        <tr><td>Passing score</td><td>700 out of 100–1000 (scaled, compensatory)</td></tr>
+        <tr><td>Cost</td><td>100 USD</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE test center or online proctored</td></tr>
+        <tr><td>Validity</td><td>3 years</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details &amp; Logistics</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 4 Domains</h2>
+      <p>Four weighted content domains. Domain 3 (services) is the largest single chunk, but Security and Compliance is close behind, and the two together are almost two-thirds of the exam.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">24%</div><div class="nm">Domain 1 — Cloud Concepts</div></div>
+        <div class="db"><div class="pct">30%</div><div class="nm">Domain 2 — Security and Compliance</div></div>
+        <div class="db"><div class="pct">34%</div><div class="nm">Domain 3 — Cloud Technology and Services</div></div>
+        <div class="db"><div class="pct">12%</div><div class="nm">Domain 4 — Billing, Pricing and Support</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>What it tests</th><th>Deep dive</th></tr>
+        <tr><td><b>1 · Cloud Concepts</b> <span class="tag d1">24%</span></td><td>Value proposition of the cloud, Well-Architected Framework pillars, migration strategies and the AWS CAF, cloud economics (fixed vs. variable cost).</td><td><a class="jump" href="#t-concepts">→ §2</a></td></tr>
+        <tr><td><b>2 · Security &amp; Compliance</b> <span class="tag d2">30%</span></td><td>Shared responsibility model, IAM &amp; access management, governance/compliance concepts, security components and resources.</td><td><a class="jump" href="#t-d2">→ §4</a></td></tr>
+        <tr><td><b>3 · Cloud Technology &amp; Services</b> <span class="tag d3">34%</span></td><td>Deploying &amp; operating in the cloud, naming and positioning core compute/storage/database/network services, and choosing services for a given use case.</td><td><a class="jump" href="#t-d3">→ §5</a></td></tr>
+        <tr><td><b>4 · Billing, Pricing &amp; Support</b> <span class="tag d4">12%</span></td><td>Pricing models &amp; compute purchasing options, billing/budget/cost-management tools, AWS Support plans and technical resources.</td><td><a class="jump" href="#t-d4">→ §6</a></td></tr>
+      </table>
+    </section>
+
+    <section id="ov-services">
+      <h2>Core Services Snapshot</h2>
+      <p>You are tested at a <b>"what is it and when would I use it"</b> level, not a configuration level. Master this shortlist first.</p>
+      <div class="grid">
+        <div class="card"><h4>Compute</h4>EC2, Lambda, ECS/EKS/Fargate, Elastic Beanstalk, Lightsail. <a class="jump" href="#d3-compute">→ details</a></div>
+        <div class="card"><h4>Storage</h4>S3 (+ storage classes), EBS, EFS, FSx, Storage Gateway, Snow Family. <a class="jump" href="#d3-storage">→ details</a></div>
+        <div class="card"><h4>Database</h4>RDS, Aurora, DynamoDB, Redshift, ElastiCache, Neptune, DocumentDB. <a class="jump" href="#d3-db">→ details</a></div>
+        <div class="card"><h4>Networking</h4>VPC, subnets, security groups vs. NACLs, Route 53, CloudFront, Direct Connect, VPN, Global Accelerator. <a class="jump" href="#d3-net">→ details</a></div>
+        <div class="card"><h4>Security &amp; Identity</h4>IAM, Organizations/SCPs, KMS, Shield, WAF, GuardDuty, Inspector, Macie, Config, CloudTrail. <a class="jump" href="#t-d2">→ details</a></div>
+        <div class="card"><h4>Billing &amp; Support</h4>Free Tier, Cost Explorer, Budgets, Cost and Usage Report, the five Support tiers. <a class="jump" href="#t-d4">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-ref">→ Full in-scope service reference by category (§7)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials <span class="kbd">(community consensus)</span></h2>
+      <p>Synthesized from r/AWSCertifications write-ups and the AWS Certification catalog. This is a foundational exam, so the winning formula is short: <b>one beginner-friendly video course + one practice-exam bank + the free official practice questions</b>.</p>
+      <div class="consensus"><b>The consensus stack:</b> <b>Stephané Maarek</b> (Udemy) or <b>Andrew Brown</b> (ExamPro, free on freeCodeCamp) for the main course → drill <b>Tutorials Dojo / Jon Bonso</b> practice exams → finish with the <b>AWS Skill Builder</b> free official practice question set. No need for hands-on labs at this level, though a little poking around the console never hurts.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources, alternatives &amp; frequencies (§9)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>Because the exam is foundational and non-technical, most people with some general IT background need <b>2 to 4 weeks part-time</b>, not the 6 weeks a technical Associate exam needs. Complete beginners should take the longer end.</p>
+      <ol>
+        <li><b>Week 1:</b> Watch a full beginner video course. After each section, <b>close the notes and recall it out loud</b>; make flashcards for service names and their one-line purpose.</li>
+        <li><b>Week 2:</b> Deep-dive Security &amp; Compliance and Cloud Concepts, the two most conceptually dense domains. Memorize the shared responsibility model and the Well-Architected pillars until you can explain both from memory.</li>
+        <li><b>Week 3:</b> Practice exams in <i>review mode</i>. Study every wrong answer's explanation and turn misses into flashcards. Repeat until <b>consistent 80%+</b>.</li>
+        <li><b>Final days:</b> Free AWS official practice questions, skim the Cram Jam, <b>sleep well</b>. Don't cram new material the night before.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed retention-based plan (§10)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§11)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details &amp; Logistics</h2>
+      <p>The CLF-C02 exam guide says it validates a candidate's overall knowledge of the AWS Cloud, "independent of a specific job role." Concretely, AWS says it validates your ability to:</p>
+      <ul>
+        <li>Explain the value of the AWS Cloud.</li>
+        <li>Understand and explain the AWS shared responsibility model.</li>
+        <li>Understand the AWS Well-Architected Framework.</li>
+        <li>Understand security best practices.</li>
+        <li>Understand AWS Cloud costs, economics, and billing practices.</li>
+        <li>Describe and position the core AWS services, including compute, network, database, and storage services.</li>
+        <li>Identify AWS services for common use cases.</li>
+      </ul>
+      <p>AWS is explicit that <b>coding, cloud architecture design, troubleshooting, implementation, and load/performance testing</b> are out of scope for this exam.</p>
+      <h3>Scoring mechanics</h3>
+      <ul>
+        <li><b>65 questions, only 50 are scored.</b> The other 15 are unscored "pretest" items AWS is trialing, they are not marked, so treat every question as if it counts.</li>
+        <li><b>Scaled score 100–1000, pass at 700.</b> It is <b>compensatory</b>: you do not need to pass each domain individually, only the overall exam.</li>
+        <li><b>No penalty for guessing</b>, never leave a question blank. Unanswered = incorrect.</li>
+        <li>Question formats: <b>multiple choice</b> (1 correct + 3 distractors) and <b>multiple response</b> (select 2+ from 5+). Distractors are deliberately plausible.</li>
+      </ul>
+      <h3>Target candidate</h3>
+      <p>Up to <b>6 months of exposure</b> to AWS Cloud design, implementation, and/or operations, in any role. The candidate might be early in an AWS cloud career, or might simply work alongside people who are.</p>
+      <h3>Logistics</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>Price</td><td>100 USD (plus local taxes / FX).</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE testing center, or online proctored from home (quiet private room, webcam, ID check).</td></tr>
+        <tr><td>Recertification</td><td>Valid 3 years. Recertify by re-passing the current exam.</td></tr>
+        <tr><td>Prerequisites</td><td>None. No other AWS certification is required before or after this one.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 CLOUD CONCEPTS ---------- -->
+    <section id="t-concepts">
+      <h2>2 · Domain 1 — Cloud Concepts <span class="tag d1">24%</span></h2>
+      <p>The official task statements: <b>(1.1)</b> define the benefits of the AWS Cloud, <b>(1.2)</b> identify design principles of the AWS Cloud, <b>(1.3)</b> understand the benefits of and strategies for migration to the AWS Cloud, and <b>(1.4)</b> understand concepts of cloud economics.</p>
+
+      <h3 id="c-value">2.1 · Value of the Cloud</h3>
+      <p>The <b>six advantages of cloud computing</b> AWS teaches, and the exam loves to test each one by name:</p>
+      <ol>
+        <li><b>Trade capital expense for variable expense.</b> Pay for compute as you consume it, instead of investing in data centers before you know demand.</li>
+        <li><b>Benefit from massive economies of scale.</b> Aggregate usage from hundreds of thousands of customers gives AWS lower pay-as-you-go prices than you'd get alone.</li>
+        <li><b>Stop guessing capacity.</b> Scale up or down as needed instead of provisioning for a peak that may never arrive.</li>
+        <li><b>Increase speed and agility.</b> New resources are available in minutes, not weeks, lowering the cost of experimentation.</li>
+        <li><b>Stop spending money running and maintaining data centers.</b> Focus on projects that differentiate your business, not on racking servers.</li>
+        <li><b>Go global in minutes.</b> Deploy in multiple AWS Regions worldwide with a few clicks, for low latency and a better customer experience.</li>
+      </ol>
+      <div class="callout note"><span class="lbl">Global infrastructure benefits</span> The exam also tests <b>speed of deployment</b> and <b>global reach</b> as infrastructure benefits, and expects you to connect <b>high availability, elasticity, and agility</b> back to these six advantages, not treat them as a separate list.</div>
+
+      <h3 id="c-waf">2.2 · The AWS Well-Architected Framework</h3>
+      <p>The Framework's six pillars are a recurring source of "which pillar does this describe?" questions. You need to recognize each pillar's core idea, not design against it.</p>
+      <table>
+        <tr><th>Pillar</th><th>Core idea</th></tr>
+        <tr><td><b>Operational Excellence</b></td><td>Run and monitor systems to deliver business value, and continually improve processes and procedures.</td></tr>
+        <tr><td><b>Security</b></td><td>Protect data, systems, and assets while delivering business value through risk assessments and mitigation strategies.</td></tr>
+        <tr><td><b>Reliability</b></td><td>Recover from failure, dynamically acquire resources, and mitigate disruptions such as misconfigurations or transient network issues.</td></tr>
+        <tr><td><b>Performance Efficiency</b></td><td>Use computing resources efficiently and maintain that efficiency as demand changes and technology evolves.</td></tr>
+        <tr><td><b>Cost Optimization</b></td><td>Run systems to deliver business value at the lowest price point, avoiding unnecessary spend.</td></tr>
+        <tr><td><b>Sustainability</b></td><td>Minimize the environmental impacts of running cloud workloads.</td></tr>
+      </table>
+      <div class="callout"><span class="lbl orange">Shared Responsibility Model, seen from Domain 1</span> This model belongs to Security &amp; Compliance (see <a class="jump" href="#d2-shared">§4.1</a> for the full treatment), but Domain 1 questions frequently frame it as evidence of the <b>Security pillar</b> in action, so expect it to reappear here too.</div>
+
+      <h3 id="c-migration">2.3 · Migration &amp; the 7 Rs</h3>
+      <p>The <b>AWS Cloud Adoption Framework (AWS CAF)</b> organizes the guidance and best practices for a cloud journey into six perspectives: Business, People, Governance, Platform, Security, and Operations. The exam expects you to connect adoption to outcomes: <b>reduced business risk, improved ESG performance, increased revenue, and increased operational efficiency.</b></p>
+      <p>Migration strategy questions usually boil down to picking the right one of the classic <b>7 Rs</b>:</p>
+      <table>
+        <tr><th>Strategy</th><th>Meaning</th></tr>
+        <tr><td><b>Rehost</b> ("lift and shift")</td><td>Move as-is to EC2, fastest, no code changes.</td></tr>
+        <tr><td><b>Replatform</b> ("lift, tinker and shift")</td><td>Minor optimizations, e.g. self-managed MySQL to RDS.</td></tr>
+        <tr><td><b>Repurchase</b></td><td>Move to a SaaS product instead of maintaining the app.</td></tr>
+        <tr><td><b>Refactor / Re-architect</b></td><td>Redesign cloud-native (microservices/serverless), most effort, most long-term benefit.</td></tr>
+        <tr><td><b>Relocate</b></td><td>Move at the hypervisor level (VMware Cloud on AWS), no changes to the app.</td></tr>
+        <tr><td><b>Retain</b></td><td>Keep the workload on-premises for now.</td></tr>
+        <tr><td><b>Retire</b></td><td>Decommission the workload entirely.</td></tr>
+      </table>
+      <p>Database migrations get a specific mention in the exam guide: know that <b>AWS Database Migration Service (DMS)</b> replicates a live source database to a target with minimal downtime, and the <b>AWS Schema Conversion Tool (SCT)</b> converts schemas between database engines when the target isn't the same engine as the source.</p>
+
+      <h3 id="c-economics">2.4 · Cloud Economics</h3>
+      <ul>
+        <li><b>CapEx vs. OpEx.</b> On-premises data centers are <b>capital expenditure</b>: large upfront spend on hardware that depreciates over years. The cloud converts that into <b>operational expenditure</b>: pay-as-you-go spend that scales with actual use.</li>
+        <li><b>On-premises costs</b> the exam wants you to recognize include hardware purchase, facilities, power and cooling, physical security, and staff to rack and maintain it, all sunk cost whether or not the capacity is used.</li>
+        <li><b>Licensing strategies:</b> <b>Bring Your Own License (BYOL)</b> lets you reuse existing software licenses on AWS; some AMIs and RDS engines instead bundle an <b>included license</b> into the hourly price. Choosing wrong can double your software cost.</li>
+        <li><b>Rightsizing:</b> matching instance types and sizes to actual workload requirements, a core lever for controlling cost that appears throughout Domain 4 as well.</li>
+        <li><b>Automation</b> reduces the labor cost and error rate of operating infrastructure, freeing staff time for higher-value work, one of the concrete benefits the exam expects you to be able to name.</li>
+        <li><b>Economies of scale:</b> AWS's massive aggregate purchasing power lowers unit costs, and AWS has a history of <b>passing savings on to customers</b> through price reductions over time.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 3 GLOBAL INFRA ---------- -->
+    <section id="t-global">
+      <h2>3 · AWS Global Infrastructure</h2>
+      <ul>
+        <li><b>Region</b> — a physical geographic area (e.g. <code>us-east-1</code>). Isolated from other Regions; you pick a Region for latency, compliance/data residency, cost, and service availability.</li>
+        <li><b>Availability Zone (AZ)</b> — one or more discrete data centers in a Region, with independent power/cooling/networking, connected by low-latency links. Every Region has multiple AZs.</li>
+        <li><b>Edge Locations / Points of Presence</b> — hundreds of sites used by CloudFront and Route 53 to cache content and resolve DNS closer to end users, for lower latency.</li>
+        <li><b>Local Zones</b> — infrastructure placed closer to large population centers for single-digit-millisecond latency, an extension of a parent Region.</li>
+        <li><b>AWS Wavelength</b> — embeds AWS compute and storage inside telecom providers' 5G networks, for ultra-low-latency mobile applications.</li>
+        <li><b>AWS Outposts</b> — a fully managed rack of AWS hardware installed in your own data center, for workloads that need to run on-premises but still use AWS services and APIs.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Why Region choice matters</span> The four factors the exam expects: <b>latency</b> (be near your users), <b>cost</b> (prices vary by Region), <b>compliance</b> (data residency laws), and <b>service availability</b> (not every service launches everywhere on day one).</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 2 ================= -->
+    <section id="t-d2">
+      <h2>4 · Domain 2 — Security and Compliance <span class="tag d2">30%</span></h2>
+      <p>The second-largest domain, and arguably the most-tested single concept on the whole exam lives here: the shared responsibility model. Four official task statements: <b>(2.1)</b> understand the shared responsibility model, <b>(2.2)</b> understand AWS Cloud security, governance, and compliance concepts, <b>(2.3)</b> identify AWS access management capabilities, and <b>(2.4)</b> identify components and resources for security.</p>
+
+      <h3 id="d2-shared">4.1 · Shared Responsibility Model</h3>
+      <p>This is <b>the single most-tested concept on the exam</b>. Expect it in Domain 1 (as a Well-Architected example), Domain 2 (directly), and scattered through Domain 3 scenario questions.</p>
+      <div class="callout"><span class="lbl orange">The rule</span> AWS is responsible for security <b>OF</b> the cloud: the global infrastructure, hardware, and the software that runs managed services. The customer is responsible for security <b>IN</b> the cloud: their data, IAM configuration, OS patching where they control the OS, network/firewall configuration, and encryption choices.</div>
+      <ul>
+        <li><b>The line shifts by service.</b> On <b>EC2</b> (infrastructure as a service) you patch the guest OS, manage the firewall (security groups), and configure encryption. On <b>RDS</b> (a managed service) AWS patches the database engine, but you still manage access, backups retention choices, and data. On <b>Lambda</b> (serverless / platform as a service) AWS manages everything below your function code, you own your code and your IAM permissions.</li>
+        <li><b>Always AWS's job:</b> physical data center security, hardware maintenance, host OS patching for managed services, network infrastructure, virtualization infrastructure.</li>
+        <li><b>Always the customer's job, regardless of service:</b> data classification, IAM users/roles/policies, client-side encryption, and network traffic protection choices they control.</li>
+        <li><b>A useful way to remember it:</b> the more "managed" the service (EC2 → RDS → Lambda/S3), the more responsibility shifts to AWS, but data and access control are never AWS's job.</li>
+      </ul>
+
+      <h3 id="d2-iam">4.2 · IAM &amp; Access Management</h3>
+      <p><b>IAM (Identity and Access Management)</b> controls <i>who</i> can do <i>what</i> to <i>which</i> resource. It is global and free.</p>
+      <ul>
+        <li><b>Users</b> — long-term identities for a person or application. <b>Groups</b> — collections of users; attach policies to groups rather than individual users.</li>
+        <li><b>Roles</b> — temporary credentials assumed by a trusted principal (EC2, Lambda, another account, a federated user). Roles are the recommended way to grant an application permissions, never hard-code long-lived access keys.</li>
+        <li><b>Policies</b> — documents that grant or deny permissions. <b>Managed policies</b> (AWS-provided or customer-authored, reusable) versus <b>custom (inline) policies</b> attached to a single identity. Always apply the <b>principle of least privilege</b>: grant only what's needed.</li>
+        <li><b>Root user protection.</b> The root account is created with the AWS account and has unrestricted access. Best practice: <b>enable MFA on root</b>, do not use it for daily work, and lock away or delete its access keys. A short list of tasks (like closing the account or changing the support plan) can <b>only</b> be done by root.</li>
+        <li><b>Multi-factor authentication (MFA)</b> — an extra verification factor beyond a password, strongly recommended for every user and mandatory in practice for root.</li>
+        <li><b>IAM Identity Center</b> (formerly AWS SSO) — centralized workforce sign-on across many AWS accounts and business applications.</li>
+        <li><b>Federated identity</b> — letting users authenticate with an existing identity provider (corporate directory, social login) instead of creating a new IAM user, useful when you don't want to manage a new set of credentials.</li>
+        <li><b>Credential storage</b> — <b>AWS Secrets Manager</b> and <b>AWS Systems Manager Parameter Store</b> both securely store secrets like database credentials or API keys, instead of embedding them in code.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Common trap</span> "An application on EC2 needs to call S3" → attach an <b>IAM role</b> to the instance, never hard-code access keys into the application. "The root account password was compromised" → the fix is <b>MFA on root</b> and rotating credentials, not creating a new account.</div>
+
+      <h3 id="d2-org">4.3 · Organizations, SCPs &amp; Compliance</h3>
+      <table>
+        <tr><th>Service / concept</th><th>Purpose</th></tr>
+        <tr><td><b>AWS Organizations</b></td><td>Central management of many AWS accounts, with <b>consolidated billing</b> and accounts organized into <b>Organizational Units (OUs)</b>.</td></tr>
+        <tr><td><b>Service Control Policies (SCPs)</b></td><td>Org-wide guardrails that set the <b>maximum</b> permissions available in member accounts. They do not grant access on their own, they cap what IAM can allow.</td></tr>
+        <tr><td><b>AWS Artifact</b></td><td>Self-service portal for AWS compliance reports (SOC, PCI, ISO) and for reviewing and accepting agreements like the Business Associate Addendum.</td></tr>
+        <tr><td><b>AWS Config</b></td><td>Records resource configuration over time and evaluates it against rules, the go-to answer for "what changed" or "is this compliant."</td></tr>
+        <tr><td><b>AWS CloudTrail</b></td><td>Logs every API call made in an account: who did what, when, and from where, the go-to answer for "who made this change."</td></tr>
+        <tr><td><b>Amazon CloudWatch</b></td><td>Monitoring: metrics, logs, and alarms on resource and application health and performance.</td></tr>
+      </table>
+      <p>Compliance requirements <b>vary by geography and by industry</b> (for example, healthcare or government workloads have stricter requirements than a typical web app), and they also vary <b>among AWS services</b>, a service being covered by a given compliance program does not automatically make every workload built on it compliant.</p>
+
+      <h3 id="d2-data">4.4 · Encryption &amp; Data Protection</h3>
+      <ul>
+        <li><b>Encryption at rest</b> protects stored data; <b>encryption in transit</b> protects data moving across a network (typically via TLS/HTTPS). The exam wants you to recognize both terms and know that most AWS storage services support encryption at rest with a checkbox or a default.</li>
+        <li><b>AWS KMS (Key Management Service)</b> — managed encryption keys used across services like S3, EBS, and RDS.</li>
+        <li><b>AWS CloudHSM</b> — dedicated, single-tenant hardware security modules for workloads with strict regulatory key-management requirements.</li>
+        <li><b>Amazon Macie</b> — uses machine learning to discover and protect sensitive data (like PII) stored in S3.</li>
+      </ul>
+
+      <h3 id="d2-detect">4.5 · Detective &amp; Protective Services</h3>
+      <p>You need name recognition and a one-line purpose for each of these, not configuration detail.</p>
+      <table>
+        <tr><th>Service</th><th>Purpose</th></tr>
+        <tr><td><b>AWS Shield</b></td><td>Managed DDoS protection. Standard is free and automatic; Advanced adds enhanced protection and cost protection for large attacks.</td></tr>
+        <tr><td><b>AWS WAF</b></td><td>Web application firewall, filters malicious HTTP/HTTPS traffic (SQL injection, cross-site scripting) before it reaches your app.</td></tr>
+        <tr><td><b>AWS Firewall Manager</b></td><td>Centrally configures and manages WAF rules, Shield Advanced, and security groups across many accounts.</td></tr>
+        <tr><td><b>Amazon GuardDuty</b></td><td>Intelligent threat detection, continuously analyzes account and network activity for malicious behavior.</td></tr>
+        <tr><td><b>Amazon Inspector</b></td><td>Automated vulnerability scanning for EC2 instances and container images.</td></tr>
+        <tr><td><b>Amazon Detective</b></td><td>Investigates and visualizes the root cause of security findings, often paired with GuardDuty.</td></tr>
+        <tr><td><b>AWS Security Hub</b></td><td>Aggregates and prioritizes security findings from GuardDuty, Inspector, Macie, and other tools into one dashboard.</td></tr>
+        <tr><td><b>AWS Trusted Advisor</b></td><td>Automated checks across cost optimization, performance, security, fault tolerance, and service limits, with recommendations.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Where to find security information</span> The exam names specific resources: the <b>AWS Knowledge Center</b>, the <b>AWS Security Center</b>, and the <b>AWS Security Blog</b>. AWS Marketplace also offers <b>third-party security products</b> if a customer needs a tool AWS doesn't natively provide.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 3 ================= -->
+    <section id="t-d3">
+      <h2>5 · Domain 3 — Cloud Technology and Services <span class="tag d3">34%</span></h2>
+      <p>The largest domain by weight, and the broadest in scope: it wants you to be able to <b>describe and position</b> AWS's core services and <b>identify which service fits a given use case</b>, at a name-recognition level rather than a configuration level.</p>
+
+      <h3 id="d3-compute">5.1 · Compute</h3>
+      <table>
+        <tr><th>Service</th><th>What it is</th></tr>
+        <tr><td><b>Amazon EC2</b></td><td>Resizable virtual servers, the fundamental building block of AWS compute. You choose the instance family, size, and OS.</td></tr>
+        <tr><td><b>AWS Lambda</b></td><td>Serverless functions, run code without provisioning or managing servers, billed per invocation and duration.</td></tr>
+        <tr><td><b>Amazon ECS / EKS</b></td><td>Managed container orchestration, ECS uses AWS's own orchestrator, EKS uses managed Kubernetes.</td></tr>
+        <tr><td><b>AWS Fargate</b></td><td>Serverless compute engine for containers, run ECS or EKS tasks without managing the underlying EC2 instances.</td></tr>
+        <tr><td><b>AWS Elastic Beanstalk</b></td><td>Platform as a service, upload code and Beanstalk handles provisioning, load balancing, and scaling automatically.</td></tr>
+        <tr><td><b>Amazon Lightsail</b></td><td>Simplified virtual private servers with a predictable flat monthly price, aimed at simple websites and small applications.</td></tr>
+      </table>
+
+      <h3 id="d3-storage">5.2 · Storage</h3>
+      <table>
+        <tr><th>Service</th><th>What it is</th></tr>
+        <tr><td><b>Amazon S3</b></td><td>Object storage, virtually unlimited scale, the default answer for static assets, backups, and data lakes.</td></tr>
+        <tr><td>S3 storage classes</td><td>Standard (frequent access) → Standard-IA / One Zone-IA (infrequent access) → Intelligent-Tiering (unknown pattern, auto-moves data) → Glacier Instant/Flexible/Deep Archive (archival, increasingly cheap and slow to retrieve).</td></tr>
+        <tr><td><b>Amazon EBS</b></td><td>Block storage volumes attached to a single EC2 instance, like a virtual hard drive.</td></tr>
+        <tr><td><b>Amazon EFS</b></td><td>Managed, shared network file system (NFS), mountable by many EC2 instances at once.</td></tr>
+        <tr><td><b>Amazon FSx</b></td><td>Managed third-party file systems: FSx for Windows File Server (SMB) and FSx for Lustre (high-performance computing).</td></tr>
+        <tr><td><b>AWS Storage Gateway</b></td><td>Hybrid storage, connects on-premises applications to AWS storage (S3, Glacier) via a local appliance.</td></tr>
+        <tr><td><b>AWS Snow Family</b></td><td>Physical devices (Snowcone, Snowball Edge, Snowmobile) for moving very large datasets when network transfer is too slow or too expensive.</td></tr>
+      </table>
+
+      <h3 id="d3-db">5.3 · Databases</h3>
+      <table>
+        <tr><th>Service</th><th>What it is</th></tr>
+        <tr><td><b>Amazon RDS</b></td><td>Managed relational database, supports common engines (MySQL, PostgreSQL, MariaDB, Oracle, SQL Server).</td></tr>
+        <tr><td><b>Amazon Aurora</b></td><td>AWS's own MySQL/PostgreSQL-compatible relational database, built for higher performance and availability than stock RDS engines.</td></tr>
+        <tr><td><b>Amazon DynamoDB</b></td><td>Serverless key-value/document NoSQL database, single-digit-millisecond performance at any scale.</td></tr>
+        <tr><td><b>Amazon Redshift</b></td><td>Managed data warehouse for large-scale analytics (OLAP), not for everyday transactional workloads.</td></tr>
+        <tr><td><b>Amazon ElastiCache</b></td><td>Managed in-memory caching (Redis or Memcached), used to speed up read-heavy workloads.</td></tr>
+        <tr><td><b>Amazon Neptune</b></td><td>Managed graph database, for highly connected data like social networks or recommendation engines.</td></tr>
+        <tr><td><b>Amazon DocumentDB</b></td><td>Managed MongoDB-compatible document database.</td></tr>
+      </table>
+
+      <h3 id="d3-net">5.4 · Networking</h3>
+      <ul>
+        <li><b>Amazon VPC</b> — an isolated virtual network you control, with <b>subnets</b> (a slice of a VPC in one AZ) split into <b>public</b> (route to an internet gateway) and <b>private</b> (no direct internet route).</li>
+        <li><b>Security groups vs. NACLs.</b> A <b>security group</b> is a stateful firewall attached to an instance, allow rules only. A <b>network ACL (NACL)</b> is a stateless firewall attached to a subnet, supports both allow and deny rules.</li>
+        <li><b>Amazon Route 53</b> — managed DNS, translates domain names to IP addresses, also supports health checks and traffic routing policies.</li>
+        <li><b>Amazon CloudFront</b> — content delivery network (CDN), caches content at edge locations for lower latency and to reduce load on the origin.</li>
+        <li><b>AWS Direct Connect</b> — a dedicated private network connection from an on-premises location to AWS, more consistent and often faster than the public internet.</li>
+        <li><b>AWS Site-to-Site VPN</b> — an encrypted tunnel over the public internet connecting an on-premises network to a VPC, quicker to set up than Direct Connect but less consistent in performance.</li>
+        <li><b>AWS Global Accelerator</b> — uses the AWS global network to route traffic to the optimal endpoint, improving performance for global users.</li>
+      </ul>
+
+      <h3 id="d3-integ">5.5 · Application Integration</h3>
+      <table>
+        <tr><th>Service</th><th>What it is</th></tr>
+        <tr><td><b>Amazon SQS</b></td><td>Managed message queue, decouples application components so one can fail or scale independently of another.</td></tr>
+        <tr><td><b>Amazon SNS</b></td><td>Managed pub/sub notification service, fans a single message out to many subscribers.</td></tr>
+        <tr><td><b>Amazon EventBridge</b></td><td>Serverless event bus, routes events between AWS services, SaaS applications, and your own applications based on rules.</td></tr>
+        <tr><td><b>AWS Step Functions</b></td><td>Visual workflow orchestration, coordinates multiple AWS services (often Lambda functions) into a single business process.</td></tr>
+      </table>
+
+      <h3 id="d3-analytics">5.6 · Analytics &amp; ML/AI</h3>
+      <p>Name-recognition level only. The exam wants you to match a service to a use case, not explain how it works internally.</p>
+      <table>
+        <tr><th>Service</th><th>What it does</th></tr>
+        <tr><td><b>Amazon Athena</b></td><td>Serverless SQL queries directly against data in S3.</td></tr>
+        <tr><td><b>Amazon Kinesis</b></td><td>Real-time streaming data ingestion and processing.</td></tr>
+        <tr><td><b>AWS Glue</b></td><td>Serverless ETL (extract, transform, load) and data cataloging.</td></tr>
+        <tr><td><b>Amazon EMR</b></td><td>Managed big-data processing (Hadoop, Spark) at large scale.</td></tr>
+        <tr><td><b>Amazon QuickSight</b></td><td>Business intelligence dashboards and visualizations.</td></tr>
+        <tr><td><b>Amazon SageMaker</b></td><td>Build, train, and deploy machine learning models.</td></tr>
+        <tr><td><b>Amazon Rekognition</b></td><td>Image and video analysis (object/face detection).</td></tr>
+        <tr><td><b>Amazon Comprehend</b></td><td>Natural language processing, extracts insights and sentiment from text.</td></tr>
+        <tr><td><b>Amazon Lex / Polly / Transcribe</b></td><td>Conversational chatbots (Lex), text-to-speech (Polly), speech-to-text (Transcribe).</td></tr>
+      </table>
+
+      <h3 id="d3-mgmt">5.7 · Management &amp; Dev Tools</h3>
+      <table>
+        <tr><th>Service</th><th>What it does</th></tr>
+        <tr><td><b>Amazon CloudWatch</b></td><td>Metrics, logs, dashboards, and alarms for monitoring AWS resources and applications.</td></tr>
+        <tr><td><b>AWS CloudFormation</b></td><td>Infrastructure as code, define AWS resources in a template and deploy them repeatably.</td></tr>
+        <tr><td><b>AWS Systems Manager</b></td><td>Operational hub for patching, running commands, and storing configuration/secrets (Parameter Store) across your fleet.</td></tr>
+        <tr><td><b>AWS Trusted Advisor</b></td><td>Automated best-practice checks across cost, performance, security, fault tolerance, and limits.</td></tr>
+        <tr><td><b>AWS Health Dashboard / Health API</b></td><td>Personalized visibility into AWS service health and events affecting your account's resources.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 4 ================= -->
+    <section id="t-d4">
+      <h2>6 · Domain 4 — Billing, Pricing and Support <span class="tag d4">12%</span></h2>
+      <p>The smallest domain by weight, but still worth roughly 8 questions, and it rewards memorizing a few tables cold. Three official task statements: <b>(4.1)</b> compare AWS pricing models, <b>(4.2)</b> understand resources for billing, budget, and cost management, and <b>(4.3)</b> identify AWS technical resources and AWS Support options.</p>
+
+      <h3 id="d4-purchase">6.1 · Compute Purchasing Options</h3>
+      <table>
+        <tr><th>Option</th><th>Best for</th></tr>
+        <tr><td><b>On-Demand</b></td><td>Pay by the second/hour, no commitment. Best for short-term, unpredictable workloads that can't be interrupted.</td></tr>
+        <tr><td><b>Reserved Instances (RI)</b></td><td>1 or 3-year commitment to a specific instance type/Region for a significant discount vs. On-Demand. Best for steady-state, predictable usage.</td></tr>
+        <tr><td><b>Savings Plans</b></td><td>1 or 3-year commitment to a consistent amount of compute spend (in $/hour), more flexible than RIs across instance family and Region.</td></tr>
+        <tr><td><b>Spot Instances</b></td><td>Bid on spare EC2 capacity for up to ~90% off On-Demand, but AWS can reclaim it with short notice. Best for fault-tolerant, interruption-tolerant, flexible workloads.</td></tr>
+        <tr><td><b>Dedicated Hosts</b></td><td>A physical server dedicated to your use, useful for licensing that's tied to physical cores/sockets or strict compliance needs.</td></tr>
+        <tr><td><b>Dedicated Instances</b></td><td>Instances that run on hardware dedicated to a single customer, but without the visibility/control of a full Dedicated Host.</td></tr>
+        <tr><td><b>Capacity Reservations</b></td><td>Reserve capacity in a specific AZ for any duration, with no long-term commitment (can be combined with Savings Plans/RIs for a discount).</td></tr>
+      </table>
+      <ul>
+        <li><b>Reserved Instance flexibility:</b> Standard RIs can change AZ, instance size (within the same family), and networking type; Convertible RIs can additionally change instance family, in exchange for a smaller discount than Standard.</li>
+        <li><b>RIs in AWS Organizations</b> are, by default, shared across all accounts in the organization, so an unused reservation in one account can still apply to usage in another.</li>
+        <li><b>Data transfer costs</b> generally follow one rule: transfer <b>into</b> AWS is free; transfer <b>out</b> to the internet is billed and is usually the largest "surprise" line item; transfer <b>between Regions</b> costs more than transfer <b>within the same Region</b>, and transfer within the same AZ is often free or cheapest.</li>
+      </ul>
+
+      <h3 id="d4-freetier">6.2 · Free Tier &amp; Cost Tools</h3>
+      <p>The AWS Free Tier actually has <b>three distinct flavors</b>, a detail the exam likes to probe:</p>
+      <table>
+        <tr><th>Flavor</th><th>How it works</th></tr>
+        <tr><td><b>Always Free</b></td><td>Certain usage limits never expire for the life of the account (e.g. a small amount of Lambda invocations every month).</td></tr>
+        <tr><td><b>12 Months Free</b></td><td>Free up to specified limits for 12 months starting from account creation (e.g. a small EC2 instance, S3 storage).</td></tr>
+        <tr><td><b>Trials</b></td><td>Short-term free trials that start when you first activate a particular service, independent of account age.</td></tr>
+      </table>
+      <table>
+        <tr><th>Tool</th><th>Purpose</th></tr>
+        <tr><td><b>AWS Cost Explorer</b></td><td>Visualize, understand, and forecast historical spending trends.</td></tr>
+        <tr><td><b>AWS Budgets</b></td><td>Set custom cost or usage thresholds and get alerted when you exceed or are forecast to exceed them.</td></tr>
+        <tr><td><b>AWS Cost and Usage Report (CUR)</b></td><td>The most comprehensive, granular billing dataset AWS offers, used for detailed analysis or feeding a BI tool.</td></tr>
+        <tr><td><b>AWS Pricing Calculator</b></td><td>Estimate the cost of AWS services before you build, for planning and quoting.</td></tr>
+        <tr><td><b>Cost allocation tags</b></td><td>Tag resources by team/project/environment to break down cost in billing reports.</td></tr>
+      </table>
+
+      <h3 id="d4-billing">6.3 · Billing &amp; Organizations</h3>
+      <ul>
+        <li><b>AWS Organizations consolidated billing</b> combines usage across all accounts in an organization into a single bill, and lets volume discounts and Reserved Instance/Savings Plan benefits be shared across the accounts that can use them.</li>
+        <li><b>AWS Billing Conductor</b> lets a reseller or a large organization re-bill or re-price usage for internal chargeback, useful to know by name even without configuration detail.</li>
+      </ul>
+
+      <h3 id="d4-support">6.4 · Support Plans</h3>
+      <p>Know this table cold, it is one of the most reliably tested tables on the exam.</p>
+      <table>
+        <tr><th>Plan</th><th>Response time (production down)</th><th>Key inclusions</th></tr>
+        <tr><td><b>Basic</b></td><td>N/A, self-service only</td><td>Free for all accounts. Access to documentation, whitepapers, support forums, and a subset of Trusted Advisor checks.</td></tr>
+        <tr><td><b>Developer</b></td><td>&lt; 24 hours (general guidance) / &lt; 12 hours (system impaired)</td><td>Business-hours email access to Cloud Support Associates. One primary contact. Aimed at testing/early development.</td></tr>
+        <tr><td><b>Business</b></td><td>&lt; 1 hour</td><td>24/7 phone/chat/email support, full set of Trusted Advisor checks, access to the AWS Support API. Aimed at production workloads.</td></tr>
+        <tr><td><b>Enterprise On-Ramp</b></td><td>&lt; 30 minutes</td><td>A subset of Enterprise features: a pool of Technical Account Managers (TAM), concierge support team, proactive guidance for a smaller organization.</td></tr>
+        <tr><td><b>Enterprise</b></td><td>&lt; 15 minutes</td><td>A dedicated <b>Technical Account Manager (TAM)</b>, Concierge Support team, and access to well-architected reviews and operations reviews. Aimed at business- and mission-critical workloads.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Heads-up</span> AWS is retiring <b>Enterprise On-Ramp</b> on 1 January 2027 and migrating those customers to Enterprise Support. It is still listed in the CLF-C02 exam guide, so answer the exam as written, but expect it to disappear from a future exam version.</div>
+      <ul>
+        <li><b>Trusted Advisor coverage scales with plan.</b> Basic and Developer get a limited set of core checks (mostly security). Business, Enterprise On-Ramp, and Enterprise get the <b>full check set</b> across cost optimization, performance, security, fault tolerance, and service limits.</li>
+        <li><b>A dedicated TAM</b> is only available on Business-critical tiers, effectively Enterprise (and, in a lighter form, Enterprise On-Ramp), not on Basic, Developer, or Business.</li>
+        <li><b>AWS Partner Network (APN)</b> includes independent software vendors (ISVs) and systems integrators (SIs). Benefits of being a partner include partner training and certification, partner events, and partner volume discounts. <b>AWS Marketplace</b> is where customers find and deploy partner and third-party software, including for cost management and governance/entitlement use cases.</li>
+        <li><b>Technical resources</b> the exam names: <b>AWS Prescriptive Guidance</b>, the <b>AWS Knowledge Center</b>, and <b>AWS re:Post</b> (the community Q&amp;A forum). For professional help beyond self-service, AWS offers <b>AWS Professional Services</b> and access to AWS Solutions Architects.</li>
+        <li><b>AWS Trust and Safety team</b> is the correct answer for "report abuse of AWS resources" (e.g. spam or malware hosted on AWS), distinct from Support.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 7 SERVICE REFERENCE ================= -->
+    <section id="t-ref">
+      <h2>7 · Service Reference by Category</h2>
+      <p>The in-scope service list for CLF-C02, at the shallow depth this exam actually tests. Focus first on the <span class="star">★</span> heavy-hitters.</p>
+      <div class="two-col">
+        <div class="card"><h4>Compute</h4>EC2 <span class="star">★</span>, Lambda <span class="star">★</span>, ECS, EKS, Fargate, Elastic Beanstalk, Lightsail, Outposts, Wavelength, Batch.</div>
+        <div class="card"><h4>Storage</h4>S3 <span class="star">★</span>, EBS <span class="star">★</span>, EFS, FSx, S3 Glacier, Storage Gateway, Snow Family, AWS Backup.</div>
+        <div class="card"><h4>Database</h4>RDS <span class="star">★</span>, Aurora <span class="star">★</span>, DynamoDB <span class="star">★</span>, ElastiCache, Redshift, DocumentDB, Neptune.</div>
+        <div class="card"><h4>Networking &amp; Content Delivery</h4>VPC <span class="star">★</span>, Route 53 <span class="star">★</span>, CloudFront <span class="star">★</span>, ELB, Direct Connect, Site-to-Site VPN, PrivateLink, Global Accelerator.</div>
+        <div class="card"><h4>Security, Identity &amp; Compliance</h4>IAM <span class="star">★</span>, IAM Identity Center, Organizations <span class="star">★</span>, KMS <span class="star">★</span>, Secrets Manager, WAF <span class="star">★</span>, Shield, GuardDuty, Inspector, Macie, Detective, Security Hub, Firewall Manager, CloudHSM, Artifact, Audit Manager.</div>
+        <div class="card"><h4>Application Integration</h4>SQS <span class="star">★</span>, SNS <span class="star">★</span>, EventBridge <span class="star">★</span>, Step Functions.</div>
+        <div class="card"><h4>Analytics</h4>Athena, Kinesis, Glue, EMR, Redshift, QuickSight, OpenSearch.</div>
+        <div class="card"><h4>Machine Learning</h4>SageMaker, Rekognition, Comprehend, Textract, Transcribe, Translate, Polly, Lex, Kendra.</div>
+        <div class="card"><h4>Management &amp; Governance</h4>CloudWatch <span class="star">★</span>, CloudFormation <span class="star">★</span>, CloudTrail <span class="star">★</span>, Config <span class="star">★</span>, Systems Manager, Trusted Advisor <span class="star">★</span>, Control Tower, Well-Architected Tool, Health Dashboard.</div>
+        <div class="card"><h4>Migration &amp; Transfer</h4>Database Migration Service <span class="star">★</span>, Schema Conversion Tool, Snow Family, Application Migration Service, Transfer Family, DataSync.</div>
+        <div class="card"><h4>Cost Management</h4>Cost Explorer <span class="star">★</span>, Budgets <span class="star">★</span>, Cost and Usage Report, Pricing Calculator, Billing Conductor.</div>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 8 DECISION GUIDES ================= -->
+    <section id="t-decision">
+      <h2>8 · Decision Guides &amp; "Which Service?" Tables</h2>
+      <p>The exam constantly asks you to choose between similarly-named services. Memorize these discriminators.</p>
+
+      <h4>Compute</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>General-purpose virtual server, full OS control</td><td>EC2</td></tr>
+        <tr><td>Run code with no servers to manage, event-driven</td><td>Lambda</td></tr>
+        <tr><td>Simple website / small app, predictable flat price</td><td>Lightsail</td></tr>
+        <tr><td>Upload code, let AWS handle capacity/scaling/health checks</td><td>Elastic Beanstalk</td></tr>
+        <tr><td>Run containers without managing EC2 instances</td><td>Fargate</td></tr>
+      </table>
+
+      <h4>Storage &amp; file</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Object store / static website / data lake</td><td>S3</td></tr>
+        <tr><td>Block disk for one EC2 instance</td><td>EBS</td></tr>
+        <tr><td>Shared file system across many Linux instances</td><td>EFS</td></tr>
+        <tr><td>Windows/SMB shared files</td><td>FSx for Windows File Server</td></tr>
+        <tr><td>Archive, cheapest, retrieval time in hours is fine</td><td>S3 Glacier Deep Archive</td></tr>
+        <tr><td>Unknown or changing access pattern</td><td>S3 Intelligent-Tiering</td></tr>
+        <tr><td>Move petabytes offline / limited bandwidth</td><td>Snow Family</td></tr>
+        <tr><td>Bridge on-prem storage to the cloud</td><td>Storage Gateway</td></tr>
+      </table>
+
+      <h4>Databases</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Relational, standard engines, managed</td><td>RDS</td></tr>
+        <tr><td>Relational at scale, higher availability</td><td>Aurora</td></tr>
+        <tr><td>Key-value/document, serverless, massive scale</td><td>DynamoDB</td></tr>
+        <tr><td>Sub-millisecond caching / sessions</td><td>ElastiCache</td></tr>
+        <tr><td>Analytics / data warehouse (OLAP)</td><td>Redshift</td></tr>
+        <tr><td>Graph relationships</td><td>Neptune</td></tr>
+        <tr><td>MongoDB-compatible</td><td>DocumentDB</td></tr>
+      </table>
+
+      <h4>Networking &amp; edge</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Cache and deliver content globally</td><td>CloudFront</td></tr>
+        <tr><td>Route DNS, health checks, traffic policies</td><td>Route 53</td></tr>
+        <tr><td>Dedicated private low-latency link to on-premises</td><td>Direct Connect</td></tr>
+        <tr><td>Quick encrypted tunnel over the internet</td><td>Site-to-Site VPN</td></tr>
+        <tr><td>Route to the nearest healthy endpoint, static IPs</td><td>Global Accelerator</td></tr>
+        <tr><td>Allow traffic (only) at the instance level</td><td>Security Group</td></tr>
+        <tr><td>Allow and deny traffic at the subnet level</td><td>Network ACL</td></tr>
+      </table>
+
+      <h4>Security service by job</h4>
+      <table>
+        <tr><th>Job</th><th>Service</th></tr>
+        <tr><td>Block web exploits (SQLi/XSS), rate-limit requests</td><td>WAF</td></tr>
+        <tr><td>DDoS protection</td><td>Shield (Advanced for enhanced protection)</td></tr>
+        <tr><td>Detect threats/anomalies from account and network activity</td><td>GuardDuty</td></tr>
+        <tr><td>Scan EC2/containers for vulnerabilities</td><td>Inspector</td></tr>
+        <tr><td>Find sensitive data (PII) in S3</td><td>Macie</td></tr>
+        <tr><td>Manage encryption keys</td><td>KMS (CloudHSM for dedicated hardware)</td></tr>
+        <tr><td>Store and rotate DB/API secrets</td><td>Secrets Manager</td></tr>
+        <tr><td>Self-serve compliance reports</td><td>Artifact</td></tr>
+      </table>
+
+      <h4>Monitoring &amp; audit by question</h4>
+      <table>
+        <tr><th>Question being asked</th><th>Service</th></tr>
+        <tr><td>"How is it performing?" — metrics, alarms, logs</td><td>CloudWatch</td></tr>
+        <tr><td>"Who made this API call / who deleted it?"</td><td>CloudTrail</td></tr>
+        <tr><td>"What changed / is my configuration compliant?"</td><td>AWS Config</td></tr>
+        <tr><td>"Check my account against best practices"</td><td>Trusted Advisor</td></tr>
+        <tr><td>"Is there a service outage affecting me?"</td><td>AWS Health Dashboard</td></tr>
+      </table>
+
+      <h4>Purchasing &amp; support</h4>
+      <table>
+        <tr><th>Question being asked</th><th>Answer</th></tr>
+        <tr><td>"Cheapest for a flexible, interruptible batch job"</td><td>Spot Instances</td></tr>
+        <tr><td>"Predictable, steady-state, 1–3 year commitment"</td><td>Reserved Instances or Savings Plans</td></tr>
+        <tr><td>"No commitment, unpredictable, short-lived"</td><td>On-Demand</td></tr>
+        <tr><td>"Need a dedicated physical server for licensing"</td><td>Dedicated Host</td></tr>
+        <tr><td>"Need a TAM and a &lt; 15 min response SLA"</td><td>Enterprise Support</td></tr>
+        <tr><td>"Need 24/7 support for production, no TAM needed"</td><td>Business Support</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 9 STUDY MATERIALS ================= -->
+    <section id="t-materials">
+      <h2>9 · Recommended Study Materials <span class="kbd">(community consensus)</span></h2>
+      <p class="legend">Synthesized from r/AWSCertifications pass write-ups and course-comparison threads, and the AWS Certification catalog. Because this is a foundational, name-recognition exam, the consensus stack is noticeably lighter than the Associate-level guides on this site: no course runs 60+ hours here, and hands-on labs are a nice-to-have rather than a requirement.</p>
+
+      <div class="consensus"><b>TL;DR consensus stack:</b> <b>one</b> beginner video course (<b>Stephané Maarek</b> for a fast, cheap pass, or <b>Andrew Brown / ExamPro</b> for a completely free option) + <b>Tutorials Dojo / Jon Bonso</b> practice exams drilled in review mode + the <b>AWS Skill Builder free official practice question set</b> as a final gauge. You need <b>one of each category, not all of them.</b></div>
+
+      <h3>1 · Video courses</h3>
+      <table>
+        <tr><th>Course</th><th>Profile</th><th>Community view</th></tr>
+        <tr><td><span class="rank">#1</span><b>Stephané Maarek</b><br><span class="kbd">Udemy</span></td><td>Concise, exam-focused, cheap on Udemy sale. Includes practice questions.</td><td>The default recommendation, fast and efficient. Same instructor most people later use for SAA-C03, so it also sets you up for the next cert's vocabulary.</td></tr>
+        <tr><td><span class="rank">Free</span><b>Andrew Brown (ExamPro)</b><br><span class="kbd">freeCodeCamp YouTube</span></td><td>Full-length, completely free official-style course.</td><td>The consensus free pick, especially for candidates who want to spend nothing on the main course and put the budget toward practice exams instead.</td></tr>
+        <tr><td><b>AWS Skill Builder</b><br><span class="kbd">official, free tier</span></td><td>AWS's own "Exam Prep: CLF-C02" digital course.</td><td>A reasonable free supplement or primary course for candidates who prefer official material, thinner on scenario practice than Maarek or Brown.</td></tr>
+      </table>
+
+      <h3>2 · Practice exams <span class="tag d1">most important</span></h3>
+      <div class="consensus"><b>Near-unanimous #1:</b> <b>Tutorials Dojo (TD) / Jon Bonso</b> practice exams, cited repeatedly across pass write-ups as "the best money spent on exam prep," and a similarly common pick across every AWS cert on this hub.</div>
+      <ul>
+        <li><b>Why it's loved:</b> a review mode with detailed per-answer explanations of why each option is right or wrong, tied to short cheat sheets. Turns every mock exam into a targeted study session, not just a score.</li>
+        <li><b>Second sources:</b> Maarek's own practice tests (bundled with his Udemy course), and the <b>AWS official free practice question set</b> on Skill Builder (20 questions), useful as a final difficulty gauge rather than a primary drill.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Never use dumps</span> "Guaranteed" real exam question dumps carry a real risk of failing anyway (dumps go stale fast) and of a certification ban if AWS traces your account to one. Practice exams from Tutorials Dojo or Maarek are original questions and are fine.</div>
+
+      <h3>3 · Free resources</h3>
+      <ul>
+        <li><b>AWS Skill Builder free tier</b> — the official Exam Prep course plus 20 free official practice questions, a good difficulty gauge before you book.</li>
+        <li><b>AWS Cloud Practitioner Essentials</b> — AWS's own short, free digital training covering the basics.</li>
+        <li><b>The official AWS Exam Guide PDF</b> — confirms exactly what's in and out of scope, worth reading once near the start of study.</li>
+      </ul>
+
+      <h3>4 · What's usually not needed</h3>
+      <p>Unlike Associate and Professional guides, this level doesn't need a paid hands-on lab platform or a home-lab build. A brief look around the AWS Console (S3, EC2, IAM) helps concepts stick, but the exam does not test configuration skill, so don't over-invest study time in building infrastructure.</p>
+
+      <h4>Sources</h4>
+      <ul class="legend">
+        <li>Official: <a href="https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html" target="_blank" rel="noopener">CLF-C02 exam guide (docs.aws.amazon.com)</a> · <a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener">AWS Certified Cloud Practitioner certification page</a> · <a href="https://explore.skillbuilder.aws/" target="_blank" rel="noopener">AWS Skill Builder</a></li>
+        <li>Community: r/AWSCertifications pass write-ups and course-comparison threads recommending Maarek, Andrew Brown/ExamPro, and Tutorials Dojo as the recurring top picks for this exam.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 10 STUDY PLAN ================= -->
+    <section id="t-plan">
+      <h2>10 · Full Study Plan (≈2–4 weeks part-time)</h2>
+      <p>This is a foundational exam, so the plan is deliberately shorter than the 6-week plans this hub uses for Associate-level certs. It still leans on <b>active recall and spaced repetition</b>, since passive video-watching alone produces weak, short-lived memory even for "easy" content.</p>
+
+      <h3>The learning principles this plan uses</h3>
+      <table>
+        <tr><th>Principle</th><th>How to apply it to CLF-C02</th></tr>
+        <tr><td><b>Active recall</b></td><td>After each section, close the notes and write or say everything you remember about it, especially service names and their one-line purpose.</td></tr>
+        <tr><td><b>Spaced repetition</b></td><td>Review yesterday's flashcards for 5–10 minutes before starting new material each day.</td></tr>
+        <tr><td><b>Interleaving</b></td><td>Mix domains in practice sessions rather than drilling one topic in isolation, the real exam jumps between domains constantly.</td></tr>
+        <tr><td><b>Testing effect</b></td><td>Start practice questions early, in week 1, not only at the end. Every miss is a study signal.</td></tr>
+      </table>
+
+      <h3>The weekly plan</h3>
+      <p class="legend">Assumes ~30–45 min/weekday. Compress to ~1–2 weeks with prior general IT background, or extend to 5–6 weeks for a true beginner with no technical background at all.</p>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions</th></tr>
+        <tr><td><b>Week 1</b></td><td>Foundations</td><td><b>Learn:</b> first half of a video course, global infrastructure, core compute/storage/database/network services. <b>Retrieve:</b> flashcard the service names and one-line purposes as you go.</td></tr>
+        <tr><td><b>Week 2</b></td><td>Security, cost, support</td><td><b>Learn:</b> finish the course, with extra focus on the shared responsibility model, the Well-Architected pillars, and the support plan table. <b>Retrieve:</b> teach the shared responsibility model out loud from memory (Feynman technique).</td></tr>
+        <tr><td><b>Week 3</b></td><td>Practice</td><td>Full practice exams in review mode (Tutorials Dojo or Maarek's bundled tests). Read every explanation, right or wrong, and turn misses into flashcards.</td></tr>
+        <tr><td><b>Week 4 (optional)</b></td><td>Polish</td><td>Retake fresh sets until consistently comfortable. Skim the free AWS official practice questions and the Cram Jam. Final day: light review only, sleep well.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can explain the shared responsibility model and the six Well-Architected pillars from a blank page, and you're consistently comfortable on fresh practice sets, not just recognizing the right answer when you see it.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 11 TIPS ================= -->
+    <section id="t-tips">
+      <h2>11 · Exam-Day Tips &amp; Common Traps</h2>
+      <h4>Strategy</h4>
+      <ul>
+        <li><b>90 minutes / 65 questions</b> is roughly 80 seconds a question, comfortable pacing for a non-technical exam, but don't linger on any single item, flag it and move on.</li>
+        <li><b>Never leave a question blank.</b> No penalty for guessing, an unanswered question is scored as wrong either way.</li>
+        <li><b>Watch for absolute qualifiers</b> like "always," "only," or "never" in answer choices, they're frequently the tell for a distractor.</li>
+        <li><b>When two options both sound plausible</b>, check which one matches the shared responsibility model correctly, or which service is actually named for the use case rather than a near-miss with a similar name (S3 vs. EBS vs. EFS is a classic mix-up point).</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>Shared responsibility model shifts by service.</b> On managed services, AWS patches more, but data and access control are never AWS's job, no matter how "managed" the service is.</li>
+        <li><b>SCPs don't grant permissions</b>, they cap what IAM can allow. IAM still needs its own explicit Allow.</li>
+        <li><b>Security Group vs. NACL:</b> security groups are stateful and allow-only at the instance level; NACLs are stateless and allow/deny at the subnet level.</li>
+        <li><b>Reserved Instances vs. Savings Plans vs. Spot:</b> steady-state predictable → RI/Savings Plan; interruption-tolerant, flexible timing → Spot; no commitment at all → On-Demand.</li>
+        <li><b>Support plan response times</b> are frequently tested as an exact match: Business &lt; 1 hour, Enterprise On-Ramp &lt; 30 minutes, Enterprise &lt; 15 minutes. A dedicated TAM is Enterprise-tier, not Business.</li>
+        <li><b>CapEx vs. OpEx</b> — the cloud shifts spend from capital (upfront hardware) to operational (pay-as-you-go), don't mix up which is which.</li>
+        <li><b>Free Tier has three flavors</b> (Always Free, 12 Months Free, Trials), a question naming a specific free offer is usually testing which flavor it is.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Keyword → intent</span> "who did this" = CloudTrail · "what changed / compliant" = Config · "how's it performing" = CloudWatch · "best-practice check" = Trusted Advisor · "cheapest, interruption OK" = Spot · "steady-state discount" = Reserved Instance/Savings Plan · "AWS's job vs. mine" = shared responsibility model · "guardrail across accounts" = SCP.</div>
+
+      <div class="footer">
+        <p><b>Sources:</b> the official AWS CLF-C02 exam guide and content domain pages (docs.aws.amazon.com), the AWS Certified Cloud Practitioner certification page, and study-material recommendations synthesized from r/AWSCertifications pass write-ups and course-comparison threads. Exam price, question counts, and passing score were verified against the official exam guide as of August 2026; always confirm current pricing, exam version, and service details against official AWS documentation before you book. Not affiliated with or endorsed by AWS.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+  </main>
+  </div>
+  <a id="top"></a>
+  <script src="../assets/scrollspy.js"></script>
+  </body></html>
