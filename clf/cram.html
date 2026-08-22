@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLF-C02 — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-aws-clf">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ AWS CLF-C02 — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>65 Q</b> · 90 min · pass <b>700</b>/1000<br>
+      50 scored + 15 unscored · $100 · 3-yr valid<br>
+      Concepts 24% · Security 30% · Tech 34% · Billing 12%
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Shared Responsibility Model</h2>
+      <ul>
+        <li><span class="k">AWS</span> = security <b>OF</b> the cloud (hardware, facilities, network, hypervisor, managed-service internals).</li>
+        <li><span class="k">Customer</span> = security <b>IN</b> the cloud (data, IAM, OS/patches on EC2, firewall config, encryption choices).</li>
+        <li><b>EC2</b> = customer patches guest OS/app. <b>S3</b> = AWS handles infra, customer sets bucket policy/encryption/access. <b>RDS</b> = AWS patches engine/host, customer manages access + data. <b>Lambda</b> = AWS runs everything but the code and its permissions.</li>
+        <li>More managed → more AWS responsibility (Lambda &gt; RDS &gt; EC2).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Well-Architected 6 Pillars</h2>
+      <ul>
+        <li><b>Operational Excellence</b> · <b>Security</b> · <b>Reliability</b> · <b>Performance Efficiency</b> · <b>Cost Optimization</b> · <b>Sustainability</b>.</li>
+        <li>Op Excellence = run/monitor, gain insight, improve process. Sustainability = minimize environmental impact.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">6 Advantages of Cloud</h2>
+      <ul>
+        <li>Trade capex for variable expense.</li>
+        <li>Benefit from massive economies of scale.</li>
+        <li>Stop guessing capacity.</li>
+        <li>Increase speed and agility.</li>
+        <li>Stop spending on data centers, focus on business.</li>
+        <li>Go global in minutes.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Deployment Models &amp; 7 Rs</h2>
+      <ul>
+        <li>Models: <b>all-in cloud</b>, <b>hybrid</b> (mix on-prem + cloud), <b>on-premises</b> ("private cloud").</li>
+        <li>7 Rs of migration: <b>Retire</b>, <b>Retain</b>, <b>Rehost</b> (lift-and-shift), <b>Relocate</b> (VMware Cloud on AWS), <b>Repurchase</b> (drop &amp; shop, e.g. SaaS), <b>Replatform</b> (lift-tinker-shift), <b>Refactor/Re-architect</b> (rebuild cloud-native).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Global Infrastructure</h2>
+      <ul>
+        <li><b>Region</b> = isolated geographic area, multiple AZs.</li>
+        <li><b>Availability Zone (AZ)</b> = 1+ discrete data centers, own power/net, ≥3 per Region, low-latency links between AZs.</li>
+        <li><b>Edge location</b> = CloudFront/Route 53 caching, more sites than Regions.</li>
+        <li><b>Local Zone</b> = compute/storage closer to a metro for low latency. <b>Wavelength</b> = compute at 5G telco edge. <b>Outposts</b> = AWS hardware in your own data center.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">IAM</h2>
+      <ul>
+        <li>Global service, free. Default = implicit deny; <b>explicit Deny beats any Allow</b>.</li>
+        <li><b>Users</b> = people/apps. <b>Groups</b> = collections of users. <b>Roles</b> = temp permissions, assumed, no long-term creds. <b>Policies</b> = JSON permission documents attached to any of the above.</li>
+        <li>Root account: lock away, enable <b>MFA</b>, don't use day to day, don't create access keys for it.</li>
+        <li>Best practice: <b>least privilege</b>, use roles for EC2 not hardcoded keys, enable MFA everywhere.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Organizations &amp; SCPs</h2>
+      <ul>
+        <li><b>Organizations</b> = manage many accounts centrally, <b>consolidated billing</b> (one bill, combined volume discounts), OUs to group accounts.</li>
+        <li><b>SCP (Service Control Policy)</b> = account-level guardrail, sets max permissions, <span class="bad">does NOT grant</span> permissions by itself.</li>
+        <li><b>Control Tower</b> = automated multi-account landing zone with guardrails.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Security Services (by job)</h2>
+      <table class="mini">
+        <tr><th>Job</th><th>Service</th></tr>
+        <tr><td>DDoS protection</td><td><b>Shield</b> (Std free, Adv $)</td></tr>
+        <tr><td>Web app filtering (SQLi/XSS)</td><td><b>WAF</b></td></tr>
+        <tr><td>Threat detection from logs</td><td><b>GuardDuty</b></td></tr>
+        <tr><td>Vulnerability/CVE scanning</td><td><b>Inspector</b></td></tr>
+        <tr><td>Find PII/sensitive data in S3</td><td><b>Macie</b></td></tr>
+        <tr><td>Investigate root cause</td><td><b>Detective</b></td></tr>
+        <tr><td>Aggregate security findings</td><td><b>Security Hub</b></td></tr>
+        <tr><td>Track resource config/compliance</td><td><b>Config</b></td></tr>
+        <tr><td>Log every API call (who/what/when)</td><td><b>CloudTrail</b></td></tr>
+        <tr><td>Download compliance reports</td><td><b>Artifact</b></td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Encryption &amp; Key Management</h2>
+      <ul>
+        <li><b>KMS</b> = managed encryption keys, multi-tenant, integrates with most AWS services.</li>
+        <li><b>CloudHSM</b> = dedicated, single-tenant hardware security module, you manage keys, FIPS 140-2.</li>
+        <li>Encryption at rest (S3/EBS/RDS) and in transit (TLS/SSL) both matter; ACM issues free TLS certs.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">EC2 Purchasing Options</h2>
+      <table class="mini">
+        <tr><th>Option</th><th>Best for</th></tr>
+        <tr><td>On-Demand</td><td>short/unpredictable, no commitment (priciest per hour)</td></tr>
+        <tr><td>Reserved (1-3yr)</td><td>steady-state, predictable, up to ~72% off</td></tr>
+        <tr><td>Savings Plans</td><td>flexible $/hr commitment across instance families</td></tr>
+        <tr><td>Spot</td><td>fault-tolerant/flexible, up to ~90% off, can be reclaimed</td></tr>
+        <tr><td>Dedicated Host/Instance</td><td>compliance, BYOL, physical isolation (priciest)</td></tr>
+      </table>
+      <p>Cost order: <b>Spot &lt; Reserved/Savings Plans &lt; On-Demand &lt; Dedicated</b>.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">S3 Storage Classes</h2>
+      <table class="mini">
+        <tr><th>Class</th><th>Retrieval</th></tr>
+        <tr><td>Standard</td><td>frequent, ms, multi-AZ</td></tr>
+        <tr><td>Intelligent-Tiering</td><td>unknown/changing pattern, auto-moves</td></tr>
+        <tr><td>Standard-IA</td><td>infrequent, ms, multi-AZ</td></tr>
+        <tr><td>One Zone-IA</td><td>infrequent, ms, single AZ (cheaper, less durable)</td></tr>
+        <tr><td>Glacier Instant Retrieval</td><td>archive, ms</td></tr>
+        <tr><td>Glacier Flexible Retrieval</td><td>archive, minutes-hours</td></tr>
+        <tr><td>Glacier Deep Archive</td><td>cheapest, ~12 hours</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Storage Picker</h2>
+      <ul>
+        <li><b>S3</b> = object storage, internet-accessible, durable, unlimited scale.</li>
+        <li><b>EBS</b> = block storage, attaches to one EC2, single-AZ.</li>
+        <li><b>EFS</b> = managed NFS file storage, shared across many EC2, multi-AZ.</li>
+        <li><b>FSx</b> = managed Windows File Server or Lustre (HPC) file systems.</li>
+        <li><b>Instance Store</b> = ephemeral, physically attached, fastest, lost on stop.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Database Picker</h2>
+      <ul>
+        <li><b>RDS</b> = managed relational (MySQL/PostgreSQL/MariaDB/Oracle/SQL Server).</li>
+        <li><b>Aurora</b> = AWS relational, MySQL/PostgreSQL compatible, faster + more resilient.</li>
+        <li><b>DynamoDB</b> = serverless key-value/NoSQL, single-digit ms at scale.</li>
+        <li><b>Redshift</b> = data warehouse, OLAP, analytics/BI at scale.</li>
+        <li><b>ElastiCache</b> = in-memory cache (Redis/Memcached), speed up reads.</li>
+        <li><b>Neptune</b> = graph database (relationships). <b>DocumentDB</b> = MongoDB-compatible document store.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Compute Picker</h2>
+      <ul>
+        <li><b>EC2</b> = virtual machines, full control, you manage OS.</li>
+        <li><b>Lambda</b> = serverless functions, event-driven, pay per invocation/duration.</li>
+        <li><b>ECS/EKS</b> = container orchestration (AWS-native / Kubernetes).</li>
+        <li><b>Fargate</b> = serverless compute for containers, no servers to manage.</li>
+        <li><b>Elastic Beanstalk</b> = upload code, AWS handles provisioning/scaling/monitoring (PaaS).</li>
+        <li><b>Lightsail</b> = simplified VPS, flat pricing, small/simple apps.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Networking</h2>
+      <ul>
+        <li><b>VPC</b> = your isolated virtual network, subnets carve it up per AZ.</li>
+        <li><b>Security Group</b> = instance-level, <b>stateful</b>, allow rules only. <b>NACL</b> = subnet-level, <b>stateless</b>, allow + deny, numbered order. (Classic trap: stateful vs stateless.)</li>
+        <li><b>Route 53</b> = managed DNS + domain registration + health checks/failover routing.</li>
+        <li><b>CloudFront</b> = CDN, caches content at edge locations, cuts latency + origin load.</li>
+        <li><b>Direct Connect</b> = dedicated private physical link to AWS, consistent bandwidth, setup takes weeks. <b>Site-to-Site VPN</b> = encrypted over internet, fast setup, less consistent.</li>
+        <li><b>Global Accelerator</b> = static anycast IPs, routes traffic to nearest healthy endpoint over AWS backbone.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">App Integration</h2>
+      <table class="mini">
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Decouple, buffer/queue</td><td><b>SQS</b></td></tr>
+        <tr><td>Fan-out notify many subscribers</td><td><b>SNS</b></td></tr>
+        <tr><td>Route events between services/SaaS</td><td><b>EventBridge</b></td></tr>
+        <tr><td>Coordinate multi-step workflow</td><td><b>Step Functions</b></td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Monitoring &amp; Management</h2>
+      <ul>
+        <li><b>CloudWatch</b> = metrics, logs, alarms, dashboards (performance/health).</li>
+        <li><b>CloudTrail</b> = API call history/audit log (who did what, when).</li>
+        <li><b>Config</b> = tracks resource configuration changes + compliance over time.</li>
+        <li><b>Trusted Advisor</b> = automated best-practice checks: cost, performance, security, fault tolerance, service limits.</li>
+        <li><b>Systems Manager</b> = patch, run commands, parameter store, operational visibility at scale.</li>
+        <li><b>CloudFormation</b> = infrastructure as code, provisions resources from templates.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Billing &amp; Cost Tools</h2>
+      <ul>
+        <li><b>Cost Explorer</b> = visualize + analyze historical/forecasted spend.</li>
+        <li><b>Budgets</b> = set thresholds, alert when spend/usage exceeds them.</li>
+        <li><b>Cost and Usage Report (CUR)</b> = most granular, detailed billing data to S3.</li>
+        <li><b>Pricing Calculator</b> = estimate costs before deploying.</li>
+        <li><b>Billing Conductor</b> = customize billing/pro-forma pricing for customers (resellers).</li>
+        <li><b>Consolidated billing</b> (Organizations) = one bill, shared volume discounts/Savings Plans.</li>
+        <li>Free Tier flavors: <b>Always free</b>, <b>12-months free</b>, <b>Trials</b> (short-term).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Support Plans</h2>
+      <table class="mini">
+        <tr><th>Plan</th><th>Response (critical)</th><th>Contact</th><th>TAM</th></tr>
+        <tr><td>Basic</td><td>n/a (self/docs/forums only)</td><td>none</td><td>no</td></tr>
+        <tr><td>Developer</td><td>&lt;24h (general guidance)</td><td>business hours email</td><td>no</td></tr>
+        <tr><td>Business</td><td>&lt;1 hr (prod system down)</td><td>24/7 phone/chat/email</td><td>no</td></tr>
+        <tr><td>Enterprise On-Ramp</td><td>&lt;30 min</td><td>24/7, pooled TAM</td><td>pooled</td></tr>
+        <tr><td>Enterprise</td><td>&lt;15 min</td><td>24/7, concierge</td><td>dedicated</td></tr>
+      </table>
+      <p>Full Trusted Advisor checks (all categories) start at Business; Enterprise adds a dedicated TAM. <span class="k">Note:</span> AWS is retiring Enterprise On-Ramp on 1 Jan 2027, but it is still on the CLF-C02 exam guide.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Classic Traps</h2>
+      <div class="warn">
+        SCP ≠ grant permission, only limits · SG stateful vs NACL stateless · Direct Connect (private, slow setup) vs VPN (encrypted, fast setup) · CloudTrail (who did what) vs CloudWatch (metrics/health) vs Config (config history) · KMS (managed, multi-tenant) vs CloudHSM (dedicated, FIPS) · Basic support has NO technical contact at all.
+      </div>
+      <div class="tip">CLF-C02 rewards the <b>simplest, most managed, cheapest</b> answer when several look technically correct. It also tests knowing <b>who</b> (AWS vs customer) is responsible, not deep how-to.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · AWS CLF-C02 · pairs with the full study guide · verify limits/pricing against current AWS docs · not affiliated with AWS.</div>
+</div>
+</body>
+</html>
