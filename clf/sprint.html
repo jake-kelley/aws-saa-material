@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLF-C02 in Four Days &mdash; Sprint Plan for an Experienced Security Architect</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-aws-clf">
+<a id="top"></a>
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">AWS &middot; CLF-C02</span>
+      <h1>Four-Day Sprint</h1>
+      <div class="sub">Sat 22 Aug &rarr; exam Wed 26 Aug 2026</div>
+      <a class="home" href="../index.html">&larr; All certifications</a> &nbsp;&middot;&nbsp; <a class="home" href="index.html">Full guide</a> &nbsp;&middot;&nbsp; <a class="home" href="cram.html">&#9889; Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">Before You Start</div>
+      <a href="#s-read">Read This First</a>
+      <a href="#s-book">Book the Exam Today</a>
+      <a href="#s-position">Your Starting Position</a>
+      <a href="#s-glance">The Four Days at a Glance</a>
+
+      <div class="group-label">The Plan</div>
+      <a href="#s-d1">Day 1 &middot; Sat 22 Aug</a>
+      <a href="#s-d2">Day 2 &middot; Sun 23 Aug</a>
+      <a href="#s-d3">Day 3 &middot; Mon 24 Aug</a>
+      <a href="#s-d4">Day 4 &middot; Tue 25 Aug</a>
+      <a href="#s-exam">Exam Day &middot; Wed 26 Aug</a>
+
+      <div class="group-label">Guardrails</div>
+      <a href="#s-skip">The Skip List</a>
+      <a href="#s-danger">Where Seniority Backfires</a>
+      <a href="#s-drill">The 40-Item Recall Drill</a>
+      <a href="#s-fallback">If You Lose a Day</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>CLF-C02 in Four Days</h1>
+      <p>A compressed sprint for someone who already <b>architects secure AWS environments for a living</b>. It is not the 2&ndash;4 week plan in the <a href="index.html#t-plan" style="color:#fff;text-decoration:underline">full guide</a>, and it deliberately skips most of Domain 1 and Domain 2. The bet is simple: roughly half this exam is already in your head, so the four days go almost entirely to the half that is not, which is service-name recall and the billing and support material you never touch inside a DoD program.</p>
+      <span class="pill"><b>4</b> days</span>
+      <span class="pill"><b>2&ndash;3</b> hrs/day</span>
+      <span class="pill">Exam <b>Wed 26 Aug</b></span>
+      <span class="pill">Backstop <b>Thu 27 Aug</b></span>
+      <div><a class="crambtn" href="cram.html">&#9889; Cram Jam sheet</a> &nbsp; <a class="crambtn" href="index.html">Full study guide</a></div>
+    </div>
+
+    <!-- ================= READ FIRST ================= -->
+    <section id="s-read">
+      <h2>Read This First</h2>
+      <p>Cloud Practitioner is a <b>foundational, non-technical exam</b>. It does not test whether you can build in AWS. It tests whether you can name things correctly and describe them the way AWS describes them. That distinction is the entire reason a four-day plan is realistic for you and would not be for a career changer.</p>
+
+      <div class="callout tip"><span class="lbl">The core bet</span> Domains 1 and 2 are <b>54% of the exam</b> and are, for you, review rather than learning. Domains 3 and 4 are <b>46%</b> and contain almost all of your actual risk. So this plan spends about <b>80% of its hours on 46% of the exam</b>. That is intentional and it is the only way four days works.</div>
+
+      <h3>What this plan assumes about you</h3>
+      <ul>
+        <li>You hold CISSP and Security+, and you work in NIST 800-53 and RMF daily. The shared responsibility model is a rephrasing of things you already do.</li>
+        <li>You are hands-on with IAM, VPC and hub-and-spoke design, GuardDuty, CloudTrail, and Flow Logs, and you have deployed across AWS and Azure at scale.</li>
+        <li>You do <b>not</b> own an AWS bill. Nobody in a government program does. Savings Plans, Cost Explorer, Billing Conductor, and the support tier table are genuinely new information.</li>
+        <li>You have never had reason to deploy Kinesis, Glue, Athena, QuickSight, Comprehend, Textract, Amplify, or App Runner, because they are not what you build. The exam still expects you to know what each one is for in one sentence.</li>
+      </ul>
+
+      <div class="callout trap"><span class="lbl">If any of that is wrong</span> If you have in fact owned a commercial AWS bill, drop Day 1 entirely and run the three-day version: Days 2, 3 and 4 as written, exam Tuesday.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= BOOK ================= -->
+    <section id="s-book">
+      <h2>Book the Exam Today</h2>
+      <p>Book before you study anything. A booked date is the only thing that makes a sprint plan behave like a plan, and rescheduling is free up to 24 hours before the appointment.</p>
+
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td><b>Where</b></td><td>Pearson VUE, booked through your AWS Certification account. Choose <b>OnVUE online proctored</b> unless you specifically want a test center.</td></tr>
+        <tr><td><b>Availability</b></td><td>English-language online proctoring runs <b>24/7</b>, and the scheduling window is open 90 days out, so a Wednesday slot booked on Saturday is not a problem.</td></tr>
+        <tr><td><b>Cost</b></td><td>$100 USD.</td></tr>
+        <tr><td><b>Reschedule</b></td><td>Free until 24 hours before. Inside 24 hours you forfeit the fee, so if Day 3 goes badly, move it on Tuesday morning, not Wednesday morning.</td></tr>
+      </table>
+
+      <div class="callout trap"><span class="lbl">The deadline problem, stated plainly</span> AWS <b>does not show pass or fail on screen</b> at the end of the exam. Results post to your AWS Certification account within <b>five business days</b>, though in practice most people see them in 24 to 48 hours, and the Credly badge email often arrives first. So:
+      <ul>
+        <li>If "cert before Thursday" means <b>sat and passed the exam</b>, the Wednesday 26 Aug slot in this plan is fine.</li>
+        <li>If it means <b>the badge is actually in hand</b> by Thursday, Wednesday is too late to be safe. Sit it <b>Monday 24 Aug</b> and run the <a href="#s-fallback">two-day compression</a>, which buys you two business days of turnaround margin.</li>
+      </ul>
+      There is no way to expedite results, so this is a booking decision, not a studying decision. Make it today.</div>
+
+      <h3>OnVUE logistics worth doing tonight, not Wednesday morning</h3>
+      <ul>
+        <li>Run the Pearson system test on the exact machine and network you will use. It takes five minutes.</li>
+        <li>Check in <b>30 minutes early</b>. The room scan and ID check are slow, and late check-in is a forfeit.</li>
+        <li>Clear the desk completely. No second monitor, no phone in the room, no notes, no drink unless it is in a clear container.</li>
+        <li>Your ID name must match your AWS Certification account name exactly.</li>
+      </ul>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= POSITION ================= -->
+    <section id="s-position">
+      <h2>Your Starting Position</h2>
+      <p>This is the triage that drives every hour allocation below. Weights are from the official CLF-C02 exam guide.</p>
+
+      <table>
+        <tr><th>Domain</th><th>Weight</th><th>Where you actually stand</th><th>Time given</th></tr>
+        <tr>
+          <td><span class="tag d1">D1</span> <b>Cloud Concepts</b></td>
+          <td><b>24%</b></td>
+          <td>Conceptually known. The gap is <b>AWS's specific vocabulary</b>: the six Well-Architected pillars <i>by name</i>, the 7 Rs of migration, and the economics terms (CapEx vs OpEx, economies of scale, TCO). Pure memorization, not comprehension.</td>
+          <td>~1.5 hrs</td>
+        </tr>
+        <tr>
+          <td><span class="tag d2">D2</span> <b>Security and Compliance</b></td>
+          <td><b>30%</b></td>
+          <td>Your strongest domain and the largest single weight. Your risk here is <b>over-thinking</b>, not under-knowing. You will meet questions whose correct exam answer is simpler than the correct real-world answer.</td>
+          <td>~1.5 hrs</td>
+        </tr>
+        <tr>
+          <td><span class="tag d3">D3</span> <b>Cloud Technology and Services</b></td>
+          <td><b>34%</b></td>
+          <td>The biggest absolute gap. You know compute, storage, database and networking cold. You do not have recall on the analytics, ML/AI, migration, and developer-tool service names, because you have never had a reason to run them.</td>
+          <td>~4 hrs</td>
+        </tr>
+        <tr>
+          <td><span class="tag d4">D4</span> <b>Billing, Pricing and Support</b></td>
+          <td><b>12%</b></td>
+          <td>The biggest gap <i>per unit of weight</i>. Nothing in your background touches it. It is also the most mechanically memorizable material on the exam, which makes it the highest return per hour you will spend.</td>
+          <td>~2.5 hrs</td>
+        </tr>
+      </table>
+
+      <div class="callout note"><span class="lbl">Read the ratio</span> Domain 4 is only 12% of questions but gets 25% of your study hours. That is correct. It is the only domain where you start near zero, and it is small enough to actually finish.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= GLANCE ================= -->
+    <section id="s-glance">
+      <h2>The Four Days at a Glance</h2>
+      <table>
+        <tr><th>Day</th><th>Date</th><th>Focus</th><th>Hours</th><th>Done when</th></tr>
+        <tr><td><b>Day 1</b></td><td>Sat 22 Aug</td><td>Baseline test, then Domain 4 end to end</td><td>~2.5</td><td>You can reproduce the support-plan table from memory</td></tr>
+        <tr><td><b>Day 2</b></td><td>Sun 23 Aug</td><td>Domain 3, part one: compute, storage, database, networking</td><td>~2.5</td><td>You can pick the right storage or database service from a one-line scenario</td></tr>
+        <tr><td><b>Day 3</b></td><td>Mon 24 Aug</td><td>Domain 3, part two: the long tail. Plus Domain 1 vocabulary</td><td>~2.5</td><td>You can give a one-sentence purpose for all 40 drill services</td></tr>
+        <tr><td><b>Day 4</b></td><td>Tue 25 Aug</td><td>Domain 2 skim, then two full practice exams</td><td>~3</td><td>Two fresh sets at 80%+</td></tr>
+        <tr><td><b>Exam</b></td><td>Wed 26 Aug</td><td>Cram Jam only, then sit it</td><td>~0.5</td><td>Submitted</td></tr>
+      </table>
+      <p class="legend">Total is about 10&ndash;11 hours across four days. That is a real evening-and-weekend load, not a token one, but it is the honest number for this exam from your starting point.</p>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DAY 1 ================= -->
+    <section id="s-d1">
+      <h2>Day 1 &middot; Saturday 22 August</h2>
+      <p class="legend">Baseline, then Domain 4 in a single sitting. ~2.5 hours.</p>
+
+      <h3>Block A &middot; Baseline test, 25 minutes</h3>
+      <p>Take a free practice set <b>cold, before reading anything</b>. Do not study first. The point is not the score, it is the miss pattern, and it will almost certainly cluster in Domains 3 and 4 exactly as this plan predicts. If it does not, re-cut the plan.</p>
+      <ul>
+        <li>Use the free official AWS practice questions, or a free Tutorials Dojo sample set. See <a href="index.html#t-materials">&sect;9 Recommended Study Materials</a> in the full guide.</li>
+        <li>Write down every miss as a one-line note. This becomes your personal drill list, which matters more than any pre-built one.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Expected baseline</span> Somewhere around 60&ndash;75% cold is normal for your profile. Pass is 700/1000. A cold 70% is not "nearly there," because the scored questions cluster where you are weakest, but it does confirm the plan shape.</div>
+
+      <h3>Block B &middot; Domain 4 end to end, 75 minutes</h3>
+      <p>Read <a href="index.html#t-d4">&sect;6 Domain 4, Billing, Pricing and Support</a> in the full guide, all four subsections, in order. This is the densest new material you will meet and it is worth the uninterrupted block.</p>
+      <table>
+        <tr><th>Subsection</th><th>What to extract</th></tr>
+        <tr><td><a href="index.html#d4-purchase">6.1 Compute Purchasing Options</a></td><td>On-Demand vs Reserved vs Savings Plans vs Spot vs Dedicated Host. For each: what you commit to, what you save, and what breaks. The RI axes (Standard vs Convertible, All/Partial/No Upfront, 1 vs 3 year) are frequent question fodder.</td></tr>
+        <tr><td><a href="index.html#d4-freetier">6.2 Free Tier &amp; Cost Tools</a></td><td>The three Free Tier flavors, and the tool names: Cost Explorer, Budgets, Cost and Usage Report, Cost Anomaly Detection, Pricing Calculator. Learn <b>which one answers which question</b>, not how to configure them.</td></tr>
+        <tr><td><a href="index.html#d4-billing">6.3 Billing &amp; Organizations</a></td><td>Consolidated billing, volume discounts pooling across accounts, RI and Savings Plan sharing, and Billing Conductor. Also the tagging and cost-allocation-tag angle.</td></tr>
+        <tr><td><a href="index.html#d4-support">6.4 Support Plans</a></td><td><b>Memorize the table.</b> Response times are tested as exact matches. See the drill below.</td></tr>
+      </table>
+
+      <h3>Block C &middot; Support plan drill, 20 minutes</h3>
+      <p>Close the guide and reproduce this from a blank page. Repeat until you get it clean twice.</p>
+      <table>
+        <tr><th>Plan</th><th>Critical response</th><th>Trusted Advisor</th><th>Human access</th></tr>
+        <tr><td>Basic</td><td>None</td><td>Core checks only</td><td>No technical support</td></tr>
+        <tr><td>Developer</td><td>&lt;12 hr (system impaired)</td><td>Core checks only</td><td>Business-hours email, Cloud Support Associate</td></tr>
+        <tr><td>Business</td><td>&lt;1 hr (prod system down)</td><td><b>Full</b> checks</td><td>24/7 phone, chat, email</td></tr>
+        <tr><td>Enterprise On-Ramp</td><td>&lt;30 min (business-critical down)</td><td>Full checks</td><td>Pool of Technical Account Managers</td></tr>
+        <tr><td>Enterprise</td><td>&lt;15 min (business-critical down)</td><td>Full checks</td><td><b>Designated</b> Technical Account Manager</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">The two classic traps</span> A <b>designated</b> TAM is Enterprise only, not Business and not On-Ramp, which gets a pool. And <b>full Trusted Advisor checks start at Business</b>, which is the single most-tested boundary in this table. Note also that AWS is retiring Enterprise On-Ramp on 1 January 2027, but it remains on the CLF-C02 exam guide, so learn it anyway.</div>
+
+      <div class="callout tip"><span class="lbl">End of Day 1</span> You should be able to write the support table cold and say in one sentence what Cost Explorer does that Budgets does not. If you cannot, you have not finished Day 1, and this is the one day worth running long.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DAY 2 ================= -->
+    <section id="s-d2">
+      <h2>Day 2 &middot; Sunday 23 August</h2>
+      <p class="legend">Domain 3, part one. The service families you half-know. ~2.5 hours.</p>
+
+      <h3>Warm-up &middot; 10 minutes</h3>
+      <p>Reproduce the support-plan table from memory before you read anything new. This is the spaced-repetition step and skipping it is how four-day plans quietly fail on Day 4.</p>
+
+      <h3>Block A &middot; Compute, storage, database, 70 minutes</h3>
+      <p>Read <a href="index.html#d3-compute">5.1 Compute</a>, <a href="index.html#d3-storage">5.2 Storage</a>, and <a href="index.html#d3-db">5.3 Databases</a>. You know most of this operationally. Read it for <b>naming and boundaries</b>, not for mechanism.</p>
+      <ul>
+        <li><b>Compute:</b> EC2 vs Lambda vs Fargate vs ECS vs EKS vs Batch vs Elastic Beanstalk vs Lightsail vs App Runner vs Outposts. The exam wants the one-line differentiator for each. Beanstalk, Lightsail, Batch and App Runner are the ones you are least likely to have used, so weight them.</li>
+        <li><b>Storage:</b> S3 storage classes in order, and their retrieval characteristics. EBS vs EFS vs FSx vs Instance Store, particularly what is ephemeral and what is shared. Storage Gateway's three flavors. The Snow family and when physical transfer beats the network.</li>
+        <li><b>Database:</b> RDS vs Aurora vs DynamoDB vs ElastiCache vs Redshift vs Neptune vs DocumentDB vs Timestream. Learn each as "relational / key-value / graph / document / time-series / warehouse / cache," which is exactly the granularity the exam tests.</li>
+      </ul>
+
+      <h3>Block B &middot; Networking, 40 minutes</h3>
+      <p>Read <a href="index.html#d3-net">5.4 Networking</a> and <a href="index.html#t-global">&sect;3 AWS Global Infrastructure</a>. This is your home turf, so read fast, but do not skip it, because CLF tests the global infrastructure vocabulary precisely and it is easy points.</p>
+      <ul>
+        <li>Region vs Availability Zone vs Edge Location vs Local Zone vs Wavelength vs Outpost. Local Zones and Wavelength are the two you are least likely to have deployed.</li>
+        <li>VPC, subnets, IGW vs NAT Gateway, Route 53, CloudFront, Direct Connect vs Site-to-Site VPN, Transit Gateway, Global Accelerator.</li>
+        <li>Security Group vs NACL: stateful and allow-only at the instance, versus stateless and allow-or-deny at the subnet. You know this, but confirm you can state it in exam phrasing.</li>
+      </ul>
+
+      <h3>Block C &middot; Retrieval, 20 minutes</h3>
+      <p>Work the decision tables in <a href="index.html#t-decision">&sect;8 Decision Guides</a> from the scenario side only. Cover the answer column, read the scenario, name the service. Anything you miss goes on the drill list from Day 1.</p>
+
+      <div class="callout tip"><span class="lbl">End of Day 2</span> Given "shared POSIX file system for a fleet of Linux instances" or "petabyte transfer from a disconnected site," you name the service without hesitating.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DAY 3 ================= -->
+    <section id="s-d3">
+      <h2>Day 3 &middot; Monday 24 August</h2>
+      <p class="legend">The long tail, which is where your points actually are. Plus Domain 1 vocabulary. ~2.5 hours.</p>
+
+      <h3>Warm-up &middot; 10 minutes</h3>
+      <p>Day 1 support table plus five scenario calls from Day 2's decision tables.</p>
+
+      <h3>Block A &middot; Analytics, ML/AI, integration, dev tools, 70 minutes</h3>
+      <p>Read <a href="index.html#d3-integ">5.5 App Integration</a>, <a href="index.html#d3-analytics">5.6 Analytics &amp; ML/AI</a>, and <a href="index.html#d3-mgmt">5.7 Management &amp; Dev Tools</a>. <b>This is the single highest-value block in the sprint.</b> It is the material furthest from your daily work and it sits inside the heaviest domain.</p>
+      <p>You are not learning these services. You are attaching one sentence to each name so that a distractor cannot fool you.</p>
+      <ul>
+        <li><b>Integration:</b> SQS vs SNS vs EventBridge vs Step Functions vs API Gateway. Queue vs pub/sub vs event bus vs orchestration vs front door. The SQS/SNS distinction is tested constantly.</li>
+        <li><b>Analytics:</b> Kinesis Data Streams vs Firehose, Athena, Glue, EMR, QuickSight, Redshift, Data Exchange, OpenSearch. Streaming vs query-in-place vs ETL vs big-data cluster vs BI dashboard.</li>
+        <li><b>ML/AI:</b> SageMaker is the build-your-own platform. Everything else is a pre-trained API: Rekognition images, Transcribe speech to text, Polly text to speech, Translate, Comprehend text analysis, Textract documents, Lex chatbots, Fraud Detector, Personalize, Kendra search. Learn them as a single list of name-to-one-verb pairs.</li>
+        <li><b>Management and dev:</b> CloudFormation, Systems Manager, Control Tower, Trusted Advisor, Health Dashboard, Well-Architected Tool, License Manager, and the Code* family (CodeCommit, CodeBuild, CodeDeploy, CodePipeline, CodeArtifact). Also Cloud9, Amplify, AppSync.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Efficient method</span> Do not read these as prose. Build the 40-item list from <a href="#s-drill">the drill below</a>, cover the right column, and go name-to-purpose repeatedly. Twenty minutes of covered-column drilling beats an hour of reading here.</div>
+
+      <h3>Block B &middot; Domain 1 vocabulary, 40 minutes</h3>
+      <p>Read <a href="index.html#c-waf">2.2 Well-Architected Framework</a>, <a href="index.html#c-migration">2.3 Migration &amp; the 7 Rs</a>, and <a href="index.html#c-economics">2.4 Cloud Economics</a>. Skip <a href="index.html#c-value">2.1</a> unless the baseline test flagged it. You understand all of this already, so the entire task is <b>getting AWS's exact labels attached</b>.</p>
+      <ul>
+        <li><b>Six Well-Architected pillars</b>, by name and in a form you can list from blank: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization, Sustainability. Sustainability is the newest and is a common miss for people who learned the framework years ago as five pillars.</li>
+        <li><b>The 7 Rs:</b> Rehost, Replatform, Refactor, Repurchase, Retire, Retain, Relocate. Know which is "lift and shift" and which is "move to SaaS."</li>
+        <li><b>Economics:</b> CapEx to OpEx, economies of scale, TCO, elasticity vs scalability, agility. These are marketing-shaped answers and the exam wants them stated in marketing shape.</li>
+      </ul>
+
+      <h3>Block C &middot; Mixed practice, 20 minutes</h3>
+      <p>A short interleaved question set covering all four domains. Interleaving matters here because the real exam jumps between domains question to question and drilling in isolation does not build that switch.</p>
+
+      <div class="callout tip"><span class="lbl">End of Day 3</span> You can go down the full 40-item drill list and give a correct one-sentence purpose for each, and you can list the six pillars and the 7 Rs from blank.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DAY 4 ================= -->
+    <section id="s-d4">
+      <h2>Day 4 &middot; Tuesday 25 August</h2>
+      <p class="legend">Domain 2 skim, then real practice exams under time. ~3 hours. This is the longest day.</p>
+
+      <h3>Block A &middot; Domain 2 skim, 30 minutes</h3>
+      <p>Thirty minutes, and not a minute more. Read <a href="index.html#d2-shared">4.1 Shared Responsibility Model</a> carefully, then skim <a href="index.html#d2-iam">4.2</a> through <a href="index.html#d2-detect">4.5</a> purely to check service names against what you already know.</p>
+      <p>Give the shared responsibility model its full share of that half hour anyway, despite knowing it, because CLF tests it <b>per service type</b>, and the boundary genuinely moves between EC2, RDS, S3, and Lambda. Confirm you can state where it sits for each. Everything else in Domain 2 is IAM, Organizations and SCPs, KMS, GuardDuty, Inspector, Macie, Config, CloudTrail, Security Hub, Shield and WAF, and Artifact, which is your daily vocabulary already.</p>
+
+      <h3>Block B &middot; Full practice exam under time, 90 minutes</h3>
+      <p>Sixty-five questions, ninety minutes, no notes, no pausing. Simulate it properly. Then spend the remainder reading <b>every</b> explanation, including for the questions you got right, because on a foundational exam a meaningful fraction of your correct answers will be lucky.</p>
+      <ul>
+        <li>Target: <b>80% or better</b>. Not 70%. The scaled 700/1000 does not map cleanly to a raw percentage, and 15 of the 65 questions are unscored, so you want real margin.</li>
+        <li>Every miss becomes a one-line note. By now the drill list is the most valuable artifact you have.</li>
+      </ul>
+
+      <h3>Block C &middot; Second set, 45 minutes</h3>
+      <p>A second <b>fresh</b> set, half-length is fine, on material you have not seen. Re-taking the same set measures recognition, not knowledge, and recognition is the thing that fails you on exam day.</p>
+
+      <div class="callout trap"><span class="lbl">Decision point, Tuesday evening</span> If the fresh set lands under 75%, reschedule Wednesday to Thursday for free while you are still outside the 24-hour window. Thursday is your backstop for exactly this. Do not sit an exam you are watching yourself fail.</div>
+
+      <div class="callout tip"><span class="lbl">End of Day 4</span> Two fresh sets at 80%+, drill list worked to zero unknowns, and no new material started. Stop by 21:00 and sleep. Cramming past that point measurably costs more than it adds.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= EXAM DAY ================= -->
+    <section id="s-exam">
+      <h2>Exam Day &middot; Wednesday 26 August</h2>
+      <h3>Morning, 30 minutes maximum</h3>
+      <ul>
+        <li>Read the <a href="cram.html">Cram Jam sheet</a> once, start to finish. Nothing else.</li>
+        <li>Write the support-plan table from blank one final time.</li>
+        <li>List the six pillars and the 7 Rs.</li>
+        <li><b>Do not take a practice exam.</b> A bad score in the last hours damages more than a good one helps.</li>
+      </ul>
+
+      <h3>Thirty minutes before</h3>
+      <ul>
+        <li>Check in early. Clear the desk. Close everything.</li>
+        <li>Have your ID ready and matching your certification account name.</li>
+      </ul>
+
+      <h3>In the exam</h3>
+      <ul>
+        <li><b>80 seconds per question</b> is your budget and it is generous for this exam. Most people finish in 40 minutes.</li>
+        <li><b>Answer everything.</b> No penalty for guessing, and blank scores identically to wrong.</li>
+        <li>Flag and move. Do not stall. Come back with the time you will have left over.</li>
+        <li><b>Pick the textbook answer, not the enclave answer.</b> This is your single biggest risk and it has its own section below.</li>
+        <li>Watch for absolutes in the distractors: "always," "only," "never," "guaranteed."</li>
+      </ul>
+      <p>Full trap list is in <a href="index.html#t-tips">&sect;11 Exam-Day Tips &amp; Common Traps</a>.</p>
+
+      <div class="callout note"><span class="lbl">Afterwards</span> No score on screen. Results land in your AWS Certification account, usually inside 24 to 48 hours, guaranteed within five business days. The Credly badge email often beats the score posting, so if a badge arrives, you passed.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= SKIP LIST ================= -->
+    <section id="s-skip">
+      <h2>The Skip List</h2>
+      <p>A four-day plan is defined more by what it refuses than by what it covers. Skip all of this deliberately.</p>
+      <table>
+        <tr><th>Skip</th><th>Why</th></tr>
+        <tr><td><b>Any full video course</b></td><td>Maarek and Andrew Brown are excellent and both run 12 to 15 hours. That is your entire budget spent on the 54% you already know. The full guide recommends them for the 2&ndash;4 week path, and that recommendation does not transfer to this one.</td></tr>
+        <tr><td><b>"What is cloud computing" intros</b></td><td>Deployment models, service models, and the value proposition. You have been doing this since 2015.</td></tr>
+        <tr><td><b>Hands-on labs</b></td><td>CLF has no technical, lab, or troubleshooting component. Console time is enjoyable and worth zero points here.</td></tr>
+        <tr><td><b>Deep IAM</b></td><td>Policy evaluation logic, condition keys, permission boundaries, trust policies. Massively beyond scope. CLF asks what IAM <i>is</i>.</td></tr>
+        <tr><td><b>Deep VPC and networking</b></td><td>CIDR planning, route table mechanics, peering versus Transit Gateway trade-offs. CLF asks what a VPC is and whether a security group is stateful.</td></tr>
+        <tr><td><b>Compliance program specifics</b></td><td>Which SOC report covers what, FedRAMP boundaries, IL levels. CLF wants "AWS Artifact is where you download compliance reports," and nothing deeper.</td></tr>
+        <tr><td><b>Pricing arithmetic</b></td><td>You will not be asked to calculate a bill. You will be asked which tool shows you one.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DANGER ================= -->
+    <section id="s-danger">
+      <h2>Where Seniority Backfires</h2>
+      <p>Experienced practitioners fail Cloud Practitioner in a specific and repeatable way. It is worth naming precisely, because the fix is a decision you make in the moment rather than something you study.</p>
+
+      <div class="callout trap"><span class="lbl">The core failure mode</span> You read a question, recognize a real-world nuance the question is not asking about, and select the answer that would be correct in a production DoD environment. The exam wants <b>AWS's published, simplified model</b>. When two answers are both defensible and one is simpler, <b>the simpler one is the exam's answer</b>.</div>
+
+      <table>
+        <tr><th>Trap</th><th>What your instinct says</th><th>What CLF wants</th></tr>
+        <tr><td><b>Shared responsibility on managed services</b></td><td>"It depends on the service model, the data classification, and the inherited controls."</td><td>AWS handles security <i>of</i> the cloud. You handle security <i>in</i> the cloud. Data and access control are never AWS's job, regardless of how managed the service is.</td></tr>
+        <tr><td><b>"Most secure" questions</b></td><td>Defense in depth, so layer several of these.</td><td>One named service, the obvious one. Pick it.</td></tr>
+        <tr><td><b>"Most cost-effective" questions</b></td><td>Depends on commitment horizon, workload variability, and reserved capacity already held.</td><td>Steady state, so Reserved or Savings Plan. Interruptible, so Spot. Unpredictable, so On-Demand. No further nuance.</td></tr>
+        <tr><td><b>SCPs</b></td><td>Effective permissions are the intersection of SCP, identity policy, resource policy, permission boundary, and session policy.</td><td>SCPs do not grant permissions. They cap what IAM can allow. IAM still needs an explicit Allow.</td></tr>
+        <tr><td><b>Encryption</b></td><td>Depends on key custody model, HSM backing, and rotation policy.</td><td>KMS for managed keys, CloudHSM for dedicated hardware. Done.</td></tr>
+        <tr><td><b>Support tiers</b></td><td>Nobody memorizes SLA tables.</td><td>Memorize the SLA table. It is tested as an exact match and it is free points.</td></tr>
+      </table>
+
+      <h3>Service names that look alike and cost people the exam</h3>
+      <ul>
+        <li><b>CloudTrail vs CloudWatch vs Config:</b> who did it, versus how is it performing, versus what changed and is it compliant.</li>
+        <li><b>Inspector vs GuardDuty vs Macie:</b> vulnerability assessment, versus threat detection from logs, versus sensitive data discovery in S3.</li>
+        <li><b>Kinesis Data Streams vs Firehose:</b> custom real-time processing you build, versus managed delivery straight to a destination.</li>
+        <li><b>Athena vs Redshift vs EMR:</b> query S3 in place, versus a data warehouse, versus a managed big-data cluster.</li>
+        <li><b>SQS vs SNS vs EventBridge:</b> queue for decoupling, versus pub/sub fan-out, versus event bus with routing rules.</li>
+        <li><b>Comprehend vs Textract vs Rekognition:</b> meaning from text, versus text from documents, versus objects from images.</li>
+        <li><b>Trusted Advisor vs Well-Architected Tool:</b> automated account checks, versus a structured self-review workshop.</li>
+      </ul>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= DRILL ================= -->
+    <section id="s-drill">
+      <h2>The 40-Item Recall Drill</h2>
+      <p>Cover the right column. Go down the list naming the purpose out loud. Anything you hesitate on goes back into the next pass. This list is deliberately weighted toward what your background does <b>not</b> cover, so it is not a balanced service list and is not meant to be.</p>
+
+      <h3>Analytics and ML/AI</h3>
+      <table>
+        <tr><th>Service</th><th>One sentence</th></tr>
+        <tr><td>Kinesis Data Streams</td><td>Ingest real-time streaming data for custom processing you write.</td></tr>
+        <tr><td>Kinesis Data Firehose</td><td>Managed delivery of streaming data to S3, Redshift, or OpenSearch with no code.</td></tr>
+        <tr><td>Athena</td><td>Serverless SQL queries directly against data sitting in S3.</td></tr>
+        <tr><td>Glue</td><td>Serverless ETL and a data catalog.</td></tr>
+        <tr><td>EMR</td><td>Managed Hadoop and Spark clusters for big-data processing.</td></tr>
+        <tr><td>QuickSight</td><td>Business intelligence dashboards and visualization.</td></tr>
+        <tr><td>Data Exchange</td><td>Find and subscribe to third-party datasets.</td></tr>
+        <tr><td>SageMaker</td><td>Build, train, and deploy your own machine learning models.</td></tr>
+        <tr><td>Rekognition</td><td>Image and video analysis, objects and faces.</td></tr>
+        <tr><td>Transcribe</td><td>Speech to text.</td></tr>
+        <tr><td>Polly</td><td>Text to speech.</td></tr>
+        <tr><td>Translate</td><td>Language translation.</td></tr>
+        <tr><td>Comprehend</td><td>Natural language processing, sentiment and entities from text.</td></tr>
+        <tr><td>Textract</td><td>Extract text and structured data from scanned documents.</td></tr>
+        <tr><td>Lex</td><td>Conversational chatbots, the Alexa engine.</td></tr>
+        <tr><td>Kendra</td><td>Intelligent enterprise search.</td></tr>
+        <tr><td>Personalize</td><td>Real-time recommendations.</td></tr>
+        <tr><td>Fraud Detector</td><td>Detect potentially fraudulent online activity.</td></tr>
+      </table>
+
+      <h3>Integration, compute and developer tooling</h3>
+      <table>
+        <tr><th>Service</th><th>One sentence</th></tr>
+        <tr><td>SQS</td><td>Managed message queue that decouples producers from consumers.</td></tr>
+        <tr><td>SNS</td><td>Pub/sub notifications fanned out to many subscribers.</td></tr>
+        <tr><td>EventBridge</td><td>Serverless event bus that routes events by rule, including from SaaS sources.</td></tr>
+        <tr><td>Step Functions</td><td>Visual orchestration of multi-step serverless workflows.</td></tr>
+        <tr><td>API Gateway</td><td>Managed front door for creating and securing APIs.</td></tr>
+        <tr><td>Elastic Beanstalk</td><td>Upload code and AWS provisions and manages the platform under it.</td></tr>
+        <tr><td>Lightsail</td><td>Simplified fixed-price virtual servers for small workloads.</td></tr>
+        <tr><td>App Runner</td><td>Deploy a containerized web app from source with no infrastructure work.</td></tr>
+        <tr><td>Batch</td><td>Run large-scale batch computing jobs on managed capacity.</td></tr>
+        <tr><td>Outposts</td><td>AWS hardware and services running in your own data center.</td></tr>
+        <tr><td>Local Zones</td><td>AWS infrastructure placed near a metro area for low latency.</td></tr>
+        <tr><td>Wavelength</td><td>AWS compute embedded inside 5G carrier networks for edge latency.</td></tr>
+        <tr><td>Amplify</td><td>Build and host full-stack web and mobile front ends.</td></tr>
+        <tr><td>AppSync</td><td>Managed GraphQL APIs.</td></tr>
+        <tr><td>Cloud9</td><td>Browser-based IDE.</td></tr>
+        <tr><td>CodePipeline</td><td>Orchestrates the CI/CD pipeline across the other Code* services.</td></tr>
+      </table>
+
+      <h3>Billing, cost and governance</h3>
+      <table>
+        <tr><th>Service</th><th>One sentence</th></tr>
+        <tr><td>Cost Explorer</td><td>Visualize and analyze historical spend, and forecast forward.</td></tr>
+        <tr><td>AWS Budgets</td><td>Set a threshold and get alerted before you blow through it.</td></tr>
+        <tr><td>Cost and Usage Report</td><td>The most granular raw billing data, delivered to S3.</td></tr>
+        <tr><td>Cost Anomaly Detection</td><td>Machine learning that flags unusual spend automatically.</td></tr>
+        <tr><td>Pricing Calculator</td><td>Estimate cost of an architecture <i>before</i> you build it.</td></tr>
+        <tr><td>Billing Conductor</td><td>Customize billing views and rates for internal chargeback.</td></tr>
+        <tr><td>Control Tower</td><td>Set up and govern a secure multi-account landing zone.</td></tr>
+        <tr><td>License Manager</td><td>Track and enforce software license usage.</td></tr>
+      </table>
+
+      <div class="callout tip"><span class="lbl">How to use this</span> Twenty minutes on Day 3, ten minutes on Day 4, and one final pass Wednesday morning. If you can do this list clean, Domain 3 stops being your risk.</div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+    <!-- ================= FALLBACK ================= -->
+    <section id="s-fallback">
+      <h2>If You Lose a Day</h2>
+
+      <h3>Two-day compression, exam Monday 24 August</h3>
+      <p>Use this if you need the badge itself in hand by Thursday rather than just the exam sat, since it buys two business days of result-turnaround margin.</p>
+      <table>
+        <tr><th>Day</th><th>Plan</th></tr>
+        <tr><td><b>Sat 22</b></td><td>Baseline test, 25 min. Domain 4 end to end, 75 min. Support table drill to clean, 20 min. The 40-item drill list, first pass, 30 min.</td></tr>
+        <tr><td><b>Sun 23</b></td><td>Domain 3 long tail only, so Block A of Day 2 and Block A of Day 3 merged and read fast, 75 min. Domain 1 vocabulary, 30 min. One full timed practice exam, 90 min. Review every explanation.</td></tr>
+        <tr><td><b>Mon 24</b></td><td>Morning: Cram Jam plus 40-item drill, 40 min. Sit the exam.</td></tr>
+      </table>
+      <p class="legend">This drops the Domain 2 skim entirely and relies on your CISSP background carrying 30% of the exam unrehearsed. That is an acceptable bet for you specifically and would not be for most candidates.</p>
+
+      <h3>One-day emergency, exam Sunday</h3>
+      <p>Cram Jam, the support-plan table, the 40-item drill list, and one practice exam. Roughly four hours. It is a real gamble and the honest advice is to move the date instead, since rescheduling is free.</p>
+
+      <div class="footer">
+        <p><b>Sources:</b> domain weights and exam mechanics from the official AWS CLF-C02 exam guide; result-turnaround and scheduling policy from the AWS Certification FAQ and the AWS Certification after-testing policy pages; support-plan tiers and response times from the AWS Premium Support plan comparison. Verified August 2026. Confirm current pricing, exam version, and service details against official AWS documentation before booking. Not affiliated with or endorsed by AWS.</p>
+      </div>
+      <p class="backtop"><a href="#top">&uarr; back to top</a></p>
+    </section>
+
+  </main>
+  </div>
+  <script src="../assets/scrollspy.js"></script>
+  </body></html>
