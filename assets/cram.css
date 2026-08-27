@@ -7,14 +7,14 @@
   --ink:#1b2733; --muted:#5b6b7b; --line:#d8e0e8; --bg:#eef1f4;
   --box:#ffffff; --good:#1a8a53; --bad:#c0392b; --code-bg:#eef2f6;
 }
-body.theme-splunk   { --accent:#5EB226; --accent-d:#4a9018; --nav:#14181b; }
+body.theme-splunk       { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; }
 body.theme-security { --accent:#E02B34; --accent-d:#b81f27; --nav:#182a3f; }
 body.theme-azure    { --accent:#0A84D4; --accent-d:#005a9e; --nav:#1f334f; }
 body.theme-terraform{ --accent:#8850CF; --accent-d:#6b3aa0; --nav:#241539; }
 body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; }
-body.theme-aws-clf  { --accent:#01A88D; --accent-d:#017c68; --nav:#0f2f30; }
-body.theme-aws-scs  { --accent:#DD344C; --accent-d:#b0182f; --nav:#2b1218; }
-body.theme-splunk-admin { --accent:#00A9CE; --accent-d:#00778f; --nav:#0b1f26; }
+body.theme-aws-clf      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; }
+body.theme-aws-scs      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; }
+body.theme-splunk-admin { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; }
 
 *{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);

@@ -25,14 +25,16 @@
   --code-bg:#f0f3f6;
   --sidebar-w:310px;
 }
-body.theme-splunk   { --accent:#5EB226; --accent-d:#4a9018; --nav:#14181b; --nav-2:#28382c; }
+/* Vendor brand hex: AWS #FF9900 (Smile Orange), Splunk #65A637.
+   All AWS certs share the AWS palette; all Splunk certs share the Splunk palette. */
+body.theme-splunk       { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; --nav-2:#28382c; }
 body.theme-security { --accent:#E02B34; --accent-d:#b81f27; --nav:#182a3f; --nav-2:#2b4a6b; }
 body.theme-azure    { --accent:#0A84D4; --accent-d:#005a9e; --nav:#1f334f; --nav-2:#345183; }
 body.theme-terraform{ --accent:#8850CF; --accent-d:#6b3aa0; --nav:#241539; --nav-2:#442c66; }
 body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; --nav-2:#4a2020; }
-body.theme-aws-clf  { --accent:#01A88D; --accent-d:#017c68; --nav:#0f2f30; --nav-2:#1d5b56; }
-body.theme-aws-scs  { --accent:#DD344C; --accent-d:#b0182f; --nav:#2b1218; --nav-2:#5c2430; }
-body.theme-splunk-admin { --accent:#00A9CE; --accent-d:#00778f; --nav:#0b1f26; --nav-2:#14434f; }
+body.theme-aws-clf      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; --nav-2:#31465f; }
+body.theme-aws-scs      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; --nav-2:#31465f; }
+body.theme-splunk-admin { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; --nav-2:#28382c; }
 
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
