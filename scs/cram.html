@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCS-C03 — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-aws-scs">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ AWS SCS-C03 — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>65 Q</b> · 170 min · pass <b>750</b>/1000<br>
+      50 scored + 15 unscored · $300 · 3-yr valid<br>
+      IAM 20% · Infra 18% · Data 18% · Detect 16% · IR 14% · Govern 14%
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Shared Responsibility &amp; IAM Logic</h2>
+      <ul>
+        <li><span class="k">Shared Responsibility:</span> AWS = security <b>OF</b> cloud; you = security <b>IN</b> cloud.</li>
+        <li><b>Explicit Deny &gt; any Allow.</b> Default = implicit deny.</li>
+        <li>Effective perms = intersection of identity + resource policy + boundary + SCP + RCP.</li>
+        <li>Same-account: <b>either</b> side allows. Cross-account: <b>both</b> sides must allow.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Detection (16%)</h2>
+      <table class="mini">
+        <tr><th>Job</th><th>Service</th></tr>
+        <tr><td>Threat detection, no agents</td><td><b>GuardDuty</b></td></tr>
+        <tr><td>Aggregate findings vs standards</td><td><b>Security Hub</b></td></tr>
+        <tr><td>Root-cause graph/investigation</td><td><b>Detective</b></td></tr>
+        <tr><td>CVE scan EC2/ECR/λ</td><td><b>Inspector</b></td></tr>
+        <tr><td>PII discovery in S3</td><td><b>Macie</b></td></tr>
+        <tr><td>Config compliance + remediation</td><td><b>Config</b></td></tr>
+        <tr><td>Normalized security data lake (OCSF)</td><td><b>Security Lake</b></td></tr>
+      </table>
+      <p>CloudTrail: mgmt events default/free, <b>data events off by default</b> ($). <b>Insights</b> = ML anomaly volume/error spikes. <b>Org trail</b> = can't be disabled by members. Flow Logs = metadata not payload.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Incident Response (14%)</h2>
+      <p><b>Compromised EC2:</b> isolate (quarantine SG) → snapshot/memory capture → revoke creds → investigate (Detective) → restore from clean AMI.</p>
+      <p><b>Leaked access key:</b> deactivate → review CloudTrail → rotate downstream → explicit Deny → delete.</p>
+      <p><b>Compromised role:</b> explicit Deny → <b>revoke active sessions</b> (kills existing temp creds) → tighten trust policy.</p>
+      <div class="tip">Order matters: <b>isolate → investigate → remediate → recover.</b></div>
+      <p>Test IR plans: <b>FIS</b> (fault injection), <b>Resilience Hub</b> (recovery objectives). Automate: Automated Forensics Orchestrator for EC2, Step Functions, EventBridge, Application Recovery Controller.</p>
+    </div>
+
+    <div class="box">
+      <h2>Infrastructure Security (18%)</h2>
+      <table class="mini">
+        <tr><th>Threat</th><th>Use</th></tr>
+        <tr><td>SQLi/XSS, rate-limit HTTP</td><td><b>WAF</b></td></tr>
+        <tr><td>DDoS</td><td><b>Shield</b> (Adv=$3k/mo, 24/7 DRT)</td></tr>
+        <tr><td>VPC-wide stateful/domain filter</td><td><b>Network Firewall</b></td></tr>
+        <tr><td>3rd-party inline inspection</td><td><b>GWLB</b> (GENEVE)</td></tr>
+        <tr><td>Zero-trust app access, no VPN</td><td><b>Verified Access</b></td></tr>
+        <tr><td>Block malicious DNS</td><td><b>R53 Resolver DNS Firewall</b></td></tr>
+      </table>
+      <p><b>SG</b> = instance, stateful, allow-only. <b>NACL</b> = subnet, stateless, allow+deny, numbered. <b>IMDSv2</b> = token required, blocks SSRF credential theft. Admin access → <b>SSM Session Manager</b> (no bastion, logged).</p>
+      <p>Gateway endpoint (S3/DynamoDB, free) vs Interface/PrivateLink (other services, $). Direct Connect + <b>MACsec</b> = encrypt the dedicated link itself.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Identity &amp; Access Mgmt (20%)</h2>
+      <table class="mini">
+        <tr><th>Scenario</th><th>Use</th></tr>
+        <tr><td>Workforce SSO, many accounts</td><td><b>IAM Identity Center</b></td></tr>
+        <tr><td>Customer sign-in for app</td><td><b>Cognito User Pool</b></td></tr>
+        <tr><td>Exchange token → AWS creds</td><td><b>Cognito Identity Pool</b></td></tr>
+        <tr><td>CI/CD, no stored keys</td><td><b>OIDC + AssumeRoleWithWebIdentity</b></td></tr>
+        <tr><td>Non-AWS workload needs AWS creds</td><td><b>IAM Roles Anywhere</b></td></tr>
+        <tr><td>3rd party assumes your role</td><td>Cross-account role + <b>external ID</b></td></tr>
+        <tr><td>Fine-grained app-level authz</td><td><b>Verified Permissions</b> (Cedar)</td></tr>
+      </table>
+      <p><b>ABAC</b> = tag-matching, scales across teams. <b>Permissions boundary</b> = caps max perms of an identity. <b>Session policy</b> = caps one AssumeRole session. <b>Access Analyzer</b> = external + unused access findings.</p>
+    </div>
+
+    <div class="box">
+      <h2>Data Protection (18%)</h2>
+      <table class="mini">
+        <tr><th>S3 mode</th><th>Keys</th></tr>
+        <tr><td>SSE-S3</td><td>AWS-owned, default</td></tr>
+        <tr><td>SSE-KMS</td><td>CMK, auditable; Bucket Keys cut KMS calls</td></tr>
+        <tr><td>SSE-C</td><td>you supply per-request</td></tr>
+        <tr><td>DSSE-KMS</td><td>dual-layer AES-256</td></tr>
+      </table>
+      <p><b>EBS/RDS</b> encryption set at creation; re-encrypt = snapshot→copy w/ KMS key→restore. <b>Secrets Manager</b> = built-in rotation. <b>Parameter Store</b> = cheaper, no rotation. <b>Object Lock</b> = WORM.</p>
+      <div class="warn">Imported KMS key material <b>does NOT</b> auto-rotate — only AWS-generated keys do (annual).</div>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Security Foundations &amp; Governance (14%)</h2>
+      <table class="mini">
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Cap max perms, your principals org-wide</td><td><b>SCP</b></td></tr>
+        <tr><td>Restrict access to your resources (incl. outside org)</td><td><b>RCP</b></td></tr>
+        <tr><td>Enforce a config state directly</td><td><b>Declarative policy</b></td></tr>
+        <tr><td>Governed landing zone fast</td><td><b>Control Tower</b></td></tr>
+        <tr><td>Share resources across accounts</td><td><b>RAM</b></td></tr>
+        <tr><td>Self-service governed products</td><td><b>Service Catalog</b></td></tr>
+        <tr><td>Central WAF/Shield/SG policy org-wide</td><td><b>Firewall Manager</b></td></tr>
+        <tr><td>Continuous audit evidence</td><td><b>Audit Manager</b></td></tr>
+        <tr><td>AWS's own compliance reports</td><td><b>Artifact</b></td></tr>
+      </table>
+      <p><b>SCP/RCP never grant</b> — only cap. Delegated admin account runs GuardDuty/Security Hub/Macie/Firewall Manager org-wide, not the management account.</p>
+    </div>
+
+    <div class="box">
+      <h2>KMS Deep Cuts</h2>
+      <ul>
+        <li><b>Key policy is the root of trust.</b> IAM alone is not enough: the key policy must delegate to IAM (<span class="mono">"Principal":{"AWS":"arn:aws:iam::111122223333:root"}</span>) or no IAM policy can reach the key.</li>
+        <li><b>Envelope encryption:</b> KMS wraps a data key; the data key encrypts the data. <span class="mono">GenerateDataKey</span> returns plaintext + ciphertext copy.</li>
+        <li><b>Grants</b> = temporary, programmatic, granular; used by AWS services on your behalf. <b>Key policy</b> = durable. <b>IAM</b> = account-wide.</li>
+        <li>Rotation: AWS-generated symmetric CMK rotates <b>annually</b>, old material retained for decrypt. Imported material and asymmetric keys: <span class="bad">no auto-rotation</span>.</li>
+        <li><b>Multi-Region keys</b> = same key ID + material in several Regions, so ciphertext is portable. Independent keys are not.</li>
+        <li><b>AWS managed</b> (<span class="mono">aws/service</span>) = free, no policy control. <b>Customer managed</b> = $1/mo, full policy + rotation control, required for cross-account.</li>
+        <li><b>CloudHSM</b> = single-tenant, FIPS 140-2 Level 3, you own the keys and the availability problem.</li>
+      </ul>
+      <div class="warn">Cross-account KMS needs <b>three</b> things: key policy allows the external account, that account's IAM policy allows the call, and the resource policy allows the action.</div>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Logging: What Records What</h2>
+      <table class="mini">
+        <tr><th>Question</th><th>Source</th></tr>
+        <tr><td>Who called which API</td><td><b>CloudTrail</b> management events</td></tr>
+        <tr><td>Who read/wrote an S3 object</td><td>CloudTrail <b>data events</b> (off by default, $)</td></tr>
+        <tr><td>Unusual API volume / error spike</td><td>CloudTrail <b>Insights</b></td></tr>
+        <tr><td>Accepted/rejected traffic metadata</td><td><b>VPC Flow Logs</b> (no payload)</td></tr>
+        <tr><td>Which domains an instance resolved</td><td><b>Route 53 Resolver query logs</b></td></tr>
+        <tr><td>HTTP request detail at the edge</td><td>ALB / CloudFront access logs</td></tr>
+        <tr><td>Splunk-style search over log files</td><td>CloudWatch Logs Insights</td></tr>
+        <tr><td>OS / app internals</td><td><b>CloudWatch agent</b> (nothing else sees inside the guest)</td></tr>
+      </table>
+      <p>Tamper evidence: <b>log file validation</b> (digest files) + <b>S3 Object Lock</b> + a separate, restricted log-archive account. Org trail cannot be turned off by a member account.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Condition Keys That Decide Answers</h2>
+      <table class="mini">
+        <tr><th>Key</th><th>What it pins</th></tr>
+        <tr><td><span class="mono">aws:PrincipalOrgID</span></td><td>Caller is in my org, no ARN lists</td></tr>
+        <tr><td><span class="mono">aws:SourceArn</span> / <span class="mono">aws:SourceAccount</span></td><td><b>Confused deputy</b> fix for service principals</td></tr>
+        <tr><td><span class="mono">aws:SecureTransport</span></td><td>Deny plaintext HTTP</td></tr>
+        <tr><td><span class="mono">aws:PrincipalTag</span> / <span class="mono">aws:ResourceTag</span></td><td>ABAC matching</td></tr>
+        <tr><td><span class="mono">kms:ViaService</span></td><td>Key usable only through a named service</td></tr>
+        <tr><td><span class="mono">kms:EncryptionContext</span></td><td>Binds ciphertext to a context, authenticated</td></tr>
+        <tr><td><span class="mono">s3:x-amz-server-side-encryption</span></td><td>Reject unencrypted PUTs</td></tr>
+        <tr><td><span class="mono">aws:SourceIp</span> / <span class="mono">aws:SourceVpce</span></td><td>Network-pin a resource policy</td></tr>
+        <tr><td><span class="mono">sts:ExternalId</span></td><td>Third-party role assumption</td></tr>
+        <tr><td><span class="mono">aws:MultiFactorAuthPresent</span></td><td>Require MFA for sensitive actions</td></tr>
+      </table>
+      <div class="tip">If a question says "without maintaining a list of account IDs," the answer is almost always <span class="mono">aws:PrincipalOrgID</span>.</div>
+    </div>
+
+    <div class="box">
+      <h2>Hard Numbers</h2>
+      <ul>
+        <li>KMS scheduled key deletion: <b>7–30 day</b> waiting window.</li>
+        <li>GuardDuty free trial: <b>30 days</b>.</li>
+        <li>Shield Advanced: <b>$3,000/month</b> per org, 1-yr commitment.</li>
+        <li>Secrets Manager: rotation as often as <b>daily</b>; no built-in rotation in Parameter Store.</li>
+        <li>Passing score: <b>750</b>/1000. Exam: <b>65 Q</b> (50 scored + 15 unscored), <b>170 min</b>, <b>$300</b>.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Keyword → Answer</h2>
+      <ul>
+        <li>"no long-lived keys, non-AWS workload" → <b>IAM Roles Anywhere</b></li>
+        <li>"CI/CD assumes role, no stored keys" → <b>OIDC federation</b></li>
+        <li>"immutable, tamper-evident logs" → <b>S3 Object Lock + log file validation</b></li>
+        <li>"third-party firewall appliance inline" → <b>Gateway Load Balancer</b></li>
+        <li>"zero trust, no VPN client" → <b>Verified Access</b></li>
+        <li>"cap what my accounts can ever do" → <b>SCP</b></li>
+        <li>"restrict who reaches my resource, even outside org" → <b>RCP</b></li>
+        <li>"dedicated HSM / FIPS 140-2 L3" → <b>CloudHSM</b></li>
+        <li>"secret needs auto-rotation" → <b>Secrets Manager</b></li>
+        <li>"find unintended external access" → <b>IAM Access Analyzer</b></li>
+        <li>"normalize logs for a SIEM" → <b>Security Lake (OCSF)</b></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Top Traps</h2>
+      <div class="warn">
+        SCP/RCP ≠ grant · WAF(app-layer) vs Shield(DDoS) vs Network Firewall(VPC-wide) · KMS(managed) vs CloudHSM(dedicated/FIPS-L3) · Gateway(free) vs Interface(paid) endpoint · Secrets Manager(rotates) vs Parameter Store(doesn't) · same-account(either side) vs cross-account(both sides) · imported KMS key material never auto-rotates · isolate before investigate before remediate before recover
+      </div>
+      <p class="tip">Read the <b>last sentence first</b>: "MOST secure," "LEAST operational overhead," "with LEAST disruption" — that qualifier picks the winner between two right-looking answers.</p>
+    </div>
+
+    <div class="box">
+      <h2>Domain Weights</h2>
+      <table class="mini">
+        <tr><th>Domain</th><th>%</th></tr>
+        <tr><td>4 · Identity and Access Management</td><td><b>20</b></td></tr>
+        <tr><td>3 · Infrastructure Security</td><td><b>18</b></td></tr>
+        <tr><td>5 · Data Protection</td><td><b>18</b></td></tr>
+        <tr><td>1 · Detection</td><td><b>16</b></td></tr>
+        <tr><td>2 · Incident Response</td><td><b>14</b></td></tr>
+        <tr><td>6 · Security Foundations and Governance</td><td><b>14</b></td></tr>
+      </table>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · AWS SCS-C03 · pairs with the full study guide · verify limits/pricing against current AWS docs · not affiliated with AWS.</div>
+</div>
+</body>
+</html>

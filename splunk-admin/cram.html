@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPLK-1003 — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-splunk-admin">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ Splunk SPLK-1003 — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>56 Q</b> · 60 min (~3 min agreement) · Pro-level<br>
+      $130 · 3-yr valid · Pearson VUE<br>
+      Prereq: <b>Power User (hard)</b>
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Blueprint Weights</h2>
+      <ul>
+        <li><b>10%</b> each: Indexes · Distributed Search · Forwarder Management</li>
+        <li><b>5%</b> each (14 topics): everything else — Admin Basics, License, Config Files, Users, Auth, GDI, GDI-Staging, Configuring Forwarders, Monitor Inputs, Network/Scripted, Agentless, Fine Tuning, Parsing, Manipulating Raw Data</li>
+        <li>Getting Data In (9 topics combined) ≈ <b>half the exam</b>.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Prerequisite</h2>
+      <ul>
+        <li><b>Power User is a REAL hard prerequisite</b> for Admin (unlike Power User's own SPLK-1001, which is optional).</li>
+        <li>Confirmed in the official blueprint PDF's last page and the cert-track page. Community reports registration is blocked without it.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Components</h2>
+      <ul>
+        <li><b>Forwarder</b> ships data. <b>Indexer</b> parses/stores/searches its own data. <b>Search head</b> dispatches + merges.</li>
+        <li><b>License manager</b> tracks GB/day. <b>Deployment server</b> pushes config. <b>Monitoring Console</b> = health dashboard.</li>
+        <li>"master" naming → "manager" in recent releases (license/cluster).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Licensing</h2>
+      <ul>
+        <li>Metered by <b>daily indexed GB</b>, not retention or user count.</li>
+        <li>Classic model: <b>5 warnings / 30 days</b> → search blocked.</li>
+        <li><b>Since 6.5, no-enforcement license</b>: search stays up even after 5 warnings — <span class="k">version-sensitive, verify current docs</span>.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Config Files &amp; Precedence</h2>
+      <ul>
+        <li>Order (high→low): <code class="mono">system/local</code> &gt; <code class="mono">apps/&lt;app&gt;/local</code> &gt; <code class="mono">users/.../local</code> &gt; <code class="mono">apps/&lt;app&gt;/default</code> &gt; <code class="mono">system/default</code>.</li>
+        <li><b>local beats default</b>; <b>system/local always wins</b>.</li>
+        <li><code class="mono">btool &lt;conf&gt; list --debug</code> = effective config + source file. #1 troubleshooting tool.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Bucket Lifecycle</h2>
+      <table class="mini">
+        <tr><th>State</th><th>Searchable?</th></tr>
+        <tr><td>Hot</td><td class="good">Yes</td></tr>
+        <tr><td>Warm</td><td class="good">Yes</td></tr>
+        <tr><td>Cold</td><td class="good">Yes</td></tr>
+        <tr><td><b>Frozen</b></td><td class="bad">No</td></tr>
+        <tr><td>Thawed</td><td class="good">Yes</td></tr>
+      </table>
+      <p><span class="k">frozenTimePeriodInSecs</span> (age) or <span class="k">maxTotalDataSizeMB</span> (size) — whichever hits first, freezes.</p>
+    </div>
+
+    <div class="box">
+      <h2>Indexes.conf</h2>
+      <ul>
+        <li><code class="mono">homePath</code>=hot/warm, <code class="mono">coldPath</code>=cold, <code class="mono">thawedPath</code>=thawed.</li>
+        <li><code class="mono">maxHotSpanSecs</code>/<code class="mono">maxDataSize</code> roll hot→warm.</li>
+        <li><b>Fishbucket</b> (<code class="mono">_thefishbucket</code>) = tracks read files (CRC+offset) so monitor inputs don't re-read on restart.</li>
+        <li><code class="mono">check-integrity</code> verifies bucket hashes (needs <code class="mono">enableDataIntegrityControl</code>).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Users &amp; Roles</h2>
+      <ul>
+        <li>Built-in: <b>admin</b> (full), <b>power</b> (edit shared objects, schedule), <b>user</b> (own private objects).</li>
+        <li><code class="mono">authorize.conf</code>: <code class="mono">importRoles</code>=inherit, <code class="mono">srchFilter</code>=auto search filter, <code class="mono">srchIndexesAllowed</code>/<code class="mono">Default</code>, <code class="mono">srchDiskQuota</code> (def 100MB), <code class="mono">srchJobsQuota</code> (def 3).</li>
+        <li>Multi-role user = <b>union</b> of capabilities, most permissive quotas.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Authentication</h2>
+      <ul>
+        <li>Built-in local auth, <b>LDAP</b> (map groups→roles, roles still defined in authorize.conf), <b>SAML</b> SSO, scripted auth.</li>
+        <li><b>MFA</b> layers on top of an existing method, not standalone.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Forwarders</h2>
+      <table class="mini">
+        <tr><th>Type</th><th>Note</th></tr>
+        <tr><td><b>UF</b></td><td>No parsing/indexing. Cheap, scale wide.</td></tr>
+        <tr><td><b>HF</b></td><td>Full instance, parses/transforms before forwarding.</td></tr>
+      </table>
+      <p><code class="mono">outputs.conf</code>: <span class="k">autoLB</span> (only supported mode) · <span class="k">autoLBFrequency</span> def <b>30s</b> · <span class="k">useACK</span> = wait for delivery confirmation · <span class="k">forceTimebasedAutoLB</span> = hard mid-stream switch.</p>
+    </div>
+
+    <div class="box">
+      <h2>Forwarder Management</h2>
+      <ul>
+        <li><b>Deployment server</b> pushes apps to <b>deployment clients</b> grouped by <b>server classes</b> (<code class="mono">serverclass.conf</code>, whitelist/blacklist match).</li>
+        <li><code class="mono">deploymentclient.conf</code>: <span class="k">phoneHomeIntervalInSecs</span> default <b>60s</b>. <span class="k">clientName</span> filters independent of host/IP.</li>
+        <li>Monitor via <b>Settings ▸ Forwarder Management</b> or Monitoring Console.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Distributed Search</h2>
+      <ul>
+        <li><b>Search head</b> dispatches → <b>search peers</b> run locally → head merges.</li>
+        <li><b>Knowledge bundle</b> replicated to peers so they apply the same knowledge objects.</li>
+        <li><code class="mono">distsearch.conf</code> / <code class="mono">splunk add search-server</code> adds a peer.</li>
+        <li>Scaling: single head → multiple independent heads → <b>Search Head Cluster</b> (captain + deployer).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Getting Data In — Inputs</h2>
+      <table class="mini">
+        <tr><th>Input</th><th>Key setting</th></tr>
+        <tr><td>Monitor</td><td><code class="mono">whitelist</code>/<code class="mono">blacklist</code>, <code class="mono">recursive</code>, <code class="mono">crcSalt</code>, <code class="mono">followTail</code></td></tr>
+        <tr><td>TCP/UDP</td><td><code class="mono">connection_host</code>, UDP = no delivery guarantee</td></tr>
+        <tr><td>Scripted</td><td><code class="mono">interval</code>, script in app <code class="mono">bin/</code></td></tr>
+        <tr><td>WMI</td><td>agentless, remote pull, needs creds + DCOM/RPC</td></tr>
+        <tr><td>HEC</td><td>token auth, HTTP(S), port 8088, no forwarder needed</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">3 Indexing Phases</h2>
+      <ol>
+        <li><b>Input</b> — read source, tag host/source/sourcetype.</li>
+        <li><b>Parsing</b> — line-break, timestamp, index-time transforms. Happens once, on first full instance (HF or indexer).</li>
+        <li><b>Indexing</b> — write to bucket, becomes searchable.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h2>Parsing / props.conf</h2>
+      <ul>
+        <li><code class="mono">SHOULD_LINEMERGE</code>, <code class="mono">LINE_BREAKER</code>, <code class="mono">BREAK_ONLY_BEFORE</code>, <code class="mono">MAX_EVENTS</code>.</li>
+        <li>Timestamp: <code class="mono">TIME_PREFIX</code>/<code class="mono">TIME_FORMAT</code>; no match → falls back to <b>index time</b>.</li>
+        <li>TZ: event &gt; sourcetype/input <code class="mono">TZ</code> &gt; host system TZ.</li>
+        <li><b>Data Preview</b> = validate before committing an input.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Manipulating Raw Data</h2>
+      <ul>
+        <li>Transform = <code class="mono">transforms.conf</code> regex, invoked via <code class="mono">TRANSFORMS-x</code> in <code class="mono">props.conf</code>.</li>
+        <li><code class="mono">DEST_KEY</code>: <span class="k">_raw</span>=mask/delete · <span class="k">MetaData:Sourcetype/Host</span>=override · <span class="k">_MetaData:Index</span>=route · <span class="k">queue</span>+<span class="k">FORMAT=nullQueue</span>=drop entirely.</li>
+        <li><code class="mono">SEDCMD-x = s/regex/repl/flags</code> = lightweight sed-style raw-text edit.</li>
+      </ul>
+      <div class="warn">Index-time changes are <b>permanent</b> — no search-time undo.</div>
+    </div>
+
+    <div class="box">
+      <h2>CLI Reference</h2>
+      <table class="mini">
+        <tr><td><code class="mono">splunk start/stop/restart</code></td><td>control splunkd</td></tr>
+        <tr><td><code class="mono">splunk reload deploy-server</code></td><td>re-read serverclass.conf</td></tr>
+        <tr><td><code class="mono">splunk add monitor &lt;path&gt;</code></td><td>add file input</td></tr>
+        <tr><td><code class="mono">splunk list forward-server</code></td><td>show forwarding targets</td></tr>
+        <tr><td><code class="mono">splunk btool &lt;conf&gt; list --debug</code></td><td>effective config + source</td></tr>
+        <tr><td><code class="mono">splunk apply cluster-bundle</code></td><td>push bundle to indexer cluster</td></tr>
+        <tr><td><code class="mono">splunk edit user &lt;u&gt; -roles &lt;r&gt;</code></td><td>change role assignment</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Monitoring &amp; Troubleshooting</h2>
+      <ul>
+        <li><b>Monitoring Console</b> = fleet health. <code class="mono">_internal</code> = splunkd logs/metrics. <code class="mono">_audit</code> = user/search activity.</li>
+        <li><code class="mono">splunkd.log</code> = startup/license/forwarding errors. <code class="mono">metrics.log</code> = throughput/queue fill — first stop for slow ingestion.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Which File / Which Component</h2>
+      <table class="mini">
+        <tr><th>Task</th><th>Answer</th></tr>
+        <tr><td>Retention policy</td><td><code class="mono">indexes.conf</code></td></tr>
+        <tr><td>Define an input</td><td><code class="mono">inputs.conf</code></td></tr>
+        <tr><td>Point forwarder at indexers</td><td><code class="mono">outputs.conf</code></td></tr>
+        <tr><td>Line breaking / timestamps</td><td><code class="mono">props.conf</code></td></tr>
+        <tr><td>Mask / route / drop</td><td><code class="mono">transforms.conf</code></td></tr>
+        <tr><td>Roles &amp; quotas</td><td><code class="mono">authorize.conf</code></td></tr>
+        <tr><td>DS fleet grouping</td><td><code class="mono">serverclass.conf</code></td></tr>
+        <tr><td>Client → DS pointer</td><td><code class="mono">deploymentclient.conf</code></td></tr>
+        <tr><td>Search peers</td><td><code class="mono">distsearch.conf</code></td></tr>
+        <tr><td>MFA / LDAP / SAML</td><td><code class="mono">authentication.conf</code></td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Top Traps</h2>
+      <div class="warn">
+        Cold IS searchable, only frozen isn't · UF never parses (needs HF/indexer) · local &gt; default, system/local wins all · importRoles only ADDS capabilities · index-time transforms = no undo · phone-home default is 60s, not instant · no-enforcement license ≠ search blocked (version-sensitive) · WMI = agentless remote pull, not the default pattern · HEC needs zero forwarder
+      </div>
+      <div class="tip">~61 sec/question (56 Q / ~57 min). Flag hard config-file questions and return — don't stall on stanza-syntax recall.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · Splunk SPLK-1003 Enterprise Certified Admin · pairs with the full study guide · verify version-sensitive facts (esp. licensing) against current Splunk docs · not affiliated with Splunk.</div>
+</div>
+</body>
+</html>

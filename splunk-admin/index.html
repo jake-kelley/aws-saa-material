@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splunk Enterprise Certified Admin (SPLK-1003) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-splunk-admin">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">SPLUNK · SPLK-1003</span>
+      <h1>Enterprise Certified Admin</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What &amp; Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 17 Blueprint Topics</a>
+      <a href="#ov-conf">Configuration File Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details &amp; Logistics</a>
+      <a href="#t-basics">2 · Splunk Admin Basics <span class="kbd">5%</span></a>
+      <a href="#t-license">3 · License Management <span class="kbd">5%</span></a>
+      <a href="#t-conf">4 · Configuration Files <span class="kbd">5%</span></a>
+      <a href="#t-index">5 · Splunk Indexes <span class="kbd">10%</span></a>
+      <a href="#t-users">6 · User Management <span class="kbd">5%</span></a>
+      <a href="#t-auth">7 · Authentication Management <span class="kbd">5%</span></a>
+      <a href="#t-gdi">8 · Getting Data In <span class="kbd">5%</span></a>
+      <a href="#t-distsearch">9 · Distributed Search <span class="kbd">10%</span></a>
+      <a href="#t-staging">10 · Getting Data In — Staging <span class="kbd">5%</span></a>
+      <a href="#t-forwarders">11 · Configuring Forwarders <span class="kbd">5%</span></a>
+      <a href="#t-fwdmgmt">12 · Forwarder Management <span class="kbd">10%</span></a>
+      <a href="#t-monitor">13 · Monitor Inputs <span class="kbd">5%</span></a>
+      <a href="#t-network">14 · Network &amp; Scripted Inputs <span class="kbd">5%</span></a>
+      <a href="#t-agentless">15 · Agentless Inputs <span class="kbd">5%</span></a>
+      <a href="#t-finetune">16 · Fine Tuning Inputs <span class="kbd">5%</span></a>
+      <a href="#t-parsing">17 · Parsing Phase &amp; Data <span class="kbd">5%</span></a>
+      <a href="#t-transform">18 · Manipulating Raw Data <span class="kbd">5%</span></a>
+      <a href="#t-ref">19 · Reference: CLI &amp; Monitoring</a>
+      <a href="#t-decision">20 · Decision Guides &amp; Tables</a>
+      <a href="#t-materials">21 · Study Materials (Reddit)</a>
+      <a href="#t-plan">22 · Full Study Plan</a>
+      <a href="#t-tips">23 · Exam-Day Tips &amp; Traps</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>Splunk Enterprise Certified Admin</h1>
+      <p><b>Exam code SPLK-1003.</b> Validates that you can install, configure, and operate a Splunk Enterprise deployment: license management, configuration files and precedence, indexes and buckets, users/roles/authentication, getting data in through forwarders and inputs, the parsing pipeline, and distributed search. This page is a fast overview plus a thorough, topic-by-topic guide matched to the official exam blueprint.</p>
+      <span class="pill"><b>56</b> questions</span>
+      <span class="pill"><b>60</b> minutes</span>
+      <span class="pill">Professional-level</span>
+      <span class="pill"><b>$130</b> USD</span>
+      <span class="pill">Prereq: <b>Power User</b></span>
+      <span class="pill">Valid <b>3 years</b></span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>Splunk Enterprise Certified Admin</b> credential is the third and final rung of the Splunk Core track, reached after <b>Core Certified User (SPLK-1001)</b> and <b>Core Certified Power User (SPLK-1002)</b>. Where Power User proves you can build search-time knowledge objects, Admin proves you can stand up and run the platform itself: licensing, indexing, configuration precedence, user/role/auth management, and — the largest single chunk of the exam — getting data in through forwarders, inputs, and the parsing pipeline.</p>
+      <div class="callout note"><span class="lbl">Prerequisite — verified, not a myth here</span> Unlike SPLK-1002 (which has no gate), the <b>official Admin test blueprint states plainly</b>: "The prerequisite exam for this certification is: Splunk Core Certified Power User." The certification-track marketing page agrees. Community reports from Splunk Community and Reddit confirm registration is blocked without it — this is a real, enforced prerequisite, not folklore. Full detail in <a href="#t-exam">§1</a>.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Exam code</td><td>SPLK-1003</td></tr>
+        <tr><td>Questions</td><td>56 multiple choice / multiple response</td></tr>
+        <tr><td>Time</td><td>60 minutes total (includes ~3 min to review the exam agreement)</td></tr>
+        <tr><td>Level</td><td>Professional</td></tr>
+        <tr><td>Passing score</td><td>Not publicly published by Splunk — see §1 for what is/isn't confirmed</td></tr>
+        <tr><td>Cost</td><td>$130 USD per attempt</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE — test center or online proctored</td></tr>
+        <tr><td>Prerequisite</td><td><b>Splunk Core Certified Power User</b> (hard requirement, per official blueprint)</td></tr>
+        <tr><td>Validity</td><td>3 years from the date of the highest certification exam passed</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details &amp; Logistics</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 17 Blueprint Topics</h2>
+      <p>Splunk's blueprint doesn't group this exam into a handful of big weighted domains the way the Power User exam does — instead it lists <b>17 numbered topics</b>, mostly at 5%, with three topics bumped to 10%: <b>Splunk Indexes</b>, <b>Distributed Search</b>, and <b>Forwarder Management</b>. Getting Data In is really one giant theme split across six of the seventeen topics (Getting Data In, Staging, Configuring Forwarders, Forwarder Management, Monitor Inputs, Network/Scripted Inputs, Agentless Inputs, Fine Tuning, Parsing, and Manipulating Raw Data) — together that's roughly half the exam.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">10%</div><div class="nm">Splunk Indexes</div></div>
+        <div class="db"><div class="pct">10%</div><div class="nm">Distributed Search</div></div>
+        <div class="db"><div class="pct">10%</div><div class="nm">Forwarder Management</div></div>
+        <div class="db"><div class="pct">~50%</div><div class="nm">Getting Data In (9 topics combined)</div></div>
+      </div>
+      <table>
+        <tr><th>#</th><th>Topic</th><th>Weight</th><th>Deep dive</th></tr>
+        <tr><td>1.0</td><td>Splunk Admin Basics</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-basics">→ §2</a></td></tr>
+        <tr><td>2.0</td><td>License Management</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-license">→ §3</a></td></tr>
+        <tr><td>3.0</td><td>Splunk Configuration Files</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-conf">→ §4</a></td></tr>
+        <tr><td>4.0</td><td><b>Splunk Indexes</b></td><td><span class="tag d2">10%</span></td><td><a class="jump" href="#t-index">→ §5</a></td></tr>
+        <tr><td>5.0</td><td>Splunk User Management</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-users">→ §6</a></td></tr>
+        <tr><td>6.0</td><td>Splunk Authentication Management</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-auth">→ §7</a></td></tr>
+        <tr><td>7.0</td><td>Getting Data In</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-gdi">→ §8</a></td></tr>
+        <tr><td>8.0</td><td><b>Distributed Search</b></td><td><span class="tag d2">10%</span></td><td><a class="jump" href="#t-distsearch">→ §9</a></td></tr>
+        <tr><td>9.0</td><td>Getting Data In — Staging</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-staging">→ §10</a></td></tr>
+        <tr><td>10.0</td><td>Configuring Forwarders</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-forwarders">→ §11</a></td></tr>
+        <tr><td>11.0</td><td><b>Forwarder Management</b></td><td><span class="tag d2">10%</span></td><td><a class="jump" href="#t-fwdmgmt">→ §12</a></td></tr>
+        <tr><td>12.0</td><td>Monitor Inputs</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-monitor">→ §13</a></td></tr>
+        <tr><td>13.0</td><td>Network and Scripted Inputs</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-network">→ §14</a></td></tr>
+        <tr><td>14.0</td><td>Agentless Inputs</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-agentless">→ §15</a></td></tr>
+        <tr><td>15.0</td><td>Fine Tuning Inputs</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-finetune">→ §16</a></td></tr>
+        <tr><td>16.0</td><td>Parsing Phase and Data</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-parsing">→ §17</a></td></tr>
+        <tr><td>17.0</td><td>Manipulating Raw Data</td><td><span class="tag d1">5%</span></td><td><a class="jump" href="#t-transform">→ §18</a></td></tr>
+      </table>
+      <p class="legend">Weights and titles above are quoted exactly from <code>splunk-test-blueprint-enterprise-admin.pdf</code>, retrieved directly from splunk.com. They sum to 100%.</p>
+    </section>
+
+    <section id="ov-conf">
+      <h2>Configuration File Snapshot</h2>
+      <p>Admin lives and dies by configuration files. If you master where each of these lives and what it controls, you cover a large share of the exam.</p>
+      <div class="grid">
+        <div class="card"><h4>Core precedence</h4><code>indexes.conf</code>, <code>server.conf</code>, <code>authorize.conf</code>, <code>authentication.conf</code> — layered by directory precedence, resolved with <code>btool</code>. <a class="jump" href="#t-conf">→ details</a></div>
+        <div class="card"><h4>Inputs</h4><code>inputs.conf</code> — monitor, network (TCP/UDP), scripted, WMI, HEC token stanzas. <a class="jump" href="#t-monitor">→ details</a></div>
+        <div class="card"><h4>Outputs / forwarding</h4><code>outputs.conf</code> — <code>tcpout</code> stanzas, <code>autoLB</code>, <code>useACK</code>. <a class="jump" href="#t-forwarders">→ details</a></div>
+        <div class="card"><h4>Parsing</h4><code>props.conf</code>, <code>transforms.conf</code> — sourcetype rules, line breaking, timestamps, <code>SEDCMD</code>. <a class="jump" href="#t-parsing">→ details</a></div>
+        <div class="card"><h4>Deployment</h4><code>serverclass.conf</code> (server-side), <code>deploymentclient.conf</code> (client-side). <a class="jump" href="#t-fwdmgmt">→ details</a></div>
+        <div class="card"><h4>Distributed search</h4><code>distsearch.conf</code> — search peers, the knowledge bundle. <a class="jump" href="#t-distsearch">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-ref">→ Full CLI &amp; conf-file reference (§19)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials <span class="kbd">(official + community consensus)</span></h2>
+      <p>Splunk's own blueprint names its preparation sources directly: the <b>Splunk How-To YouTube channel</b>, <b>Splunk Docs</b>, your own hands-on Splunk experience, and — as a non-exhaustive suggestion — the <b>Splunk Enterprise System Administration</b> and <b>Splunk Enterprise Data Administration</b> courses from the official Admin learning path.</p>
+      <div class="consensus"><b>The consensus stack:</b> take the <b>paid instructor-led System Administration + Data Administration</b> courses if your employer will fund them (community members repeatedly rate the labs as the single most valuable prep) → otherwise self-study with <b>docs.splunk.com</b> (Admin manual + Getting Data In manual) and a structured Udemy course → <b>build a home lab</b> (a Splunk instance plus a Windows and a Linux VM) and actually configure forwarders, deployment apps, and inputs yourself → cross-check against the <b>official blueprint PDF</b>.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources &amp; dump-site warnings (§21)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <ol>
+        <li><b>Map to the blueprint:</b> treat Splunk Indexes, Distributed Search, and Forwarder Management as your three "big" topics (10% each); everything else is 5%.</li>
+        <li><b>Learn by doing:</b> a home lab beats reading. Install Splunk Enterprise, add a universal forwarder, wire up a deployment server, and watch data move through the indexing pipeline.</li>
+        <li><b>Active recall:</b> after each topic, close the docs and reproduce the relevant conf-file stanza from memory. Drill the confusable pairs (hot vs warm bucket, universal vs heavy forwarder, license master vs license peer).</li>
+        <li><b>Practice + docs:</b> verify every practice question's answer against current Splunk Docs before trusting it — third-party dump sites for this exam are common and unreliable.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed retention-based plan (§22)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§23)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details &amp; Logistics</h2>
+      <p>SPLK-1003 is a <b>56-question, 60-minute, Professional-level</b> exam delivered by Pearson VUE. Splunk's blueprint notes the 60 minutes "includes 3 minutes to review the exam agreement," so budget closer to 57 minutes of actual answering time — roughly <b>61 seconds per question</b>.</p>
+      <h3>Prerequisite — the evidence</h3>
+      <ul>
+        <li>The official blueprint PDF (<code>splunk-test-blueprint-enterprise-admin.pdf</code>) states on its final page, under the heading "The prerequisite exam for this certification is:" — <b>Splunk Core Certified Power User</b>. This is stated as a fact, not a recommendation.</li>
+        <li>The Splunk certification-track marketing page lists "Splunk Core Certified Power User" under the certification's prerequisites, consistent with the blueprint.</li>
+        <li>Community threads on r/Splunk corroborate this from the registration side: multiple posters independently describe Power User as a "mandatory prerequisite" you must hold before Pearson VUE will let you book the Admin exam.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Don't confuse the two Splunk exams</span> Power User (SPLK-1002) has <b>no</b> prerequisite exam — SPLK-1001 is only a recommended stepping stone there. Admin (SPLK-1003) is different: Power User <b>is</b> a real, enforced prerequisite. Verify current requirements on splunk.com before registering, since policy can change.</div>
+      <h3>Passing score &amp; question format</h3>
+      <ul>
+        <li>Splunk does <b>not publish an exact passing percentage</b> for SPLK-1003 on its public pages or in the blueprint. Older, retired Splunk exams (e.g. the legacy Fundamentals track) had a published 75% cut score, but that does not carry over to the current Core/Admin track — treat any specific number you see on third-party sites as unverified.</li>
+        <li>Questions are multiple choice and multiple response (some require selecting more than one correct answer).</li>
+      </ul>
+      <h3>Logistics</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>Price</td><td>$130 USD per exam attempt</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE test center or online proctored</td></tr>
+        <tr><td>Recertification</td><td>All Splunk certifications share a <b>three-year life cycle</b> from the date of the highest certification exam passed, per Splunk's official Training &amp; Certification FAQ. Recertify by re-passing a current exam or by earning a higher certification in the same track before expiry.</td></tr>
+        <tr><td>Splunk version alignment</td><td>Splunk does not publish an explicit "this exam targets version X.Y" statement on the blueprint or certification page. Current third-party courses and books (Udemy, Packt's <i>Splunk 9.x Enterprise Certified Admin Guide</i>) target the <b>Splunk Enterprise 9.x</b> line. Treat this as the best available signal, not an official commitment, and verify version-specific behavior against current docs.splunk.com before the exam.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 ADMIN BASICS ---------- -->
+    <section id="t-basics">
+      <h2>2 · Splunk Admin Basics <span class="tag d1">5%</span></h2>
+      <p>Blueprint item 1.1: <b>identify Splunk components.</b> This is the smallest topic but underlies everything else — know each component's job before you study how they're configured.</p>
+      <table>
+        <tr><th>Component</th><th>Role</th></tr>
+        <tr><td><b>Forwarder</b> (UF/HF)</td><td>Collects and ships data to indexers. Doesn't index locally by default.</td></tr>
+        <tr><td><b>Indexer</b></td><td>Parses, transforms, and stores data in indexes as buckets. Handles the searches sent to it by a search head.</td></tr>
+        <tr><td><b>Search head</b></td><td>Coordinates searches across one or more indexers ("search peers") and renders results, dashboards, and reports.</td></tr>
+        <tr><td><b>License manager (was: license master)</b></td><td>Tracks daily indexing volume against your license across all peers in a license pool.</td></tr>
+        <tr><td><b>Deployment server</b></td><td>Pushes apps/configuration to forwarders and other Splunk instances registered as deployment clients.</td></tr>
+        <tr><td><b>Cluster manager (was: master node)</b></td><td>Coordinates indexer clustering — bucket replication and search factor across a peer cluster (out of deep scope for this exam, but you should recognize the term).</td></tr>
+        <tr><td><b>Monitoring Console</b></td><td>Built-in app for observing the health of your whole deployment — see §19.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Naming note</span> Splunk has renamed several roles away from "master/slave" terminology in recent releases (<i>license master</i> → <i>license manager</i>, <i>cluster master</i> → <i>cluster manager</i>, <i>search head cluster deployer</i> stays the same). Docs and exam wording may use either generation of names — recognize both.</div>
+      <h3>First-time setup checklist</h3>
+      <p>Conceptual steps every fresh Splunk Enterprise install goes through, useful for orienting yourself in "what order does this happen in" style questions:</p>
+      <ol>
+        <li>Install and start Splunk; set the initial admin password (recent versions require this at first login rather than shipping a default).</li>
+        <li>Apply a license (or start on the bundled trial), then set up license pools/stacks if you have more than one Enterprise license.</li>
+        <li>Enable a receiving port on the indexer(s) so forwarders have somewhere to send data.</li>
+        <li>Create indexes for your data before pointing inputs at them — Splunk won't silently create a named index you haven't defined.</li>
+        <li>Install forwarders on data sources, configure inputs and outputs, and confirm data is arriving with a simple search.</li>
+        <li>Set up users/roles (or wire up LDAP/SAML) before onboarding a wider set of users.</li>
+        <li>Stand up a deployment server once you have more than a handful of forwarders to manage by hand.</li>
+      </ol>
+      <h3>Common deployment topologies</h3>
+      <table>
+        <tr><th>Topology</th><th>Shape</th><th>When</th></tr>
+        <tr><td>Single instance</td><td>One Splunk Enterprise instance does everything — collects, indexes, searches.</td><td>Labs, tiny deployments, proof of concept.</td></tr>
+        <tr><td>Distributed, non-clustered</td><td>Separate search head(s) and indexer(s), forwarders feeding data in.</td><td>Small-to-medium production, no HA requirement on the indexing tier.</td></tr>
+        <tr><td>Indexer cluster</td><td>Multiple indexers replicate each other's buckets, coordinated by a cluster manager, for data resilience.</td><td>Production deployments needing indexing HA / no data loss on indexer failure.</td></tr>
+        <tr><td>Search head cluster</td><td>Multiple search heads share configuration/scheduling via a captain, coordinated app pushes via a deployer.</td><td>Production deployments needing search HA and horizontal search scaling.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 3 LICENSE MANAGEMENT ---------- -->
+    <section id="t-license">
+      <h2>3 · License Management <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 2.1 identify license types, 2.2 understand license violations.</p>
+      <h3>License types</h3>
+      <ul>
+        <li><b>Enterprise license</b> — the standard paid license, metered by <b>daily indexing volume</b> (GB/day), not by data retained or events.</li>
+        <li><b>Free license</b> — legacy single-instance, no auth/clustering/forwarding-to-multiple-indexers restrictions vary by version; largely superseded by short-lived trial licenses in current releases.</li>
+        <li><b>Trial license</b> — time-boxed, full-featured evaluation license.</li>
+        <li><b>Developer license</b> — for non-production development use.</li>
+        <li><b>No-enforcement license</b> — an Enterprise license variant (available since Splunk 6.5) that keeps search running even after license violations accumulate; see below.</li>
+      </ul>
+      <h3>Violations and enforcement — version-sensitive, verify against current docs</h3>
+      <ul>
+        <li>A <b>license violation warning</b> is issued when a license pool's indexed volume exceeds its licensed daily quota. Under the classic (pre-6.5) enforcement model, accumulating <b>5 warnings within a rolling 30-day window</b> would disable search on the license manager until the condition cleared.</li>
+        <li><b>Since Splunk 6.5</b>, Splunk Enterprise stacks can run under a <b>no-enforcement license</b>: search is <b>not blocked</b> even after 5 warnings in 30 days — the license manager still records itself as "in violation," but users can keep searching. This is a real behavior change from earlier versions and is exactly the kind of detail worth re-checking against current docs.splunk.com before the exam, since licensing policy is one of the areas Splunk has continued to adjust release over release.</li>
+        <li>What counts against the license: <b>indexed data volume</b> — the uncompressed size of raw data written to an index. Search activity, retained history, and the number of users do not themselves consume license.</li>
+      </ul>
+      <div class="callout tip"><span class="lbl">Exam framing</span> Expect scenario questions like "the license manager shows 5 warnings in the last 30 days — what happens to search?" The safe general answer for modern (post-6.5, no-enforcement) stacks is <b>search keeps working</b>; only very old licenses/very old versions block search. If a question doesn't specify the license type or version, lean on the blueprint's own framing (identify/understand — conceptual, not "guess the exact Splunk version").</div>
+      <h3>License pools and stacks</h3>
+      <ul>
+        <li>A <b>license stack</b> groups licenses of the same type (e.g. all your Enterprise licenses) so their volumes add together into one total daily quota.</li>
+        <li>A <b>license pool</b> subdivides a stack's total volume among specific groups of indexers (license peers) — e.g. reserving 50GB/day for a security team's indexers and 100GB/day for the rest, out of a single 150GB stack.</li>
+        <li>Every indexer in a pool reports its indexed volume back to the <b>license manager</b>, which aggregates usage against the pool's quota and issues warnings when the pool exceeds it.</li>
+      </ul>
+      <h3>Checking license usage</h3>
+      <p><b>Settings ▸ Licensing</b> in Splunk Web shows current pools, stacks, peer status, and usage history. The CLI equivalent for a quick read is <code>splunk list licenser-pools</code> / <code>splunk list licenser-groups</code>.</p>
+      <h3>Walking through a violation timeline (conceptual)</h3>
+      <ol>
+        <li>Day 1: license pool exceeds its daily quota → <b>warning 1 of 5</b> recorded.</li>
+        <li>Warnings accumulate independently; if 5 occur inside a rolling <b>30-day window</b>, the pool is "in violation."</li>
+        <li>On a classic enforcement license: search on peers in that pool is disabled until the violation count drops out of the window or the license is fixed (more capacity purchased, or usage reduced).</li>
+        <li>On a <b>no-enforcement</b> license (default behavior since 6.5 for eligible license types): step 3 doesn't happen — search stays available, but the manager still logs the violation for visibility/compliance.</li>
+      </ol>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 4 CONFIGURATION FILES ---------- -->
+    <section id="t-conf">
+      <h2>4 · Splunk Configuration Files <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 3.1 directory structure, 3.2 configuration layering, 3.3 configuration precedence, 3.4 use <code>btool</code>.</p>
+      <h3>Directory structure</h3>
+      <ul>
+        <li>All configuration lives in <code>.conf</code> files inside <code>etc/</code> directories, organized by <b>app</b>: <code>$SPLUNK_HOME/etc/apps/&lt;app&gt;/{default,local}/</code>, plus system-wide <code>$SPLUNK_HOME/etc/system/{default,local}/</code>.</li>
+        <li><code>default/</code> holds an app's shipped configuration — never hand-edit it. <code>local/</code> holds your customizations and always wins over <code>default/</code> within the same app/layer.</li>
+        <li>User-specific overrides live under <code>etc/users/&lt;user&gt;/&lt;app&gt;/local/</code> — the most specific layer of all.</li>
+      </ul>
+      <h3>Directory layout at a glance</h3>
+      <div class="card">
+<pre><code>$SPLUNK_HOME/etc/
+├── system/
+│   ├── default/        # shipped baseline, never edit
+│   └── local/           # your global overrides — highest precedence
+├── apps/
+│   └── &lt;app_name&gt;/
+│       ├── default/     # app's shipped config
+│       ├── local/       # your app-scoped overrides
+│       └── bin/          # scripts for scripted inputs, etc.
+├── users/
+│   └── &lt;user&gt;/&lt;app&gt;/local/   # per-user, most specific
+└── deployment-apps/       # apps a deployment server distributes</code></pre>
+      </div>
+      <h3>Layering and precedence (know this cold)</h3>
+      <p>When the same stanza/attribute is defined in multiple places, Splunk merges files by combining all definitions and, for conflicts, applies a strict precedence order from highest to lowest:</p>
+      <ol>
+        <li><code>etc/system/local/</code> — highest precedence, always wins.</li>
+        <li><code>etc/apps/&lt;app&gt;/local/</code> for apps in the current user's context, ordered alphabetically by app name (later app names lose to earlier ones for the same setting) — with any app the user's active context belongs to considered before others.</li>
+        <li><code>etc/users/&lt;user&gt;/&lt;app&gt;/local/</code> — user-level, layered in relative to app precedence.</li>
+        <li><code>etc/apps/&lt;app&gt;/default/</code> — shipped app defaults.</li>
+        <li><code>etc/system/default/</code> — lowest precedence, the system-wide baseline shipped with Splunk.</li>
+      </ol>
+      <div class="callout note"><span class="lbl">Simplify it</span> The rule of thumb the exam wants: <b>local beats default</b>, and <b>system beats app</b> for the same file/stanza/attribute — but only <code>system/local</code> is truly global; app-level <code>local</code> only applies to instances/contexts running that app.</div>
+      <h3><code>btool</code></h3>
+      <ul>
+        <li><code>splunk btool &lt;conf-file&gt; list [--debug]</code> shows the <b>effective, merged</b> configuration Splunk actually uses after layering — the single most useful troubleshooting command for "why isn't my setting taking effect."</li>
+        <li><code>--debug</code> additionally prints, for each line, which file it came from — essential for finding a stray override.</li>
+        <li>Example: <code>splunk btool inputs list --debug</code> shows every effective <code>inputs.conf</code> stanza and its source file.</li>
+      </ul>
+      <h3>Worked example — resolving a conflict</h3>
+      <p>Say <code>indexes.conf</code> sets <code>frozenTimePeriodInSecs</code> for the same index in three places:</p>
+      <div class="card">
+<pre><code># etc/system/default/indexes.conf
+frozenTimePeriodInSecs = 188697600   # ~6 years, shipped default
+
+# etc/apps/my_app/local/indexes.conf
+frozenTimePeriodInSecs = 2592000     # 30 days
+
+# etc/system/local/indexes.conf
+frozenTimePeriodInSecs = 7776000     # 90 days</code></pre>
+      </div>
+      <p>The effective value is <b>90 days</b> — <code>system/local</code> always wins, regardless of what any app's <code>local</code> or any <code>default</code> file says. <code>btool --debug</code> would show all three lines and mark the <code>system/local</code> one as the winner.</p>
+      <div class="callout trap"><span class="lbl">Common configuration mistakes</span> Editing files directly in an app's <code>default/</code> directory (gets clobbered on the next app upgrade — always edit <code>local/</code>). Assuming a change takes effect without a restart or reload — most conf-file changes need one or the other. Forgetting that a setting defined in <i>multiple</i> apps' <code>local/</code> directories is resolved by <b>app name precedence</b>, not by which one you edited most recently.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 5 SPLUNK INDEXES ---------- -->
+    <section id="t-index">
+      <h2>5 · Splunk Indexes <span class="tag d2">10%</span></h2>
+      <p>Blueprint items: 4.1 index structure, 4.2 bucket types, 4.3 check index data integrity, 4.4 <code>indexes.conf</code> options, 4.5 the fishbucket, 4.6 apply a data retention policy. This is the single largest topic on the exam alongside Distributed Search and Forwarder Management.</p>
+      <h3>Index structure</h3>
+      <p>An index is a directory of <b>buckets</b> under <code>$SPLUNK_HOME/var/lib/splunk/&lt;index&gt;/</code>. Each bucket holds raw data plus the index files (<code>.tsidx</code>) Splunk builds over it. Indexes are defined and tuned in <code>indexes.conf</code>.</p>
+      <h3>Bucket lifecycle — the core exam fact</h3>
+      <p>Every bucket ages through five states. Only <b>frozen</b> is unsearchable by default:</p>
+      <table>
+        <tr><th>State</th><th>Description</th><th>Searchable?</th><th>Default location</th></tr>
+        <tr><td><b>Hot</b></td><td>Actively written to. An index can have several hot buckets open at once.</td><td>Yes</td><td><code>&lt;index&gt;/db/</code></td></tr>
+        <tr><td><b>Warm</b></td><td>Rolled from hot; no longer written to, but many warm buckets can exist.</td><td>Yes</td><td><code>&lt;index&gt;/db/</code></td></tr>
+        <tr><td><b>Cold</b></td><td>Rolled from warm, typically moved to cheaper/slower storage.</td><td>Yes</td><td><code>&lt;index&gt;/colddb/</code></td></tr>
+        <tr><td><b>Frozen</b></td><td>Rolled from cold. Deleted by default, or archived if you configure a frozen path/script.</td><td><b>No</b></td><td>Deleted, or your configured archive location</td></tr>
+        <tr><td><b>Thawed</b></td><td>An archived frozen bucket restored back into the index.</td><td>Yes</td><td><code>&lt;index&gt;/thaweddb/</code></td></tr>
+      </table>
+      <h3>Key <code>indexes.conf</code> settings</h3>
+      <table>
+        <tr><th>Setting</th><th>Controls</th></tr>
+        <tr><td><code>homePath</code></td><td>Location for hot and warm buckets.</td></tr>
+        <tr><td><code>coldPath</code></td><td>Location for cold buckets.</td></tr>
+        <tr><td><code>thawedPath</code></td><td>Location for thawed buckets (required even if unused).</td></tr>
+        <tr><td><code>maxDataSize</code></td><td>Max size per hot bucket before it rolls to warm (e.g. <code>auto</code>, <code>auto_high_volume</code>).</td></tr>
+        <tr><td><code>maxHotSpanSecs</code></td><td>Max time span of data a hot bucket may cover before rolling.</td></tr>
+        <tr><td><code>homePath.maxDataSizeMB</code> / <code>coldPath.maxDataSizeMB</code></td><td>Size ceiling for hot+warm and for cold buckets respectively.</td></tr>
+        <tr><td><code>frozenTimePeriodInSecs</code></td><td>Age (default ~6 years) at which buckets roll to frozen — the primary retention-policy knob.</td></tr>
+        <tr><td><code>maxTotalDataSizeMB</code></td><td>Size ceiling for the whole index; oldest data freezes first when exceeded.</td></tr>
+        <tr><td><code>coldToFrozenDir</code> / <code>coldToFrozenScript</code></td><td>Archive frozen data instead of deleting it.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Retention policy = size AND age</span> A bucket freezes when it hits <b>whichever limit comes first</b>: the time-based <code>frozenTimePeriodInSecs</code> or the size-based <code>maxTotalDataSizeMB</code>. Set both deliberately — don't rely on defaults for a production retention policy.</div>
+      <h3>Data integrity</h3>
+      <ul>
+        <li><code>splunk check-integrity -index &lt;name&gt; -bucketid &lt;id&gt;</code> verifies a bucket's data hasn't been tampered with, using per-bucket integrity hashes (feature must be enabled at index time via <code>enableDataIntegrityControl</code> in <code>indexes.conf</code>).</li>
+      </ul>
+      <h3>The fishbucket</h3>
+      <p>The <b>fishbucket</b> (internal index <code>_thefishbucket</code>, stored under <code>$SPLUNK_HOME/var/lib/splunk/fishbucket/</code>) tracks which files a forwarder/indexer has already read and how far into them (CRC + byte offset), so file-monitor inputs don't re-index the same data on restart. Clear it (via the <code>fishbucket</code> Splunk Web/REST controls or by deleting the <code>splunk_private_db</code> content) to force a full re-read of monitored files.</p>
+      <h3>Creating and applying a retention policy — example</h3>
+      <div class="card">
+<pre><code>[app_logs]
+homePath   = $SPLUNK_DB/app_logs/db
+coldPath   = $SPLUNK_DB/app_logs/colddb
+thawedPath = $SPLUNK_DB/app_logs/thaweddb
+maxTotalDataSizeMB   = 500000
+frozenTimePeriodInSecs = 7776000   # 90 days</code></pre>
+      </div>
+      <p>This index freezes data older than 90 days <i>or</i> once it exceeds 500GB total, whichever happens first. Create it in Splunk Web (<b>Settings ▸ Indexes ▸ New Index</b>) or by editing <code>indexes.conf</code> directly and restarting/reloading.</p>
+      <h3>Internal indexes to know</h3>
+      <table>
+        <tr><th>Index</th><th>Holds</th></tr>
+        <tr><td><code>_internal</code></td><td>Splunk's own operational logs — <code>splunkd.log</code>, <code>metrics.log</code>, and related diagnostics.</td></tr>
+        <tr><td><code>_audit</code></td><td>User activity and search auditing records.</td></tr>
+        <tr><td><code>_introspection</code></td><td>OS-level resource usage data collected by Splunk itself (CPU, disk, etc.).</td></tr>
+        <tr><td><code>main</code></td><td>The default index for data with no <code>index</code> explicitly set — not itself "internal," but the default landing spot worth naming explicitly in production so you don't end up dumping everything into it by accident.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Wildcards and internal indexes</span> A role's <code>srchIndexesAllowed = *</code> does <b>not</b> include internal indexes, since they all start with an underscore. Grant <code>_*</code> explicitly if a role (e.g. an admin/troubleshooting role) needs to search them.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 6 USER MANAGEMENT ---------- -->
+    <section id="t-users">
+      <h2>6 · Splunk User Management <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 5.1 describe user roles, 5.2 create a custom role, 5.3 add Splunk users.</p>
+      <h3>Built-in roles</h3>
+      <table>
+        <tr><th>Role</th><th>Typical capabilities</th></tr>
+        <tr><td><b>admin</b></td><td>Nearly all capabilities: manage users/roles, install apps, edit all configuration.</td></tr>
+        <tr><td><b>power</b></td><td>Edit all shared objects, schedule searches/alerts, run real-time searches — but not full server administration.</td></tr>
+        <tr><td><b>user</b></td><td>Run searches, create and own their own private knowledge objects, limited by search quotas.</td></tr>
+      </table>
+      <h3>Custom roles — <code>authorize.conf</code></h3>
+      <p>Roles are stanzas in <code>authorize.conf</code>. A role is defined by a set of enabled <b>capabilities</b> plus optional search-scoping attributes:</p>
+      <table>
+        <tr><th>Attribute</th><th>Meaning</th><th>Default</th></tr>
+        <tr><td><code>&lt;capability&gt; = enabled</code></td><td>Grants that capability to the role.</td><td>disabled</td></tr>
+        <tr><td><code>importRoles</code></td><td>Semicolon-list of roles this role <b>inherits</b> capabilities from.</td><td>none</td></tr>
+        <tr><td><code>srchFilter</code></td><td>A search string automatically appended to filter every search this role runs.</td><td>none</td></tr>
+        <tr><td><code>srchIndexesDefault</code></td><td>Indexes searched when the user doesn't specify one.</td><td>not set</td></tr>
+        <tr><td><code>srchIndexesAllowed</code></td><td>Indexes the role is permitted to search at all (supports wildcards; <code>*</code> excludes internal indexes — use <code>_*</code> for those).</td><td>not set</td></tr>
+        <tr><td><code>srchDiskQuota</code></td><td>Max MB of disk a role's search jobs may consume.</td><td>100</td></tr>
+        <tr><td><code>srchJobsQuota</code></td><td>Max concurrently running historical searches.</td><td>3</td></tr>
+      </table>
+      <h3>Role inheritance</h3>
+      <ul>
+        <li><code>importRoles</code> makes a role inherit every capability of the roles it imports — e.g. a custom "analyst" role built with <code>importRoles = user</code> starts from everything <code>user</code> can do and layers on extra capabilities.</li>
+        <li>When a user holds multiple roles, they get the <b>union</b> of capabilities and the <b>most permissive</b> quota values across those roles (e.g. the largest <code>srchJobsQuota</code>).</li>
+      </ul>
+      <h3>Common capabilities reference</h3>
+      <p>Capabilities in <code>authorize.conf</code> are individually toggled per role. A handful come up repeatedly in Admin scenarios:</p>
+      <table>
+        <tr><th>Capability</th><th>Grants</th></tr>
+        <tr><td><code>admin_all_objects</code></td><td>Access to all knowledge objects regardless of owner/sharing — a hallmark of the built-in <code>admin</code> role.</td></tr>
+        <tr><td><code>edit_user</code></td><td>Create/edit/delete users.</td></tr>
+        <tr><td><code>edit_roles</code></td><td>Create/edit/delete roles.</td></tr>
+        <tr><td><code>schedule_search</code></td><td>Schedule saved searches/alerts to run automatically.</td></tr>
+        <tr><td><code>rtsearch</code></td><td>Run real-time searches.</td></tr>
+        <tr><td><code>indexes_edit</code></td><td>Create/edit index definitions.</td></tr>
+        <tr><td><code>edit_forwarders</code></td><td>Configure forwarding (outputs.conf) via Splunk Web.</td></tr>
+        <tr><td><code>edit_deployment_client</code></td><td>Configure this instance as a deployment client.</td></tr>
+        <tr><td><code>edit_deployment_server</code></td><td>Configure and manage a deployment server.</td></tr>
+        <tr><td><code>delete_by_keyword</code></td><td>Required (with <code>deleteIndexesAllowed</code>) to delete indexed data.</td></tr>
+      </table>
+      <h3>Adding users</h3>
+      <ul>
+        <li>Splunk Web: <b>Settings ▸ Users and Authentication ▸ Users ▸ New User</b> — assign one or more roles, set a password, optionally force a password reset.</li>
+        <li>CLI: <code>splunk add user &lt;name&gt; -role &lt;role&gt; -password &lt;pw&gt;</code>.</li>
+        <li>Users can also be provisioned centrally via LDAP or SAML — see §7.</li>
+      </ul>
+      <h3>Example custom-role stanza</h3>
+      <div class="card">
+<pre><code>[role_analyst]
+importRoles = user
+srchIndexesAllowed = security;network_*
+srchIndexesDefault = security
+srchDiskQuota = 500
+srchJobsQuota = 8</code></pre>
+      </div>
+      <p>This role inherits everything <code>user</code> can do, is restricted to the <code>security</code> index and any index starting with <code>network_</code>, defaults its searches to <code>security</code> when no index is specified, and gets a larger disk/job quota than the built-in <code>user</code> role's defaults.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 7 AUTHENTICATION ---------- -->
+    <section id="t-auth">
+      <h2>7 · Splunk Authentication Management <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 6.1 integrate with LDAP, 6.2 list other authentication options, 6.3 describe steps to enable MFA.</p>
+      <h3>LDAP integration</h3>
+      <ul>
+        <li>Configured under <b>Settings ▸ Users and Authentication ▸ Authentication Method ▸ LDAP</b>, backed by <code>authentication.conf</code>.</li>
+        <li>You map LDAP <b>groups</b> to Splunk <b>roles</b> — Splunk roles themselves are still defined locally in <code>authorize.conf</code>; LDAP only supplies identity and group membership.</li>
+        <li>Requires a bind DN/password to query the directory, plus mapping of LDAP attributes (user, group, member) to how your directory is structured.</li>
+      </ul>
+      <h3>Other authentication options</h3>
+      <table>
+        <tr><th>Method</th><th>Notes</th></tr>
+        <tr><td>Splunk built-in auth</td><td>Local users/passwords stored and managed by Splunk itself — the default.</td></tr>
+        <tr><td>LDAP</td><td>Centralized directory auth (Active Directory, OpenLDAP, etc.).</td></tr>
+        <tr><td>SAML</td><td>SSO federation with an external Identity Provider; supports IdP-initiated and SP-initiated flows.</td></tr>
+        <tr><td>Scripted authentication</td><td>Custom auth via a scripted API for identity systems with no native support.</td></tr>
+        <tr><td>Multifactor authentication (MFA)</td><td>Layered on top of one of the above; see below.</td></tr>
+      </table>
+      <h3>Enabling MFA</h3>
+      <ul>
+        <li>MFA is configured as an additional layer alongside an existing authentication scheme (Splunk built-in, LDAP, or SAML) — it is not itself a standalone auth method.</li>
+        <li>General steps: install/enable the relevant MFA authenticator (e.g. Duo or another supported provider), configure it in <code>authentication.conf</code> under an MFA stanza, associate it with the authentication scheme in use, and assign it per role/user as required.</li>
+        <li>MFA availability and specific supported providers vary by Splunk Enterprise version and licensing — verify current supported providers against docs.splunk.com before relying on specifics.</li>
+      </ul>
+      <h3>SAML specifics worth knowing</h3>
+      <table>
+        <tr><th>Concept</th><th>Meaning</th></tr>
+        <tr><td>Identity Provider (IdP)</td><td>External system that authenticates the user and asserts identity to Splunk (the Service Provider).</td></tr>
+        <tr><td>SP-initiated vs IdP-initiated</td><td>Whether the login flow starts at the Splunk login page or at the IdP's own portal.</td></tr>
+        <tr><td>Role mapping</td><td>Like LDAP, SAML maps IdP group/attribute values to Splunk roles defined locally in <code>authorize.conf</code>.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Common thread</span> LDAP and SAML both hand Splunk an <i>identity and group membership</i> — neither one defines what a role can actually do. Capabilities and quotas always live in <code>authorize.conf</code>, regardless of how the user authenticated.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 8 GETTING DATA IN ---------- -->
+    <section id="t-gdi">
+      <h2>8 · Getting Data In <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 7.1 basic input settings, 7.2 list forwarder types, 7.3 configure the forwarder, 7.4 add an input to a UF using CLI. This is the first of nine Getting-Data-In-flavored topics — treat §8, §10–§18 as one connected story: <b>collect → forward → parse → transform.</b></p>
+      <h3>Basic input settings</h3>
+      <p>Every input, regardless of type, can set: <code>index</code> (destination index), <code>sourcetype</code> (data format identity), <code>host</code> (event host value), and optionally <code>source</code> overrides — all definable in <code>inputs.conf</code> or via Splunk Web.</p>
+      <h3>Forwarder types</h3>
+      <table>
+        <tr><th>Type</th><th>What it does</th><th>When to use</th></tr>
+        <tr><td><b>Universal Forwarder (UF)</b></td><td>Lightweight agent: collects and forwards raw data. No parsing, no indexing, minimal CPU/memory footprint.</td><td>Default choice on every data source — install broadly.</td></tr>
+        <tr><td><b>Heavy Forwarder (HF)</b></td><td>A full Splunk Enterprise instance running in forwarding mode: can parse, index-time transform, and route data before forwarding.</td><td>When you need pre-forwarding parsing/filtering/routing, or to talk to sources a UF can't reach directly (e.g. some HEC/modular-input-only sources).</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Tradeoff</span> UF = cheap, scales to thousands of endpoints, but no local visibility into parsed events. HF = full parsing power, but heavier footprint and a bigger attack/administration surface — use only where you specifically need index-time processing before the data leaves the source tier.</div>
+      <h3>Configuring the forwarder</h3>
+      <ul>
+        <li>A forwarder needs an <code>outputs.conf</code> pointing at one or more receiving indexers (or an intermediate HF), and one or more <code>inputs.conf</code> stanzas describing what to collect.</li>
+        <li>Enable the forwarding role on a full Splunk instance to make it act as a heavy forwarder: <code>splunk enable app SplunkForwarder</code> disables local indexing so it behaves like a forwarder, or manage forwarding directly via <code>outputs.conf</code>.</li>
+      </ul>
+      <h3>Adding an input to a UF via CLI</h3>
+      <div class="card">
+<pre><code>splunk add monitor /var/log/messages -index main -sourcetype syslog
+splunk add tcp 9997 -sourcetype my_tcp_data
+splunk add forward-server indexer1.example.com:9997
+splunk list forward-server
+splunk list monitor</code></pre>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 9 DISTRIBUTED SEARCH ---------- -->
+    <section id="t-distsearch">
+      <h2>9 · Distributed Search <span class="tag d2">10%</span></h2>
+      <p>Blueprint items: 8.1 how distributed search works, 8.2 roles of search head &amp; search peers, 8.3 configure a distributed search group, 8.4 search head scaling options.</p>
+      <h3>How it works</h3>
+      <ul>
+        <li>A <b>search head</b> dispatches a search to all (or a scoped subset of) its <b>search peers</b> (indexers). Each peer runs the search locally over its own data and streams partial results back; the search head <b>merges</b> the results.</li>
+        <li>The search head distributes the <b>knowledge bundle</b> — a replicated snapshot of the search head's knowledge objects (props/transforms, lookups, saved searches, etc.) — to each peer so peers can apply the same field extractions and knowledge at search time.</li>
+      </ul>
+      <h3>What's in the knowledge bundle</h3>
+      <table>
+        <tr><th>Contents</th><th>Why peers need it</th></tr>
+        <tr><td>Field extractions, aliases, calculated fields</td><td>So each peer parses/enriches its local data identically to what the search head expects.</td></tr>
+        <tr><td>Lookups &amp; lookup tables</td><td>Peers evaluate <code>| lookup</code> commands locally against their portion of the data.</td></tr>
+        <tr><td>Event types &amp; tags</td><td>So <code>eventtype=</code>/<code>tag=</code> filters match consistently across peers.</td></tr>
+        <tr><td>Macros</td><td>Peers need the macro definition to expand it the same way the search head would.</td></tr>
+      </table>
+      <p>Bundle replication happens automatically whenever knowledge objects change; a large or frequently-changing bundle can itself become a performance bottleneck on very large peer counts — one reason bundle size is a metric worth watching in the Monitoring Console.</p>
+      <h3>Roles</h3>
+      <table>
+        <tr><th>Role</th><th>Job</th></tr>
+        <tr><td><b>Search head</b></td><td>Accepts search requests, dispatches to peers, merges/post-processes results, renders dashboards.</td></tr>
+        <tr><td><b>Search peer (indexer)</b></td><td>Stores data and executes the peer-local portion of a distributed search against it.</td></tr>
+      </table>
+      <h3>Configuring a distributed search group — <code>distsearch.conf</code></h3>
+      <ul>
+        <li>Add a search peer: <b>Settings ▸ Distributed Search ▸ Search peers ▸ New Search Peer</b>, or CLI <code>splunk add search-server -host &lt;indexer:mgmt-port&gt; -auth &lt;user:pass&gt;</code>.</li>
+        <li><code>distsearch.conf</code> also lets you define named <b>server classes/groups</b> of peers and tune bundle replication behavior.</li>
+      </ul>
+      <h3>Search head scaling options</h3>
+      <table>
+        <tr><th>Option</th><th>Use when</th></tr>
+        <tr><td>Single search head</td><td>Small deployments, low concurrent-user count.</td></tr>
+        <tr><td>Multiple independent search heads</td><td>Different user populations pointed at the same indexer tier, no shared scheduling/config needed.</td></tr>
+        <tr><td><b>Search Head Cluster (SHC)</b></td><td>High availability and horizontal scaling for search — a captain-coordinated group of search heads sharing configuration and scheduling, with a separate deployer pushing apps to the cluster.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Scope check</span> Full indexer/search-head clustering internals (cluster manager, replication factor, search factor, SHC captain election) are covered in depth by the <b>Architect</b> track. For this exam, know that clustering exists as a scaling/HA option and roughly what problem each cluster type solves — you are not expected to design or fully configure one.</div>
+      <h3>Common distributed search failure symptoms</h3>
+      <table>
+        <tr><th>Symptom</th><th>Likely cause</th></tr>
+        <tr><td>Peer missing from results, no error shown</td><td>Peer disconnected or knowledge bundle replication failed silently — check <b>Settings ▸ Distributed Search ▸ Search peers</b> status column.</td></tr>
+        <tr><td>Field extractions inconsistent across peers</td><td>Stale or unreplicated knowledge bundle on one peer.</td></tr>
+        <tr><td>Search hangs / very slow</td><td>One overloaded or network-degraded peer holding up the merge; check that peer's <code>metrics.log</code>.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 10 GDI STAGING ---------- -->
+    <section id="t-staging">
+      <h2>10 · Getting Data In — Staging <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 9.1 the three phases of Splunk indexing, 9.2 list Splunk input options.</p>
+      <h3>The three phases</h3>
+      <table>
+        <tr><th>Phase</th><th>What happens</th></tr>
+        <tr><td><b>1 · Input</b></td><td>Data is read from its source (file, network, script, agentless) and given basic metadata: host, source, sourcetype.</td></tr>
+        <tr><td><b>2 · Parsing</b></td><td>Data is broken into events, timestamps extracted, line-breaking applied, and index-time transforms (mask/route/reject) run. Happens once, on the first full Splunk instance the data reaches (a heavy forwarder or the indexer).</td></tr>
+        <tr><td><b>3 · Indexing</b></td><td>Parsed events are written to disk as index files (<code>.tsidx</code>) inside buckets, and become searchable.</td></tr>
+      </table>
+      <h3>Input options</h3>
+      <p>Files/directories (monitor), network ports (TCP/UDP), scripted inputs, Windows inputs (WMI, Event Log, Registry, Perfmon), and agentless inputs (HTTP Event Collector). Each is detailed in its own topic below (§13–§15).</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 11 CONFIGURING FORWARDERS ---------- -->
+    <section id="t-forwarders">
+      <h2>11 · Configuring Forwarders <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 10.1 configure forwarders, 10.2 identify additional forwarder options.</p>
+      <h3><code>outputs.conf</code> essentials</h3>
+      <div class="card">
+<pre><code>[tcpout]
+defaultGroup = my_indexers
+
+[tcpout:my_indexers]
+server = idx1.example.com:9997, idx2.example.com:9997
+autoLB = true
+autoLBFrequency = 30
+useACK = true</code></pre>
+      </div>
+      <table>
+        <tr><th>Setting</th><th>Meaning</th></tr>
+        <tr><td><code>autoLB</code></td><td>Automatic load balancing across the listed indexers — the only supported forwarding mode; plain round-robin is not.</td></tr>
+        <tr><td><code>autoLBFrequency</code></td><td>Seconds between switching the active receiver (default 30s); the forwarder switches at a safe logical event boundary, not mid-stream.</td></tr>
+        <tr><td><code>forceTimebasedAutoLB</code></td><td>Forces a hard switch to a new indexer every <code>autoLBFrequency</code> cycle even mid-stream (default false).</td></tr>
+        <tr><td><code>useACK</code></td><td>Enables <b>indexer acknowledgment</b> — the forwarder waits for confirmation that data was received, indexed, and written to disk (or relayed and acked, for an intermediate HF) before considering it delivered. Increases delivery reliability at some throughput cost.</td></tr>
+        <tr><td><code>maxQueueSize</code></td><td>Output queue size; sized relative to <code>autoLBVolume</code> to avoid blocking.</td></tr>
+      </table>
+      <h3>Additional forwarder options</h3>
+      <ul>
+        <li><b>Indexer discovery</b> — instead of hardcoding indexer addresses, a forwarder can ask a <b>cluster manager</b> for the current list of available peers, which simplifies configuration in clustered/elastic indexer tiers.</li>
+        <li><b>Compression</b> (<code>compressed = true</code>) reduces bandwidth between forwarder and receiver.</li>
+        <li><b>SSL</b> settings encrypt forwarder-to-indexer traffic.</li>
+        <li><b>Volume-based load balancing</b> (<code>autoLBVolume</code>) switches receivers based on bytes sent rather than (or in addition to) elapsed time.</li>
+      </ul>
+      <h3>Indexer discovery example</h3>
+      <div class="card">
+<pre><code># On the forwarder, outputs.conf
+[indexer_discovery:my_cluster]
+pass4SymmKey = &lt;shared secret&gt;
+master_uri = https://cluster-manager.example.com:8089
+
+[tcpout:my_cluster_group]
+indexerDiscovery = my_cluster
+autoLB = true</code></pre>
+      </div>
+      <p>The forwarder authenticates to the cluster manager with a shared key, then receives and maintains its own list of current indexer peers — so adding or removing indexers from the cluster doesn't require touching every forwarder's <code>outputs.conf</code>.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 12 FORWARDER MANAGEMENT ---------- -->
+    <section id="t-fwdmgmt">
+      <h2>12 · Forwarder Management <span class="tag d2">10%</span></h2>
+      <p>Blueprint items: 11.1 explain deployment management, 11.2 describe the Splunk Deployment Server, 11.3 manage forwarders using deployment apps, 11.4 configure deployment clients, 11.5 configure client groups, 11.6 monitor forwarder management activities. Tied with Splunk Indexes and Distributed Search as the heaviest single topic.</p>
+      <h3>Deployment management, conceptually</h3>
+      <p>The <b>deployment server (DS)</b> centrally pushes configuration bundles ("deployment apps") to a fleet of <b>deployment clients</b> (typically universal forwarders), grouped into <b>server classes</b> so different fleets get different app sets — e.g. all Linux web servers get one syslog-monitoring app, all Windows hosts get a different WinEventLog app.</p>
+      <h3>Server-side: <code>serverclass.conf</code></h3>
+      <div class="card">
+<pre><code>[serverClass:linux_webservers]
+whitelist.0 = *.web.example.com
+
+[serverClass:linux_webservers:app:syslog_inputs]
+restartSplunkd = true</code></pre>
+      </div>
+      <ul>
+        <li>Deployment apps live under <code>$SPLUNK_HOME/etc/deployment-apps/</code> on the DS.</li>
+        <li>Server classes match clients by hostname, IP, DNS name, or a client-supplied <code>clientName</code> — via <code>whitelist</code>/<code>blacklist</code> patterns.</li>
+        <li>Whichever apps a matching server class lists get pushed into the client's <code>$SPLUNK_HOME/etc/apps/</code>.</li>
+      </ul>
+      <h3>Client-side: <code>deploymentclient.conf</code></h3>
+      <table>
+        <tr><th>Setting</th><th>Meaning</th><th>Default</th></tr>
+        <tr><td><code>targetUri</code> (under <code>target-broker:deploymentServer</code>)</td><td>Address of the deployment server.</td><td>—</td></tr>
+        <tr><td><code>clientName</code></td><td>Name the DS can filter server classes on, independent of hostname/IP.</td><td><code>deploymentClient</code></td></tr>
+        <tr><td><code>phoneHomeIntervalInSecs</code></td><td>How often the client checks in with the DS for new/changed content.</td><td><b>60 seconds</b></td></tr>
+        <tr><td><code>repositoryLocation</code></td><td>Where downloaded apps land locally.</td><td><code>$SPLUNK_HOME/etc/apps</code></td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Phone-home interval</span> The default check-in cadence is <b>60 seconds</b> — a client can wait up to a minute to pick up a newly-pushed or changed app. Lowering it increases DS load on a large fleet; this is a real deployability tradeoff, not just a number to memorize.</div>
+      <h3>Monitoring forwarder management activity</h3>
+      <ul>
+        <li>Splunk Web: <b>Settings ▸ Forwarder Management</b> shows connected clients, their phone-home status, server class membership, and app deployment status per client.</li>
+        <li>The <b>Monitoring Console</b> (§19) has dedicated Forwarder Management health views.</li>
+        <li><code>reloadDSOnAppInstall</code> (client-side) can trigger a hierarchical DS reload when a deployment client that is itself also a DS installs an app — an advanced, rarely-needed setting.</li>
+      </ul>
+      <h3>Troubleshooting a client that won't check in</h3>
+      <ol>
+        <li>Confirm <code>deploymentclient.conf</code> exists and is enabled (<code>disabled = false</code>) on the client, with a correct <code>targetUri</code> pointing at the DS's management port (default 8089).</li>
+        <li>Verify network reachability from client to DS on that port — a firewall block here is the single most common cause of a client never appearing.</li>
+        <li>Check whether <code>phoneHomeIntervalInSecs</code> has actually elapsed yet (default 60s) — a client that just started may not have checked in on your first look.</li>
+        <li>On the DS, confirm the client actually matches a defined server class's <code>whitelist</code>/<code>blacklist</code> pattern — a client that never matches any class won't receive any apps, though it may still show as connected.</li>
+        <li>Use <code>splunk reload deploy-server</code> after editing <code>serverclass.conf</code> so the DS picks up the change without a full restart.</li>
+      </ol>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 13 MONITOR INPUTS ---------- -->
+    <section id="t-monitor">
+      <h2>13 · Monitor Inputs <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 12.1 create file/directory monitor inputs, 12.2 optional settings, 12.3 deploy a remote monitor input.</p>
+      <h3>Basic stanza</h3>
+      <div class="card">
+<pre><code>[monitor:///var/log/app/*.log]
+index = app_logs
+sourcetype = app_log
+disabled = false</code></pre>
+      </div>
+      <h3>Common optional settings</h3>
+      <table>
+        <tr><th>Setting</th><th>Purpose</th></tr>
+        <tr><td><code>whitelist</code> / <code>blacklist</code></td><td>Regex to include/exclude specific files within a monitored directory.</td></tr>
+        <tr><td><code>recursive</code></td><td>Whether to descend into subdirectories (default true).</td></tr>
+        <tr><td><code>followTail</code></td><td>Skip existing content and only index new data going forward — useful for very large pre-existing files you don't want to backfill.</td></tr>
+        <tr><td><code>crcSalt</code></td><td>Adds extra uniqueness to the fishbucket's file-identity hash — needed when multiple files can share identical starting content (e.g. rotated logs) so Splunk doesn't treat them as already-seen.</td></tr>
+        <tr><td><code>ignoreOlderThan</code></td><td>Skip files whose modtime is older than the given age — avoids reprocessing stale archives.</td></tr>
+      </table>
+      <h3>Deploying a remote monitor input</h3>
+      <p>Push a monitor stanza to remote forwarders by packaging it as a deployment app's <code>inputs.conf</code> and distributing it via the deployment server (§12) — you don't hand-configure each forwarder individually at scale.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 14 NETWORK & SCRIPTED ---------- -->
+    <section id="t-network">
+      <h2>14 · Network and Scripted Inputs <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 13.1 create TCP/UDP inputs, 13.2 optional network input settings, 13.3 create a basic scripted input.</p>
+      <h3>Network inputs</h3>
+      <div class="card">
+<pre><code>[tcp://9514]
+sourcetype = syslog
+index = network
+
+[udp://514]
+sourcetype = syslog
+index = network</code></pre>
+      </div>
+      <table>
+        <tr><th>Setting</th><th>Purpose</th></tr>
+        <tr><td><code>connection_host</code></td><td>Whether the event <code>host</code> field comes from DNS, IP, or is left as configured (<code>dns</code>/<code>ip</code>/<code>none</code>).</td></tr>
+        <tr><td><code>no_priority_stripping</code></td><td>For syslog-style TCP/UDP data, whether to strip the leading syslog priority marker.</td></tr>
+        <tr><td><code>queueSize</code></td><td>Input-side queue sizing for network listeners under load.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">UDP is unreliable by nature</span> UDP inputs are commonly used for syslog because many network devices only speak UDP syslog — but UDP has no delivery guarantee. If a question stresses "guaranteed delivery," the answer favors TCP or a forwarder architecture with <code>useACK</code>, not raw UDP.</div>
+      <table>
+        <tr><th>Common default port</th><th>Use</th></tr>
+        <tr><td>514</td><td>Traditional syslog (UDP or TCP)</td></tr>
+        <tr><td>9997</td><td>Splunk-to-Splunk forwarding (indexer receiving port)</td></tr>
+        <tr><td>8089</td><td>Splunk management/REST port</td></tr>
+        <tr><td>8000</td><td>Splunk Web (default, HTTP unless SSL enabled)</td></tr>
+        <tr><td>8088</td><td>HTTP Event Collector</td></tr>
+      </table>
+      <h3>Scripted inputs</h3>
+      <div class="card">
+<pre><code>[script://./bin/my_script.sh]
+sourcetype = my_script_data
+interval = 300
+index = main</code></pre>
+      </div>
+      <p>A scripted input runs an executable/script on the configured <code>interval</code> (seconds, or cron syntax) and indexes whatever it writes to stdout. The script must live in an app's <code>bin/</code> directory and be referenced with a relative path.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 15 AGENTLESS ---------- -->
+    <section id="t-agentless">
+      <h2>15 · Agentless Inputs <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 14.1 create WMI inputs, 14.2 describe HTTP Event Collector.</p>
+      <h3>Windows Management Instrumentation (WMI) inputs</h3>
+      <ul>
+        <li>Lets a Splunk instance (typically a heavy forwarder) pull Windows event logs and performance data <b>remotely from other Windows hosts</b>, without installing a forwarder on each of them — hence "agentless."</li>
+        <li>Configured via <code>wmi.conf</code>; requires appropriate Windows credentials/permissions and WMI connectivity (DCOM/RPC) between the collecting instance and the target hosts.</li>
+        <li>Tradeoff versus a UF on every host: fewer agents to manage, but higher load on the collector and dependency on WMI/network reachability.</li>
+      </ul>
+      <h3>WMI troubleshooting checklist</h3>
+      <table>
+        <tr><th>Symptom</th><th>Check</th></tr>
+        <tr><td>No data from a target host</td><td>Firewall allowing DCOM/RPC (typically TCP 135 + dynamic high ports) between collector and target.</td></tr>
+        <tr><td>Access denied</td><td>Collecting account has the right local/WMI permissions on the target host.</td></tr>
+        <tr><td>Partial data / gaps</td><td>Target host's Windows Event Log service or WMI service itself stopped or overloaded.</td></tr>
+      </table>
+      <h3>HTTP Event Collector (HEC)</h3>
+      <ul>
+        <li>A token-authenticated HTTP(S) endpoint (default port 8088) that lets applications send events (JSON or raw) directly into Splunk without any forwarder at all.</li>
+        <li>Enabled under <b>Settings ▸ Data Inputs ▸ HTTP Event Collector</b>; each token can be scoped to a specific index/sourcetype and enabled/disabled independently.</li>
+        <li>Common use: cloud services, containers, and lightweight app instrumentation that can make an HTTP call but can't run a forwarder process.</li>
+      </ul>
+      <h3>Example HEC request</h3>
+      <div class="card">
+<pre><code>curl -k https://splunk.example.com:8088/services/collector/event \
+  -H "Authorization: Splunk 1234-5678-ABCD-EFGH" \
+  -d '{"event": "hello world", "sourcetype": "my_hec_data", "index": "app_events"}'</code></pre>
+      </div>
+      <table>
+        <tr><th>Concept</th><th>Detail</th></tr>
+        <tr><td>Token</td><td>Per-source credential; can be individually enabled/disabled and scoped to a default index/sourcetype.</td></tr>
+        <tr><td>Event vs raw endpoint</td><td><code>/services/collector/event</code> expects Splunk's JSON envelope; <code>/services/collector/raw</code> accepts arbitrary raw text.</td></tr>
+        <tr><td>Indexer acknowledgment</td><td>HEC supports its own ack mechanism so a sender can confirm an event was durably received.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 16 FINE TUNING ---------- -->
+    <section id="t-finetune">
+      <h2>16 · Fine Tuning Inputs <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 15.1 default input-phase processing, 15.2 configure input-phase options (sourcetype fine-tuning, character-set encoding).</p>
+      <ul>
+        <li>At input time, Splunk does minimal processing: it tags data with default <code>host</code>/<code>source</code>/<code>sourcetype</code> metadata based on the input stanza and, where possible, source-based sourcetype heuristics.</li>
+        <li><b>Sourcetype fine-tuning</b> — override the auto-detected sourcetype per input (<code>sourcetype = my_type</code>) or dynamically per event later at parse time (§17) with <code>props.conf</code>/<code>transforms.conf</code> rules keyed on source or content.</li>
+        <li><b>Character-set encoding</b> — set <code>CHARSET</code> in <code>props.conf</code> (e.g. <code>UTF-8</code>, <code>ISO-8859-1</code>) when a source's encoding isn't auto-detected correctly, to avoid garbled/mojibake events.</li>
+      </ul>
+      <h3>Example sourcetype override by source</h3>
+      <div class="card">
+<pre><code># props.conf on the collecting instance
+[source::/var/log/app/*.json]
+sourcetype = app_json
+CHARSET = UTF-8</code></pre>
+      </div>
+      <p>Stanzas can key off <code>[sourcetype]</code>, <code>[host::&lt;pattern&gt;]</code>, or <code>[source::&lt;pattern&gt;]</code> — source and host stanzas let you fine-tune settings for a subset of data that shares a sourcetype but needs different handling (e.g. one host's clock is in a different time zone).</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 17 PARSING ---------- -->
+    <section id="t-parsing">
+      <h2>17 · Parsing Phase and Data <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 16.1 default parsing processing, 16.2 event line breaking, 16.3 timestamp/timezone extraction, 16.4 use Data Preview.</p>
+      <h3>Default parsing behavior</h3>
+      <p>Parsing turns a raw stream into discrete, timestamped events: applying line-breaking rules, extracting or assigning a timestamp, and running any configured index-time transforms — all before the event is written to a bucket.</p>
+      <h3>Event line breaking — <code>props.conf</code></h3>
+      <table>
+        <tr><th>Setting</th><th>Purpose</th></tr>
+        <tr><td><code>SHOULD_LINEMERGE</code></td><td>Whether Splunk may merge multiple raw lines into one event (e.g. multi-line stack traces). Default true, but for well-formed one-line-per-event data, set to false for performance.</td></tr>
+        <tr><td><code>LINE_BREAKER</code></td><td>Regex marking where one event ends and the next begins.</td></tr>
+        <tr><td><code>BREAK_ONLY_BEFORE</code> / <code>BREAK_ONLY_BEFORE_DATE</code></td><td>Alternative line-breaking anchored to a pattern, often a timestamp format, at the start of a new event.</td></tr>
+        <tr><td><code>MAX_EVENTS</code></td><td>Hard cap on lines merged into a single event, to bound runaway merges from malformed data.</td></tr>
+      </table>
+      <h3>Timestamps and time zones</h3>
+      <ul>
+        <li>Splunk tries to auto-detect a timestamp in each event; you can pin this down with <code>TIME_PREFIX</code>, <code>TIME_FORMAT</code>, and <code>MAX_TIMESTAMP_LOOKAHEAD</code> in <code>props.conf</code>.</li>
+        <li>If no timestamp is found or extraction is disabled, Splunk falls back to using the time the event was <b>indexed</b>.</li>
+        <li>Time zone is taken from the event itself (if present in the timestamp), otherwise from the <code>TZ</code> setting on the input/sourcetype, otherwise from the forwarder/indexing host's system time zone — set this explicitly for any source whose local clock/timezone context Splunk can't infer.</li>
+      </ul>
+      <h3>Data Preview</h3>
+      <p><b>Settings ▸ Data Inputs ▸ [add a new input] ▸ ...</b> or the standalone <b>Data Preview</b> tool lets you see how Splunk will break a sample of raw data into events and extract fields <i>before</i> committing an input configuration — the intended way to validate line-breaking and timestamp settings without indexing real data first.</p>
+      <h3>Example line-breaking &amp; timestamp props.conf</h3>
+      <div class="card">
+<pre><code>[my_multiline_app_log]
+SHOULD_LINEMERGE = false
+LINE_BREAKER = ([\r\n]+)(?=\d{4}-\d{2}-\d{2})
+TIME_PREFIX = ^
+TIME_FORMAT = %Y-%m-%d %H:%M:%S
+MAX_TIMESTAMP_LOOKAHEAD = 25
+TZ = America/New_York</code></pre>
+      </div>
+      <p>Here <code>LINE_BREAKER</code> starts a new event only at a line beginning with a date stamp, so multi-line stack traces stay attached to their originating log line — a very common real-world pattern worth being able to read at a glance.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 18 MANIPULATING RAW DATA ---------- -->
+    <section id="t-transform">
+      <h2>18 · Manipulating Raw Data <span class="tag d1">5%</span></h2>
+      <p>Blueprint items: 17.1 how data transformations are defined/invoked, 17.2 use <code>props.conf</code>/<code>transforms.conf</code> to mask/route/override, 17.3 use <code>SEDCMD</code>.</p>
+      <h3>How transformations work</h3>
+      <p>An index-time <b>transform</b> is defined in <code>transforms.conf</code> (a regex + action) and then <b>invoked</b> from a sourcetype/source/host stanza in <code>props.conf</code> via a <code>TRANSFORMS-&lt;name&gt;</code> attribute. Because these run at parse time, they affect what actually gets written to disk — unlike search-time knowledge objects, which only affect what a search sees.</p>
+      <h3>What transforms can do</h3>
+      <table>
+        <tr><th>Goal</th><th>Mechanism</th></tr>
+        <tr><td>Mask or delete raw data before indexing</td><td><code>transforms.conf</code> regex with <code>DEST_KEY = _raw</code> and a <code>FORMAT</code> that replaces the matched text.</td></tr>
+        <tr><td>Override sourcetype or host based on event content</td><td><code>DEST_KEY = MetaData:Sourcetype</code> or <code>MetaData:Host</code>.</td></tr>
+        <tr><td>Route events to a specific index by content</td><td><code>DEST_KEY = _MetaData:Index</code>.</td></tr>
+        <tr><td>Prevent unwanted events from being indexed entirely</td><td><code>DEST_KEY = queue</code>, <code>FORMAT = nullQueue</code> — the classic "drop this data" pattern.</td></tr>
+      </table>
+      <div class="card">
+<pre><code># transforms.conf
+[drop_debug_events]
+REGEX = DEBUG
+DEST_KEY = queue
+FORMAT = nullQueue
+
+# props.conf
+[my_sourcetype]
+TRANSFORMS-drop = drop_debug_events</code></pre>
+      </div>
+      <h3><code>SEDCMD</code></h3>
+      <p><code>SEDCMD-&lt;name&gt; = s/regex/replacement/flags</code> in <code>props.conf</code> runs a sed-style substitution directly against raw event text at index time — a lighter-weight way to redact or reshape text (e.g. masking credit card numbers) than a full <code>transforms.conf</code> stanza, for simple substitutions.</p>
+      <div class="callout trap"><span class="lbl">Index-time is permanent</span> Anything masked, dropped, or rerouted at index time is <b>gone from the raw event forever</b> — there's no search-time undo. Test transforms with Data Preview (§17) or on a copy of data before applying them to production inputs.</div>
+      <h3>Second worked example — routing by content</h3>
+      <div class="card">
+<pre><code># transforms.conf
+[route_security_events]
+REGEX = severity=(critical|high)
+DEST_KEY = _MetaData:Index
+FORMAT = security_high
+
+# props.conf
+[syslog]
+TRANSFORMS-route = route_security_events</code></pre>
+      </div>
+      <p>Any syslog event matching the regex gets routed into the <code>security_high</code> index instead of wherever the input's default <code>index</code> setting would have sent it — useful for separating high-priority data into an index with tighter access controls or different retention.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 19 REFERENCE ---------- -->
+    <section id="t-ref">
+      <h2>19 · Reference: CLI &amp; Monitoring</h2>
+      <h3>CLI reference card</h3>
+      <table>
+        <tr><th>Command</th><th>Does</th></tr>
+        <tr><td><code>splunk start</code> / <code>splunk stop</code> / <code>splunk restart</code></td><td>Control the <code>splunkd</code> process.</td></tr>
+        <tr><td><code>splunk reload deploy-server</code></td><td>Have a deployment server re-read <code>serverclass.conf</code> and app content without a full restart.</td></tr>
+        <tr><td><code>splunk add monitor &lt;path&gt; -index &lt;idx&gt; -sourcetype &lt;st&gt;</code></td><td>Add a file/directory monitor input.</td></tr>
+        <tr><td><code>splunk list forward-server</code></td><td>Show configured forwarding destinations and their connection status.</td></tr>
+        <tr><td><code>splunk add forward-server &lt;host:port&gt;</code></td><td>Add a receiving indexer to a forwarder's <code>outputs.conf</code>.</td></tr>
+        <tr><td><code>splunk btool &lt;conf&gt; list [--debug]</code></td><td>Show effective merged configuration (and its source file with <code>--debug</code>).</td></tr>
+        <tr><td><code>splunk apply cluster-bundle</code></td><td>Push a configuration bundle change out to an indexer cluster (cluster-manager side).</td></tr>
+        <tr><td><code>splunk edit user &lt;name&gt; -roles &lt;role&gt;</code></td><td>Change a user's role assignment from the CLI.</td></tr>
+        <tr><td><code>splunk add search-server -host &lt;host:port&gt;</code></td><td>Add a distributed search peer.</td></tr>
+        <tr><td><code>splunk check-integrity -index &lt;idx&gt; -bucketid &lt;id&gt;</code></td><td>Verify a bucket's data-integrity hashes.</td></tr>
+        <tr><td><code>splunk list monitor</code></td><td>List all currently configured file/directory monitor inputs.</td></tr>
+        <tr><td><code>splunk add tcp &lt;port&gt; -sourcetype &lt;st&gt;</code></td><td>Add a TCP network input.</td></tr>
+        <tr><td><code>splunk enable listen &lt;port&gt;</code></td><td>Enable a receiving port on an indexer for forwarders to send to.</td></tr>
+        <tr><td><code>splunk list licenser-pools</code></td><td>Show current license pools and their volumes.</td></tr>
+        <tr><td><code>splunk show deploy-poll</code></td><td>Show which deployment server this instance is configured to poll, if any.</td></tr>
+      </table>
+      <h3>Splunk Web menu quick reference</h3>
+      <table>
+        <tr><th>Task</th><th>Path</th></tr>
+        <tr><td>Add/edit an index</td><td>Settings ▸ Indexes</td></tr>
+        <tr><td>Add/edit a role</td><td>Settings ▸ Users and Authentication ▸ Roles</td></tr>
+        <tr><td>Configure LDAP/SAML</td><td>Settings ▸ Users and Authentication ▸ Authentication Method</td></tr>
+        <tr><td>View/add search peers</td><td>Settings ▸ Distributed Search ▸ Search peers</td></tr>
+        <tr><td>Manage deployment clients</td><td>Settings ▸ Forwarder Management</td></tr>
+        <tr><td>Configure HEC tokens</td><td>Settings ▸ Data Inputs ▸ HTTP Event Collector</td></tr>
+        <tr><td>View licensing</td><td>Settings ▸ Licensing</td></tr>
+      </table>
+      <h3>Monitoring and troubleshooting</h3>
+      <table>
+        <tr><th>Tool / index</th><th>Use for</th></tr>
+        <tr><td><b>Monitoring Console</b></td><td>Built-in app aggregating health across the whole deployment — indexing performance, resource usage, forwarder connectivity, search head/indexer cluster status.</td></tr>
+        <tr><td><code>_internal</code> index</td><td>Splunk's own operational logs (<code>splunkd.log</code>, <code>metrics.log</code>, etc.) indexed as searchable data — the first place to search for "what went wrong."</td></tr>
+        <tr><td><code>_audit</code> index</td><td>Records of user actions and search activity for auditing/compliance.</td></tr>
+        <tr><td><code>splunkd.log</code></td><td>Main daemon log — startup errors, license issues, input/forwarding failures.</td></tr>
+        <tr><td><code>metrics.log</code></td><td>Periodic performance counters — queue fill levels, throughput, thread pool stats. First stop for "why is ingestion slow."</td></tr>
+      </table>
+      <h3>Monitoring Console — key panels</h3>
+      <table>
+        <tr><th>Panel area</th><th>What it shows</th></tr>
+        <tr><td>Indexing Performance</td><td>Indexing throughput, queue fill levels, and indexing latency per indexer.</td></tr>
+        <tr><td>Search Activity</td><td>Concurrent searches, search performance, skipped scheduled searches.</td></tr>
+        <tr><td>Resource Usage</td><td>CPU, memory, disk usage per instance.</td></tr>
+        <tr><td>Forwarder Monitoring</td><td>Which forwarders are connected, their last-seen time, and data volume sent.</td></tr>
+        <tr><td>License Usage</td><td>Daily volume against license quota, historical trend, and violation history.</td></tr>
+      </table>
+      <p>The Monitoring Console must be told which instances are indexers vs. search heads vs. forwarders (instance roles), either by asset discovery or manual configuration, before its panels populate meaningfully in a distributed deployment.</p>
+      <h3>Common failure symptoms — first thing to check</h3>
+      <table>
+        <tr><th>Symptom</th><th>Check first</th></tr>
+        <tr><td>Forwarder shows "not connected" in Forwarder Management</td><td>Network reachability to DS management port; <code>phoneHomeIntervalInSecs</code> hasn't elapsed yet; deployment client is actually enabled/configured.</td></tr>
+        <tr><td>Data isn't showing up in search</td><td>Fishbucket state (already-read?), input <code>disabled</code> flag, <code>index</code> value mismatch between input and search, license violation blocking indexing, queue blocking in <code>metrics.log</code>.</td></tr>
+        <tr><td>Config change "isn't taking effect"</td><td><code>btool</code> to see the effective merged value and which file actually won precedence.</td></tr>
+        <tr><td>Search is slow across peers</td><td>Knowledge bundle size/replication lag; a single slow/overloaded search peer; unbounded search time range.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 20 DECISION GUIDES ---------- -->
+    <section id="t-decision">
+      <h2>20 · Decision Guides &amp; Tables</h2>
+      <h3>Which component when</h3>
+      <table>
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Collect from thousands of endpoints cheaply</td><td><b>Universal Forwarder</b></td></tr>
+        <tr><td>Parse/filter/route data before it leaves the source tier</td><td><b>Heavy Forwarder</b></td></tr>
+        <tr><td>App/service can POST but can't run an agent</td><td><b>HTTP Event Collector</b></td></tr>
+        <tr><td>Pull Windows logs from hosts you can't install a UF on</td><td><b>WMI input</b></td></tr>
+        <tr><td>Push config to a whole fleet consistently</td><td><b>Deployment server + server classes</b></td></tr>
+        <tr><td>Scale search concurrency &amp; HA for search</td><td><b>Search Head Cluster</b></td></tr>
+        <tr><td>See fleet-wide operational health at a glance</td><td><b>Monitoring Console</b></td></tr>
+      </table>
+      <h3>Which conf file when</h3>
+      <table>
+        <tr><th>Task</th><th>File</th></tr>
+        <tr><td>Define/tune an index and its retention</td><td><code>indexes.conf</code></td></tr>
+        <tr><td>Define a data input (monitor, TCP/UDP, scripted, WMI)</td><td><code>inputs.conf</code></td></tr>
+        <tr><td>Point a forwarder at receiving indexers, tune load balancing</td><td><code>outputs.conf</code></td></tr>
+        <tr><td>Control line breaking, timestamps, sourcetype rules, invoke transforms</td><td><code>props.conf</code></td></tr>
+        <tr><td>Define regex-based masking/routing/rejection rules</td><td><code>transforms.conf</code></td></tr>
+        <tr><td>Define roles, capabilities, search scoping/quotas</td><td><code>authorize.conf</code></td></tr>
+        <tr><td>Configure LDAP/SAML/scripted auth</td><td><code>authentication.conf</code></td></tr>
+        <tr><td>Define deployment-server server classes and app assignment</td><td><code>serverclass.conf</code></td></tr>
+        <tr><td>Point a deployment client at its deployment server</td><td><code>deploymentclient.conf</code></td></tr>
+        <tr><td>Manage distributed search peers/groups</td><td><code>distsearch.conf</code></td></tr>
+      </table>
+      <h3>Bucket state quick check</h3>
+      <table>
+        <tr><th>Question on exam</th><th>Answer</th></tr>
+        <tr><td>"Actively being written to"</td><td>Hot</td></tr>
+        <tr><td>"No longer written, still searchable, on primary storage"</td><td>Warm</td></tr>
+        <tr><td>"Rolled to cheaper storage, still searchable"</td><td>Cold</td></tr>
+        <tr><td>"Not searchable, deleted or archived"</td><td>Frozen</td></tr>
+        <tr><td>"Restored from archive, searchable again"</td><td>Thawed</td></tr>
+      </table>
+      <h3>Universal Forwarder vs Heavy Forwarder, side by side</h3>
+      <table>
+        <tr><th>Capability</th><th>UF</th><th>HF</th></tr>
+        <tr><td>Parses/transforms data before forwarding</td><td class="tag d5">No</td><td class="tag d3">Yes</td></tr>
+        <tr><td>Runs index-time <code>props.conf</code>/<code>transforms.conf</code></td><td class="tag d5">No</td><td class="tag d3">Yes</td></tr>
+        <tr><td>Resource footprint</td><td>Minimal</td><td>Full Splunk instance</td></tr>
+        <tr><td>Typical scale</td><td>Thousands of endpoints</td><td>Small number of tiered collectors</td></tr>
+        <tr><td>Can locally index data</td><td class="tag d5">No (forwards only)</td><td>Optional</td></tr>
+      </table>
+      <h3>Which built-in role fits</h3>
+      <table>
+        <tr><th>Need</th><th>Role (or custom role built from it)</th></tr>
+        <tr><td>Full server administration</td><td><b>admin</b></td></tr>
+        <tr><td>Build/schedule shared dashboards &amp; alerts, no server admin</td><td><b>power</b></td></tr>
+        <tr><td>Run searches, own private objects only, scoped to specific indexes</td><td><b>user</b> plus a custom role with <code>srchIndexesAllowed</code> set</td></tr>
+        <tr><td>Search everything including internal indexes for troubleshooting</td><td>Custom role importing <code>user</code>/<code>power</code> with <code>srchIndexesAllowed = *;_*</code></td></tr>
+      </table>
+      <h3>Terminology cheat sheet</h3>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td>Sourcetype</td><td>The format/data-type identity Splunk assigns to an event (e.g. <code>access_combined</code>); drives default parsing rules.</td></tr>
+        <tr><td>Source</td><td>Where the data physically came from — a file path, a network port, a script name.</td></tr>
+        <tr><td>Host</td><td>The name of the machine the data originated on.</td></tr>
+        <tr><td>Index</td><td>The named data store a bucket belongs to; the unit users scope searches to.</td></tr>
+        <tr><td>Knowledge bundle</td><td>Search head's knowledge objects (field extractions, lookups, saved searches, etc.) replicated to search peers.</td></tr>
+        <tr><td>Search peer</td><td>An indexer participating in a distributed search.</td></tr>
+        <tr><td>Deployment client</td><td>Any Splunk instance configured to receive apps/config from a deployment server.</td></tr>
+        <tr><td>Server class</td><td>A named group of deployment clients that receive the same set of deployment apps.</td></tr>
+        <tr><td>Stanza</td><td>A <code>[bracketed]</code> section header in a <code>.conf</code> file grouping related settings.</td></tr>
+        <tr><td>Capability</td><td>A single named permission (e.g. <code>edit_user</code>) that can be enabled on a role.</td></tr>
+      </table>
+      <h3>Search-time vs index-time — where does a change apply</h3>
+      <table>
+        <tr><th>Change</th><th>Applies at</th><th>Reversible?</th></tr>
+        <tr><td>Field extraction, tag, event type, alias (Power User knowledge objects)</td><td>Search time</td><td>Yes — just remove the object</td></tr>
+        <tr><td><code>SEDCMD</code>, <code>TRANSFORMS-*</code> masking/routing/dropping</td><td>Index time</td><td><b>No</b> — raw event is altered/dropped permanently</td></tr>
+        <tr><td>Sourcetype/host override via <code>MetaData:*</code></td><td>Index time</td><td><b>No</b></td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 21 STUDY MATERIALS ---------- -->
+    <section id="t-materials">
+      <h2>21 · Study Materials (Community Consensus)</h2>
+      <h3>What Splunk itself points you to</h3>
+      <p>The official blueprint's "Exam Preparation" section names, verbatim: the <b>Splunk How-To YouTube Channel</b>, <b>Splunk Docs</b>, "your own Splunk experience," and — as a non-exhaustive suggested list — the <b>Splunk Enterprise System Administration</b> and <b>Splunk Enterprise Data Administration</b> courses from the Admin learning path. These are paid, instructor-led (or self-paced eLearning) courses; Splunk's education datasheets describe System Administration as covering license manager, indexers, and search heads, and Data Administration as covering forwarders and methods for getting remote data into Splunk indexers.</p>
+      <h3>What the community adds</h3>
+      <div class="consensus"><b>Most-repeated advice on r/Splunk:</b> Power User is a <b>mandatory</b> prerequisite — plan your exam order around it. If your employer will pay, take the official <b>System Administration + Data Administration</b> ILT courses; multiple posters specifically credit the <b>hands-on labs</b> in those courses as the most valuable prep, more than any video course. If self-funding, build a <b>home lab</b> — a Splunk Enterprise instance plus a Windows and a Linux VM — and actually configure forwarders, deployment apps, and server classes yourself rather than just reading about them.</div>
+      <ul>
+        <li><b>Free path:</b> Splunk's free eLearning modules (education.splunk.com), Splunk Docs — especially the <i>Admin Manual</i> and <i>Getting Data In</i> manual — and hands-on practice in a personal/free-tier Splunk instance.</li>
+        <li><b>Paid third-party courses:</b> multiple Udemy options exist; a two-course "System Admin 101 / Data Admin 201" track from Ableversity (instructor Hailie Shaw, developed under Michael Bentley) is one frequently mentioned option, and standalone SPLK-1003-branded Udemy prep courses also exist. Community opinion on Udemy depth is mixed — some posters found it too shallow on hard topics compared with official ILT and recommend it as a supplement, not a substitute.</li>
+        <li><b>Reference while studying:</b> <code>community.splunk.com</code> (the official community forum) for real troubleshooting threads, and Quizlet decks for terminology drilling.</li>
+        <li><b>Home lab:</b> repeatedly described as close to essential, not optional, for this specific exam — Admin topics like deployment management and forwarder configuration are hard to internalize from reading alone.</li>
+      </ul>
+      <h3>Contrast with Power User's prerequisite situation</h3>
+      <p>It's worth stating the difference explicitly, since it's easy to carry the wrong assumption from one Splunk exam to the next. For SPLK-1002 (Power User), community and official sources agree there is <b>no prerequisite exam</b> — SPLK-1001 is only a recommended stepping stone. For SPLK-1003 (Admin), both the official blueprint and multiple independent r/Splunk posters agree the opposite: <b>Power User is required</b>, and Pearson VUE registration reportedly enforces it. Don't assume the two exams work the same way.</p>
+      <h3>Known-bad sources — avoid</h3>
+      <div class="callout trap"><span class="lbl">Dump sites</span> A large ecosystem of SPLK-1003 "exam dump" and "practice test" sites (examtopics, itexams, certbolt, certshero, cert007, certlibrary, 591cert, examsempire, crack4sure-style vendors, and similar) sell or give away claimed real exam questions. These are unofficial, frequently stale or wrong, and using verbatim braindump questions is a cert-integrity risk under Splunk's candidate agreement. If you use any third-party practice questions, verify every answer against current Splunk Docs before trusting it — don't take an explanation on faith.</div>
+      <h3>Sources</h3>
+      <ul>
+        <li>splunk.com/en_us/training/certification-track/splunk-enterprise-certified-admin.html — certification-track overview page.</li>
+        <li>splunk.com/en_us/pdfs/training/splunk-test-blueprint-enterprise-admin.pdf — official exam blueprint (topics, weights, prerequisite statement, exam prep list).</li>
+        <li>splunk.com/en_us/training/faq.html — official Training &amp; Certification FAQ (3-year certification life cycle).</li>
+        <li>splunk.com/en_us/pdfs/training/splunk-enterprise-system-administration-course-description.pdf and the equivalent Data Administration course description PDF.</li>
+        <li>r/Splunk thread "Preparing for Splunk 1003 Admin Certification - Seeking Free Resources" — home-lab and free-resource discussion.</li>
+        <li>r/Splunk thread "Splunk Enterprise Certified Admin" (System Admin / Data Admin course + labs recommendation).</li>
+        <li>r/Splunk thread "Splunk Enterprise Certified Admin - online training? Udemy or others?" — Power User prerequisite confirmation, docs.splunk.com Admin/Getting Data In manuals, community forum and Quizlet recommendations, mixed Udemy-quality opinions.</li>
+        <li>r/Splunk thread "Splunk Enterprise System / Data Administration - Instructor Led, Worth it?" — ILT vs. self-study comparison, Ableversity course mention.</li>
+        <li>docs.splunk.com / help.splunk.com pages for <code>authorize.conf</code>, <code>deploymentclient.conf</code>, and bucket lifecycle ("How the indexer stores indexes") — used to verify the specific settings and defaults cited throughout this guide.</li>
+        <li>Splunk Community threads on no-enforcement licensing behavior (community.splunk.com) — used to verify the post-6.5 license violation behavior described in §3.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 22 STUDY PLAN ---------- -->
+    <section id="t-plan">
+      <h2>22 · Full Study Plan</h2>
+      <p class="legend">Assumes you already hold Power User and have some Splunk search experience. Compress to ~2 weeks if you have prior admin/sysadmin background, or stretch to 5–6 weeks for a first-time admin. Each phase should end with hands-on lab work, not just reading.</p>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions</th></tr>
+        <tr><td><b>Week 1</b><br>Foundations</td><td>Admin basics, licensing, config files/precedence, indexes</td><td>Install Splunk Enterprise in your lab. Walk through <code>btool</code> on a fresh install. Create a custom index and watch a bucket roll hot→warm by tuning <code>maxDataSize</code> down for a test. Read the Admin Manual's licensing chapter.</td></tr>
+        <tr><td><b>Week 2</b><br>Users, auth, search</td><td>User management, authentication, distributed search</td><td>Create a custom role with scoped <code>srchIndexesAllowed</code>. If possible, wire up LDAP against a test directory (or at least read the exact config flow). Stand up a second indexer and configure it as a search peer.</td></tr>
+        <tr><td><b>Weeks 3–4</b><br>Getting Data In (the big half)</td><td>Forwarders, forwarder management, all input types, parsing, transforms</td><td>Install a UF on a second VM, forward to your indexer. Stand up a deployment server, define a server class, and push an app with a monitor input. Build a scripted input and a HEC token. Practice <code>props.conf</code>/<code>transforms.conf</code> masking and index routing; verify with Data Preview before applying.</td></tr>
+        <tr><td><b>Week 5</b><br>Consolidate</td><td>All topics, weak-area drilling</td><td>Re-read the blueprint topic by topic and self-rate 1–5 confidence on each; spend remaining time only on anything below a 4. Reproduce every conf-file example in this guide from memory.</td></tr>
+        <tr><td><b>Final days</b></td><td>Review only</td><td>Skim the Cram Jam, re-verify any version-sensitive fact (especially licensing enforcement) against current docs.splunk.com, sleep well.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can write out, from a blank page, the full <code>outputs.conf</code>/<code>serverclass.conf</code>/<code>deploymentclient.conf</code> flow for getting a new log source from a fresh VM into a search — end to end, no notes.</div>
+      <h3>A repeatable daily routine</h3>
+      <ol>
+        <li><b>5–10 min warm-up:</b> from memory, sketch yesterday's conf-file diagram before opening any notes.</li>
+        <li><b>30–40 min new learning:</b> one blueprint topic at a time, in your lab, not just in docs.</li>
+        <li><b>10–15 min retrieval:</b> close everything and write out the key stanza/settings for what you just learned; check against the real file.</li>
+        <li><b>Weekend:</b> a full end-to-end build (new VM → UF → DS-managed app → data flowing → search) under a timer.</li>
+      </ol>
+      <div class="callout note"><span class="lbl">Retention after the exam</span> Admin knowledge decays fast if you don't keep operating a Splunk instance. If you'll be administering Splunk at work, keep your lab running and use it for real troubleshooting — that's the single best way to keep the material.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 23 TIPS ---------- -->
+    <section id="t-tips">
+      <h2>23 · Exam-Day Tips &amp; Common Traps</h2>
+      <h4>Technique</h4>
+      <ul>
+        <li><b>~61 seconds per question.</b> 56 questions in a real ~57 minutes of answering time. Flag hard ones and return — don't sink 5 minutes into one.</li>
+        <li><b>This exam is configuration-file-heavy.</b> Where Power User tests SPL syntax, Admin tests "which conf file, which stanza, which attribute" — memorize the decision table in §20 cold.</li>
+        <li>Read for the <b>component doing the action</b>: a question about pushing config to many hosts is a deployment-server question even if it doesn't say "deployment server" directly.</li>
+        <li><b>Distinguish "identify/describe" from "configure/create" verbs</b> in the blueprint wording — several topics (e.g. Splunk Admin Basics, Getting Data In — Staging) are conceptual-only ("identify," "list," "describe"), so don't over-invest in memorizing exact CLI syntax for those; save the syntax cramming for topics whose blueprint verbs are "configure" or "create."</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>Hot/warm/cold are all searchable; only frozen isn't</b> (until thawed). A common wrong-answer bait is claiming cold buckets aren't searchable.</li>
+        <li><b>Universal forwarder does not parse.</b> Parsing/index-time transforms require a heavy forwarder or the indexer itself.</li>
+        <li><b><code>local/</code> beats <code>default/</code></b>, and <code>system/local</code> beats everything — reversed answers are a classic distractor.</li>
+        <li><b>SCPs/roles: inheritance is additive, not restrictive.</b> <code>importRoles</code> adds capabilities; a role never loses capabilities by importing another role.</li>
+        <li><b>Index-time transforms are permanent</b> — there's no search-time way to recover data masked or dropped via <code>transforms.conf</code>/<code>SEDCMD</code>.</li>
+        <li><b>Phone-home default is 60 seconds</b>, not instant — don't assume a deployment client picks up changes immediately.</li>
+        <li><b>License violations don't necessarily block search</b> on modern no-enforcement stacks — this is a frequently outdated assumption baked into older third-party questions; verify against current docs if a question hinges on it.</li>
+        <li><b>WMI vs. UF for Windows:</b> WMI is agentless/remote-pull; a UF installed on the Windows host itself is the more common, more reliable production pattern. Know both exist and when each applies.</li>
+        <li><b>HEC needs no forwarder at all</b> — don't reach for "install a UF" when the scenario says an application can already make an HTTP call.</li>
+        <li><b>Deployment server ≠ indexer cluster manager.</b> The DS pushes apps/config to forwarders and other clients; the cluster manager coordinates bucket replication between indexers. They're often confused because both "manage" other instances, but they solve different problems.</li>
+        <li><b>autoLBFrequency default is 30 seconds</b>, not the same as the deployment client's 60-second <code>phoneHomeIntervalInSecs</code> — don't mix the two numbers up.</li>
+        <li><b>A custom role's quotas take the most permissive value</b> across all roles a user holds — a common wrong answer assumes the most restrictive role wins.</li>
+        <li><b>srchIndexesAllowed with <code>*</code> excludes internal indexes.</b> To let a role search <code>_internal</code>/<code>_audit</code>, you must explicitly add <code>_*</code>.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Keyword → component</span> "push config to many hosts" = deployment server/server class · "app can only POST over HTTP" = HEC · "pull Windows logs remotely, no agent" = WMI · "search runs across multiple indexers" = distributed search / search peers · "why isn't my setting taking effect" = <code>btool</code> · "mask/drop/reroute before indexing" = <code>transforms.conf</code>/<code>SEDCMD</code> · "confirm delivery" = <code>useACK</code>.</div>
+
+      <div class="footer">
+        <p><b>Sources:</b> the official Splunk Test Blueprint for Enterprise Certified Admin (<code>splunk-test-blueprint-enterprise-admin.pdf</code>), the Splunk certification-track page, the Splunk Training &amp; Certification FAQ, Splunk course-description datasheets, docs.splunk.com/help.splunk.com configuration-file and indexing-architecture references, Splunk Community threads on licensing behavior, and r/Splunk community study-resource discussions (listed in full in §21). Always verify version-specific behavior — especially licensing enforcement and MFA provider support — against current Splunk documentation before your exam; figures here are study aids, not guarantees.</p>
+        <p>Built as a personal study aid for the Splunk Enterprise Certified Admin (SPLK-1003) exam. Not affiliated with or endorsed by Splunk.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+  </main>
+</div>
+
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

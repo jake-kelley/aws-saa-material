@@ -1,7 +1,8 @@
 /* ============================================================
    Shared study-guide stylesheet
    Per-cert theming via body class: theme-aws (default),
-   theme-splunk, theme-security, theme-azure, theme-terraform
+   theme-splunk, theme-splunk-admin, theme-security, theme-azure,
+   theme-terraform, theme-redhat, theme-aws-clf, theme-aws-scs
    ============================================================ */
 :root{
   --accent:#FF9900;      /* primary brand accent */
@@ -30,6 +31,8 @@ body.theme-azure    { --accent:#0A84D4; --accent-d:#005a9e; --nav:#1f334f; --nav
 body.theme-terraform{ --accent:#8850CF; --accent-d:#6b3aa0; --nav:#241539; --nav-2:#442c66; }
 body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; --nav-2:#4a2020; }
 body.theme-aws-clf  { --accent:#01A88D; --accent-d:#017c68; --nav:#0f2f30; --nav-2:#1d5b56; }
+body.theme-aws-scs  { --accent:#DD344C; --accent-d:#b0182f; --nav:#2b1218; --nav-2:#5c2430; }
+body.theme-splunk-admin { --accent:#00A9CE; --accent-d:#00778f; --nav:#0b1f26; --nav-2:#14434f; }
 
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -91,6 +94,10 @@ ul,ol{margin:10px 0;padding-left:24px;}
 li{margin:5px 0;}
 code{background:var(--code-bg);border:1px solid #dde4ec;border-radius:4px;padding:1px 5px;font-size:13.5px;
   font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:#334;}
+pre{background:var(--code-bg);border:1px solid #dde4ec;border-left:3px solid var(--accent);border-radius:6px;
+  padding:11px 14px;margin:14px 0;overflow-x:auto;font-size:13px;line-height:1.5;
+  font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;color:#2a3644;}
+pre code{background:none;border:none;padding:0;font-size:inherit;}
 
 table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.2px;background:var(--card);
   border:1px solid var(--line);border-radius:8px;overflow:hidden;}

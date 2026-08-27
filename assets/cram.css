@@ -13,6 +13,8 @@ body.theme-azure    { --accent:#0A84D4; --accent-d:#005a9e; --nav:#1f334f; }
 body.theme-terraform{ --accent:#8850CF; --accent-d:#6b3aa0; --nav:#241539; }
 body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; }
 body.theme-aws-clf  { --accent:#01A88D; --accent-d:#017c68; --nav:#0f2f30; }
+body.theme-aws-scs  { --accent:#DD344C; --accent-d:#b0182f; --nav:#2b1218; }
+body.theme-splunk-admin { --accent:#00A9CE; --accent-d:#00778f; --nav:#0b1f26; }
 
 *{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);

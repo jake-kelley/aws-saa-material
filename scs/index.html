@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified Security – Specialty (SCS-C03) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-aws-scs">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">AWS · SCS-C03</span>
+      <h1>Security – Specialty</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What &amp; Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 6 Domains</a>
+      <a href="#ov-services">Core Services Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details &amp; Logistics</a>
+      <a href="#t-found">2 · Security Foundations Refresher</a>
+
+      <a href="#t-d1">3 · Domain 1 — Detection</a>
+      <a href="#d1-monitor" class="lvl2">3.1 Monitoring &amp; Alerting</a>
+      <a href="#d1-log" class="lvl2">3.2 Logging Solutions</a>
+      <a href="#d1-troubleshoot" class="lvl2">3.3 Troubleshooting Detection</a>
+
+      <a href="#t-d2">4 · Domain 2 — Incident Response</a>
+      <a href="#d2-plan" class="lvl2">4.1 IR Plans &amp; Runbooks</a>
+      <a href="#d2-respond" class="lvl2">4.2 Responding to Events</a>
+
+      <a href="#t-d3">5 · Domain 3 — Infrastructure Security</a>
+      <a href="#d3-edge" class="lvl2">5.1 Network Edge Controls</a>
+      <a href="#d3-compute" class="lvl2">5.2 Compute Workload Security</a>
+      <a href="#d3-network" class="lvl2">5.3 Network Security Controls</a>
+
+      <a href="#t-d4">6 · Domain 4 — Identity &amp; Access Management</a>
+      <a href="#d4-authn" class="lvl2">6.1 Authentication</a>
+      <a href="#d4-authz" class="lvl2">6.2 Authorization</a>
+      <a href="#d4-patterns" class="lvl2">6.3 Policy Patterns</a>
+
+      <a href="#t-d5">7 · Domain 5 — Data Protection</a>
+      <a href="#d5-transit" class="lvl2">7.1 Data in Transit</a>
+      <a href="#d5-rest" class="lvl2">7.2 Data at Rest</a>
+      <a href="#d5-secrets" class="lvl2">7.3 Secrets &amp; Key Material</a>
+
+      <a href="#t-d6">8 · Domain 6 — Security Foundations &amp; Governance</a>
+      <a href="#d6-accounts" class="lvl2">8.1 Multi-Account Strategy</a>
+      <a href="#d6-deploy" class="lvl2">8.2 Secure Deployment</a>
+      <a href="#d6-compliance" class="lvl2">8.3 Compliance Evaluation</a>
+
+      <a href="#t-ref">9 · Service Reference</a>
+      <a href="#t-decision">10 · Decision Guides &amp; Tables</a>
+      <a href="#t-materials">11 · Study Materials (Community)</a>
+      <a href="#t-plan">12 · Full Study Plan</a>
+      <a href="#t-tips">13 · Exam-Day Tips &amp; Traps</a>
+      <a href="#t-glossary">14 · Glossary of Acronyms</a>
+      <a href="#t-samples">15 · Worked Example Questions</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>AWS Certified Security – Specialty</h1>
+      <p><b>Exam code SCS-C03.</b> This single page holds two things: a fast <b>high-level overview</b> to orient you, and a <b>brief study guide to understand which topics to study</b> covering every exam domain, the in-scope services, decision tables, and community-recommended study materials. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>65</b> questions</span>
+      <span class="pill"><b>170</b> minutes</span>
+      <span class="pill"><b>750</b>/1000 to pass</span>
+      <span class="pill"><b>$300</b> USD</span>
+      <span class="pill">Valid <b>3 years</b></span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>AWS Certified Security – Specialty</b> exam "validates a candidate's ability to effectively demonstrate knowledge about securing AWS products and services," per the official exam guide. It is a scenario-heavy exam aimed at people who actually operate security in AWS accounts day to day: detection and monitoring, incident response, infrastructure hardening, identity, encryption, and account governance.</p>
+      <p>This is not a beginner's exam. It assumes you can already navigate IAM, VPC, and the core compute/storage services, and it tests <i>how to secure and audit them</i> rather than how to use them. Expect long scenario stems where two answers are technically defensible and the "best" one hinges on a security nuance — least privilege, encryption-in-transit vs at-rest, or a specific service's blast-radius limits.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> AWS's target-candidate description calls for <b>3–5 years of experience securing cloud solutions</b>, including managing identity at scale, multi-account governance, incident response, and encryption both at-rest and in-transit. If you're new to AWS security, build a foundation first — this is a Specialty-level exam, not an entry point. Full detail in <a href="#t-exam">§1 Exam Details</a>.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Exam code</td><td>SCS-C03</td></tr>
+        <tr><td>Questions</td><td>65 total — <b>50 scored</b> + 15 unscored (pretest, not identified)</td></tr>
+        <tr><td>Question types</td><td>Multiple choice, multiple response, ordering, and matching (per the exam guide's response-type list)</td></tr>
+        <tr><td>Time</td><td>170 minutes</td></tr>
+        <tr><td>Passing score</td><td>750 out of 100–1000 (scaled, compensatory)</td></tr>
+        <tr><td>Cost</td><td>300 USD</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE test center or online proctored</td></tr>
+        <tr><td>Validity</td><td>3 years</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details &amp; Logistics</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 6 Domains</h2>
+      <p>SCS-C03 replaced the older SCS-C02 domain structure with six domains. Identity and Access Management is the single biggest chunk, with Infrastructure Security and Data Protection tied for second.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">20%</div><div class="nm">Domain 4 — Identity and Access Management</div></div>
+        <div class="db"><div class="pct">18%</div><div class="nm">Domain 3 — Infrastructure Security</div></div>
+        <div class="db"><div class="pct">18%</div><div class="nm">Domain 5 — Data Protection</div></div>
+        <div class="db"><div class="pct">16%</div><div class="nm">Domain 1 — Detection</div></div>
+        <div class="db"><div class="pct">14%</div><div class="nm">Domain 2 — Incident Response</div></div>
+        <div class="db"><div class="pct">14%</div><div class="nm">Domain 6 — Security Foundations and Governance</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>What it tests</th><th>Deep dive</th></tr>
+        <tr><td><b>1 · Detection</b> <span class="tag d1">16%</span></td><td>Monitoring &amp; alerting design, logging solutions, troubleshooting detection tooling.</td><td><a class="jump" href="#t-d1">→ §3</a></td></tr>
+        <tr><td><b>2 · Incident Response</b> <span class="tag d2">14%</span></td><td>Designing/testing IR plans and runbooks, responding to and investigating security events.</td><td><a class="jump" href="#t-d2">→ §4</a></td></tr>
+        <tr><td><b>3 · Infrastructure Security</b> <span class="tag d3">18%</span></td><td>Edge services, compute workload hardening, network security controls.</td><td><a class="jump" href="#t-d3">→ §5</a></td></tr>
+        <tr><td><b>4 · Identity and Access Management</b> <span class="tag d4">20%</span></td><td>Authentication strategies (federation, MFA, temporary creds) and authorization strategies (policies, ABAC/RBAC, least privilege).</td><td><a class="jump" href="#t-d4">→ §6</a></td></tr>
+        <tr><td><b>5 · Data Protection</b> <span class="tag d5">18%</span></td><td>Encryption in transit, encryption at rest, and protecting secrets/credentials/key material.</td><td><a class="jump" href="#t-d5">→ §7</a></td></tr>
+        <tr><td><b>6 · Security Foundations and Governance</b> <span class="tag d1">14%</span></td><td>Multi-account strategy, secure deployment patterns, and compliance evaluation.</td><td><a class="jump" href="#t-d6">→ §8</a></td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">If you studied SCS-C02</span> The old exam guide grouped this material as "Threat Detection and Incident Response," "Security Logging and Monitoring," "Infrastructure Security," "Identity and Access Management," "Data Protection," and "Management and Security Governance." SCS-C03 merges logging/monitoring and threat-detection/incident-response into separate <b>Detection</b> and <b>Incident Response</b> domains and folds in newer content (generative-AI guardrails, RCPs, declarative policies, Amazon Q Developer/CodeGuru Security scanning). Most C02-era courses and practice exams still use the old domain names — the underlying services overlap heavily, so that material is not wasted, but map it onto the domains above rather than trusting the label on the course.</div>
+      <table>
+        <tr><th>SCS-C02 domain (retired)</th><th>Maps onto SCS-C03 domain(s) in this guide</th></tr>
+        <tr><td>Threat Detection and Incident Response</td><td>Split across Domain 1 (Detection) and Domain 2 (Incident Response)</td></tr>
+        <tr><td>Security Logging and Monitoring</td><td>Domain 1 (Detection) — §3.1/§3.2</td></tr>
+        <tr><td>Infrastructure Security</td><td>Domain 3 (Infrastructure Security) — largely unchanged</td></tr>
+        <tr><td>Identity and Access Management</td><td>Domain 4 (Identity and Access Management) — largely unchanged</td></tr>
+        <tr><td>Data Protection</td><td>Domain 5 (Data Protection) — largely unchanged</td></tr>
+        <tr><td>Management and Security Governance</td><td>Domain 6 (Security Foundations and Governance) — renamed, plus RCPs/declarative policies added</td></tr>
+      </table>
+      <p>This crosswalk is this guide's own reading of the two structures for study purposes; for the authoritative version, see the exam guide's own "Appendix: Comparison of SCS-C02 and SCS-C03," which this guide did not fetch in full.</p>
+    </section>
+
+    <section id="ov-services">
+      <h2>Core Services Snapshot</h2>
+      <p>If you master this shortlist you cover the majority of questions. Each links to its detailed treatment.</p>
+      <div class="grid">
+        <div class="card"><h4>Detection &amp; Response</h4>GuardDuty, Security Hub, Detective, Inspector, Macie, Config, Security Lake. <a class="jump" href="#t-d1">→ details</a></div>
+        <div class="card"><h4>Logging</h4>CloudTrail (+ Lake), CloudWatch Logs, VPC Flow Logs, Route 53 Resolver query logs. <a class="jump" href="#d1-log">→ details</a></div>
+        <div class="card"><h4>Network &amp; Edge</h4>WAF, Shield/Shield Advanced, Network Firewall, Firewall Manager, Verified Access. <a class="jump" href="#t-d3">→ details</a></div>
+        <div class="card"><h4>Identity</h4>IAM, IAM Identity Center, STS, Cognito, IAM Roles Anywhere, Verified Permissions. <a class="jump" href="#t-d4">→ details</a></div>
+        <div class="card"><h4>Encryption &amp; Secrets</h4>KMS, CloudHSM, ACM / Private CA, Secrets Manager, S3/EBS/RDS encryption. <a class="jump" href="#t-d5">→ details</a></div>
+        <div class="card"><h4>Governance</h4>Organizations, SCPs/RCPs, Control Tower, Audit Manager, Artifact. <a class="jump" href="#t-d6">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-ref">→ Full in-scope service reference by category (§9)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials <span class="kbd">(community consensus)</span></h2>
+      <p>SCS-C03 is a young exam version (the current exam guide supersedes the retired SCS-C02), so most existing course/practice-exam catalogs and community write-ups still refer to SCS-C02 by name. The service content overlaps heavily; treat course titles as approximate and cross-check against the domain list above.</p>
+      <div class="consensus"><b>The consensus stack:</b> a <b>Maarek or Cantrill video course</b> (bought as "SCS-C02" today, content maps onto SCS-C03) → drill <b>Tutorials Dojo practice exams</b> → skim the <b>AWS Security Learning Plan</b> on Skill Builder and the official exam guide's in-scope service list to catch anything the course misses.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources (§11)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>Built on learning science — <b>active recall + spaced repetition</b> beat passive re-watching. Test yourself early and often; don't just consume.</p>
+      <ol>
+        <li><b>Weeks 1–4:</b> Watch a full video course, doing hands-on labs. After each domain, <b>close the notes and recall it</b>; make flashcards for every service you can't yet compare against its neighbors (WAF vs Shield vs Network Firewall, KMS vs CloudHSM, etc.).</li>
+        <li><b>Weeks 5–6:</b> Deep-dive IAM (20%) and Infrastructure Security / Data Protection (18% each) — together over half the exam. Teach each domain out loud; sketch an incident-response runbook from memory.</li>
+        <li><b>Weeks 7–8:</b> Practice exams in <i>review mode</i>, <b>interleaved</b> across domains; study every wrong answer's explanation and turn misses into flashcards. Repeat to <b>consistent 80%+</b>.</li>
+        <li><b>Final days:</b> Re-read the official exam guide's in-scope/out-of-scope lists, skim the Cram Jam, <b>sleep well</b> — don't cram new material.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed retention-based plan (§12)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§13)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details &amp; Logistics</h2>
+      <p>The exam guide describes the target candidate as someone who can:</p>
+      <ul>
+        <li>Apply specialized data classifications and AWS data protection mechanisms.</li>
+        <li>Implement data-encryption methods and AWS encryption mechanisms.</li>
+        <li>Implement AWS mechanisms to follow secure internet protocols.</li>
+        <li>Use AWS security services and features to ensure secure production environments.</li>
+        <li>Make decisions that account for tradeoffs between cost, security, and deployment complexity to meet a set of application requirements.</li>
+        <li>Understand security operations and risks.</li>
+      </ul>
+      <h3>Scoring mechanics</h3>
+      <ul>
+        <li><b>65 questions, only 50 are scored.</b> The other 15 are unscored "pretest" items AWS is trialing — they are not marked, so treat every question as if it counts.</li>
+        <li><b>Scaled score 100–1000, pass at 750.</b> It is <b>compensatory</b>: you do not need to pass each domain individually, only the overall exam. A strong domain can offset a weak one. Your score report may show a per-section breakdown for self-diagnosis, but it's informational, not a per-section pass bar.</li>
+        <li><b>No penalty for guessing</b> — never leave a question blank. Unanswered = incorrect.</li>
+        <li>Question formats per the exam guide: <b>multiple choice</b> (1 correct + 3 distractors), <b>multiple response</b> (2+ correct of 5+ options), <b>ordering</b> (arrange 3–5 responses correctly to get credit), and <b>matching</b> (pair a list of responses against 3–7 prompts, all pairs must be correct).</li>
+      </ul>
+      <h3>Target candidate &amp; recommended experience</h3>
+      <p>The official exam guide's target-candidate description asks for the equivalent of <b>3–5 years of experience securing cloud solutions</b>, with working knowledge of the shared responsibility model, identity at scale, multi-account governance, software supply chain risk, incident prevention/response, vulnerability management, layer 3–7 firewall rules, incident root cause analysis, audit response, logging/monitoring strategy, encryption at-rest and in-transit, and disaster recovery controls.</p>
+      <div class="callout note"><span class="lbl">Two sources, slightly different numbers</span> The AWS certification product page phrases the recommended background differently — "five years of IT security experience in designing and implementing security solutions, and two or more years of hands-on experience securing AWS workloads." Both describe the same seniority level; where the two disagree on wording, this guide follows the <b>official exam guide</b> as authoritative since it is the document that actually defines exam scope.</div>
+      <h3>Explicitly out of scope</h3>
+      <p>The exam guide lists job tasks the target candidate is <i>not</i> expected to perform: designing cryptographic algorithms, analyzing traffic at the packet level, architecting overall cloud deployments, managing end-user compute resources, and training machine learning models. If a question seems to demand one of these, re-read it — you're likely missing a simpler, service-configuration-level answer.</p>
+      <h3>Logistics</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>Price</td><td>300 USD (plus local taxes / FX). A 50% discount voucher is often available after passing another AWS exam.</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE testing center, or online proctored from home (quiet private room, webcam, ID check).</td></tr>
+        <tr><td>Recertification</td><td>Valid 3 years. Recertify by re-passing the current exam version.</td></tr>
+        <tr><td>Predecessor</td><td>SCS-C02 was the prior version of this exam; the exam guide ships an appendix comparing SCS-C02 and SCS-C03 for candidates transitioning between versions.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">On the retirement date</span> The official exam guide (the authoritative source used throughout this page) does not itself state a retirement date for SCS-C02 in its body text. Secondary sources (training-provider blog posts covering the transition) report that SCS-C02 was retired on <b>December 1, 2025</b> and SCS-C03 became the only version offered starting the next day. Treat that specific date as secondary-sourced, not primary-sourced — but the exam guide's own existence, its "SCS-C03" naming, and its SCS-C02-vs-C03 comparison appendix all independently confirm SCS-C03 is the current, live version.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 FOUNDATIONS ---------- -->
+    <section id="t-found">
+      <h2>2 · Security Foundations Refresher</h2>
+      <p>Three mental models recur across every domain below. Get them solid before the domain deep-dives — most "trick" questions are really testing one of these three things.</p>
+      <h3>Shared Responsibility Model</h3>
+      <div class="callout"><span class="lbl orange">Security OF vs IN the cloud</span> AWS secures the infrastructure, hardware, and managed-service software (security <b>OF</b> the cloud). You secure your data, IAM configuration, guest OS patching on EC2, network/firewall configuration, and encryption choices (security <b>IN</b> the cloud). The line shifts toward AWS as you move from EC2 → managed service (RDS) → serverless (Lambda, S3) — this is why "who patches what" questions are really shared-responsibility questions.</div>
+      <h3>IAM policy evaluation logic (know this cold)</h3>
+      <ul>
+        <li><b>Explicit Deny always wins</b> over any Allow, from any policy type.</li>
+        <li>Default is <b>implicit deny</b>; without an explicit Allow somewhere, access is denied.</li>
+        <li>Effective permission is the <b>intersection</b> of identity policies, resource policies, permissions boundaries, SCPs, and (now) RCPs. A restriction anywhere in that stack can block an otherwise-allowed action.</li>
+        <li><b>Same-account access</b>: granted if <i>either</i> the identity policy or the resource policy allows it. <b>Cross-account access</b>: <i>both</i> sides must allow it — the caller's identity policy, and the resource/trust policy in the target account.</li>
+        <li><b>IAM Access Analyzer</b> continuously scans resource policies (S3, KMS, IAM roles, Lambda, SQS, Secrets Manager, and more) for access granted to entities outside your account or organization — the standard answer for "find unintended external access."</li>
+      </ul>
+      <h3>Policy anatomy</h3>
+      <p>Every policy statement — identity-based, resource-based, SCP, RCP, or permissions boundary — is built from the same elements. Being able to read one fast pays off across the whole exam:</p>
+      <ul>
+        <li><code>Effect</code> — <code>Allow</code> or <code>Deny</code>.</li>
+        <li><code>Action</code> — the API calls covered (<code>s3:GetObject</code>, <code>kms:Decrypt</code>, <code>iam:*</code>).</li>
+        <li><code>Resource</code> — the ARNs the statement applies to.</li>
+        <li><code>Principal</code> — required on resource-based and trust policies (who this statement applies to); absent from identity-based policies, where the principal is implicit (the identity the policy is attached to).</li>
+        <li><code>Condition</code> — context tests such as <code>aws:SourceIp</code>, <code>aws:MultiFactorAuthPresent</code>, <code>aws:PrincipalOrgID</code>, <code>aws:PrincipalTag/*</code> (for ABAC), and <code>kms:ViaService</code>/<code>s3:x-amz-server-side-encryption</code> for service-scoped restrictions.</li>
+      </ul>
+      <div class="card">
+        <h4>Cross-account role trust policy, with an external ID</h4>
+        <pre>{
+  "Effect": "Allow",
+  "Principal": { "AWS": "arn:aws:iam::111122223333:root" },
+  "Action": "sts:AssumeRole",
+  "Condition": { "StringEquals": { "sts:ExternalId": "a-shared-secret-value" } }
+}</pre>
+        <p>The external ID defends against the <b>confused-deputy problem</b>: without it, a third party who is granted a role ARN by one customer could reuse that same ARN to trick your account into acting on behalf of a different customer. Requiring an external ID only that third party knows closes the gap.</p>
+      </div>
+
+      <h3>Symmetric vs asymmetric cryptography</h3>
+      <table>
+        <tr><th></th><th>Symmetric</th><th>Asymmetric</th></tr>
+        <tr><td>Keys</td><td>One shared secret key encrypts and decrypts</td><td>A public key encrypts/verifies, a private key decrypts/signs</td></tr>
+        <tr><td>Speed</td><td>Fast — used for bulk data</td><td>Slower — used for key exchange, signing, and small payloads</td></tr>
+        <tr><td>KMS default</td><td>AES-256-GCM, the default KMS key spec</td><td>RSA and elliptic-curve (ECC) key specs, chosen explicitly for signing or when a private key must never leave AWS but a partner needs to encrypt with a public key you distribute</td></tr>
+        <tr><td>Typical exam use</td><td>Encrypting data at rest (S3, EBS, RDS)</td><td>Digital signatures, TLS certificates, code signing, external partners who can't call KMS themselves</td></tr>
+      </table>
+      <p><b>Hashing is not encryption</b> — a hash (SHA-256) is one-way and used for integrity verification (CloudTrail log file validation, S3 <code>ETag</code>/checksum) rather than for confidentiality. If a question asks how to verify a file hasn't been tampered with rather than how to keep it secret, the answer is a hash/checksum or a digital signature, not an encryption mode.</p>
+
+      <h3>KMS envelope encryption</h3>
+      <p>Nearly every "how is data encrypted at rest" question boils down to <b>envelope encryption</b>: KMS never lets a plaintext data key leave the service unprotected. A data key encrypts your actual data locally (fast, works on large objects); KMS then encrypts <i>that data key</i> with your KMS key and returns both the ciphertext and the encrypted data key for storage alongside it. Decryption reverses the process. This is why KMS can encrypt arbitrarily large objects even though the API itself caps direct <code>Encrypt</code> calls at 4 KB of plaintext — you never send the whole object to KMS, only the data key.</p>
+      <table>
+        <tr><th>KMS key type</th><th>Who manages it</th><th>Rotation</th></tr>
+        <tr><td><b>AWS owned key</b></td><td>AWS, shared across many accounts, not visible in your account</td><td>Managed entirely by AWS</td></tr>
+        <tr><td><b>AWS managed key</b> (e.g. <code>aws/s3</code>)</td><td>AWS creates and manages it for a specific service, visible in your account's KMS console</td><td>Automatic, every year</td></tr>
+        <tr><td><b>Customer managed key (CMK)</b></td><td>You create, own the key policy, control access and rotation</td><td>Optional automatic annual rotation (AWS-generated material only), or manual/no rotation</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 1 — DETECTION ================= -->
+    <section id="t-d1">
+      <h2>3 · Domain 1 — Detection <span class="tag d1">16%</span></h2>
+      <p>Three official task statements: <b>(1.1)</b> design and implement monitoring/alerting for an account or organization, <b>(1.2)</b> design and implement logging solutions, and <b>(1.3)</b> troubleshoot security monitoring, logging, and alerting solutions.</p>
+
+      <h3 id="d1-monitor">3.1 · Monitoring &amp; Alerting</h3>
+      <table>
+        <tr><th>Service</th><th>What it detects / does</th></tr>
+        <tr><td><b>Amazon GuardDuty</b></td><td>Managed, agentless threat detection from CloudTrail management &amp; S3 data events, VPC Flow Logs, DNS query logs, and (with the runtime-monitoring feature) EKS/ECS/EC2/Lambda process-level telemetry. Findings feed EventBridge for automation.</td></tr>
+        <tr><td><b>AWS Security Hub</b></td><td>Aggregates findings from GuardDuty, Inspector, Macie, IAM Access Analyzer, and partner tools into one place; scores accounts against standards (AWS Foundational Security Best Practices, CIS AWS Foundations Benchmark, PCI DSS, NIST). Supports cross-Region and cross-account (Organizations) aggregation with a delegated administrator.</td></tr>
+        <tr><td><b>Amazon Detective</b></td><td>Builds a graph of resource behavior over time from CloudTrail, VPC Flow Logs, and GuardDuty findings to speed up root-cause analysis — the answer to "visualize/investigate why this finding happened."</td></tr>
+        <tr><td><b>Amazon Inspector</b></td><td>Automated vulnerability scanning for EC2 (via SSM agent), container images in ECR, and Lambda functions/layers; reports CVEs and network reachability.</td></tr>
+        <tr><td><b>Amazon Macie</b></td><td>ML-based discovery and classification of sensitive data (PII, credentials, financial data) in S3.</td></tr>
+        <tr><td><b>Amazon Security Lake</b></td><td>Centralizes security data from AWS services, on-premises, and partner sources into a data lake in the <b>Open Cybersecurity Schema Framework (OCSF)</b> normalized format, so third-party SIEMs and native AWS analytics can query one schema.</td></tr>
+        <tr><td><b>AWS Config rules + conformance packs</b></td><td>Continuously evaluates resource configuration against rules; auto-remediates via SSM Automation documents when paired with a remediation action.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Automate the response</span> "Create metrics/alerts/dashboards to detect anomalous data and events" and "create automations to perform regular assessments" are literal skills in the exam guide — expect questions where the correct answer wires a GuardDuty/Security Hub/Config finding to <b>EventBridge</b>, which then triggers a Lambda function, Systems Manager Automation document, or Step Functions workflow.</div>
+      <table>
+        <tr><th>Security Hub severity label</th><th>Typical triage response</th></tr>
+        <tr><td>CRITICAL</td><td>Page on-call immediately; auto-remediate if a safe automation exists (e.g. revoke a public S3 ACL), otherwise open an OpsItem and isolate the affected resource.</td></tr>
+        <tr><td>HIGH</td><td>Notify the security team same-business-day; investigate with Detective before remediating.</td></tr>
+        <tr><td>MEDIUM / LOW</td><td>Track via a Config conformance pack or backlog; batch-review weekly rather than paging.</td></tr>
+        <tr><td>INFORMATIONAL</td><td>Log only — typically expected/benign activity that Security Hub still records for audit completeness.</td></tr>
+      </table>
+
+      <h3 id="d1-log">3.2 · Logging Solutions</h3>
+      <table>
+        <tr><th>Log source</th><th>What it captures</th></tr>
+        <tr><td><b>AWS CloudTrail</b></td><td><b>Management events</b> (control-plane API calls, e.g. <code>CreateUser</code>, <code>RunInstances</code>) are logged by default and free for the last 90 days via Event history. <b>Data events</b> (S3 object-level <code>GetObject</code>/<code>PutObject</code>, Lambda <code>Invoke</code>, DynamoDB item-level ops) are <b>off by default</b> and billed per event — turn them on deliberately for the resources you need to audit. <b>CloudTrail Insights</b> uses ML to flag unusual API call volume or error-rate spikes (a burst of failed <code>AssumeRole</code> calls, for example).</td></tr>
+        <tr><td><b>Organization trail</b></td><td>Created from the management account, applies to every member account automatically, and member accounts cannot disable or modify it — the standard control for guaranteeing every account is logged.</td></tr>
+        <tr><td><b>Log file validation</b></td><td>Enables SHA-256 hashing + digital signing of log files so you can cryptographically prove a CloudTrail log wasn't tampered with after delivery.</td></tr>
+        <tr><td><b>KMS-encrypted trails</b></td><td>CloudTrail can encrypt log files with a customer-managed KMS key (SSE-KMS) instead of the default SSE-S3 — required when a security policy mandates customer-controlled keys for audit logs.</td></tr>
+        <tr><td><b>VPC Flow Logs</b></td><td>Metadata (not payload) of IP traffic at VPC, subnet, or ENI level: source/destination IP and port, protocol, packets, bytes, action (ACCEPT/REJECT), and log-status. Deliverable to CloudWatch Logs or S3. Use the custom format to add fields like <code>tcp-flags</code> and <code>flow-direction</code> when troubleshooting asymmetric routing or rejected SYN packets.</td></tr>
+        <tr><td><b>Route 53 Resolver query logging</b></td><td>Logs every DNS query made by resources in a VPC — the source for detecting DNS-based exfiltration or command-and-control lookups; pairs with Resolver DNS Firewall to also block them.</td></tr>
+        <tr><td><b>ALB / S3 / CloudFront access logs</b></td><td>Per-request logs (client IP, request path, response code, latency) delivered to S3 — used for both operational troubleshooting and forensic reconstruction of what a client actually requested.</td></tr>
+        <tr><td><b>CloudWatch Logs subscription filters</b></td><td>Stream matching log events in near real time to Lambda, Kinesis Data Streams, or Firehose for further processing — the mechanism behind centralizing/normalizing logs across accounts.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Centralized logging pattern</span> A dedicated <b>logging/security account</b> (often the Control Tower Log Archive account) receives an organization CloudTrail trail, aggregated CloudWatch Logs, and VPC Flow Logs from every member account. Combine with <b>S3 Object Lock</b> (WORM) and a bucket policy that denies delete/overwrite to give logs immutability and satisfy "logs must not be alterable, even by admins" requirements. Retention is then a lifecycle policy on that bucket, not on each source account.</div>
+      <p>For analysis: <b>CloudWatch Logs Insights</b> and <b>Athena</b> (querying CloudTrail/Flow Logs stored in S3) are the two AWS-native log-query answers; <b>OpenSearch Service</b> and <b>Lambda</b> come up when the scenario needs custom parsing/normalization/correlation across heterogeneous sources, and <b>Managed Grafana</b> when the ask is dashboarding on top of that data.</p>
+      <div class="card">
+        <h4>Recognize a CloudWatch Logs Insights query</h4>
+        <pre>fields @timestamp, sourceIPAddress, eventName, errorCode
+| filter eventName = "AssumeRole" and errorCode = "AccessDenied"
+| stats count(*) as denials by sourceIPAddress
+| sort denials desc</pre>
+        <p>You don't need to write this from scratch on the exam, but you should recognize the shape: <code>fields</code> selects columns, <code>filter</code> narrows rows, <code>stats ... by</code> aggregates — the same query pattern used to answer "which source is repeatedly failing to assume this role."</p>
+      </div>
+      <table>
+        <tr><th>Log destination question</th><th>Answer</th></tr>
+        <tr><td>Need SQL-style ad hoc queries over CloudTrail/Flow Logs in S3, pay per scan</td><td>Athena</td></tr>
+        <tr><td>Need near-real-time queries over recently ingested CloudWatch Logs</td><td>CloudWatch Logs Insights</td></tr>
+        <tr><td>Need full-text search, custom dashboards, alerting on log content</td><td>OpenSearch Service</td></tr>
+        <tr><td>Need to route/transform logs to multiple destinations as they arrive</td><td>CloudWatch Logs subscription filter → Kinesis Data Firehose/Lambda</td></tr>
+      </table>
+
+      <h3 id="d1-troubleshoot">3.3 · Troubleshooting Detection</h3>
+      <ul>
+        <li><b>Missing logs almost always trace to IAM or resource policy</b>: a Lambda execution role without <code>logs:CreateLogStream</code>/<code>logs:PutLogEvents</code>, a CloudWatch Logs agent whose instance role lacks permissions, or an S3 bucket policy that doesn't grant the CloudTrail/ALB log-delivery service principal <code>PutObject</code>.</li>
+        <li>"Health checks pass but the service can't be reached" is usually a security group or NACL problem, not the health-check config itself — verify the SG attached to the target, not just the ALB listener rule.</li>
+        <li>CloudFront, API Gateway, and Lambda each have logging that must be <b>explicitly enabled per resource</b> (CloudFront standard logs, API Gateway execution/access logging, Lambda's IAM permissions for CloudWatch Logs) — a common exam scenario is "logs are missing" and the fix is turning on the resource-specific logging flag, not fixing IAM.</li>
+      </ul>
+      <table>
+        <tr><th>Symptom</th><th>Likely cause to check first</th></tr>
+        <tr><td>GuardDuty finding never fires despite obvious malicious traffic</td><td>GuardDuty not enabled in that Region, or the specific protection plan (e.g. runtime monitoring, S3 protection) is off</td></tr>
+        <tr><td>Security Hub missing findings from a member account</td><td>Account not part of the Organizations aggregation, or the delegated administrator relationship isn't configured</td></tr>
+        <tr><td>CloudTrail shows no S3 object-level activity</td><td>Data events aren't enabled for that trail/bucket — management events alone don't cover them</td></tr>
+        <tr><td>Config rule shows "not applicable" everywhere</td><td>The rule's resource-type scope doesn't match the resource, or the recorder isn't tracking that resource type</td></tr>
+        <tr><td>Athena query against CloudTrail/Flow Logs returns nothing</td><td>Table partition not loaded/updated for the date range being queried</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 2 — INCIDENT RESPONSE ================= -->
+    <section id="t-d2">
+      <h2>4 · Domain 2 — Incident Response <span class="tag d2">14%</span></h2>
+      <p>Two official task statements: <b>(2.1)</b> design and test an incident response plan, and <b>(2.2)</b> respond to security events.</p>
+
+      <h3 id="d2-plan">4.1 · IR Plans &amp; Runbooks</h3>
+      <ul>
+        <li><b>Runbooks &amp; response plans</b> should be written and rehearsed before an incident, not improvised during one. Systems Manager <b>OpsCenter</b> centralizes operational issues (including security findings routed from EventBridge) for tracking through to resolution; investigation notebooks (e.g. SageMaker AI notebooks) are sometimes used to script and document forensic analysis steps.</li>
+        <li><b>Prepare before incidents happen</b>: pre-provision least-privilege "break glass" IR roles, pre-deploy forensic tooling, minimize blast radius through account/VPC segmentation, and configure <b>Shield Advanced</b> proactively for internet-facing resources you expect to be targeted.</li>
+        <li><b>Test the plan, don't just write it</b>: <b>AWS Fault Injection Service (FIS)</b> runs controlled fault-injection experiments; <b>AWS Resilience Hub</b> assesses whether an application meets its recovery objectives. Both are the exam-guide's named tools for "validate the effectiveness of an incident response plan."</li>
+        <li><b>Automate remediation</b>: Systems Manager Automation documents, the <b>Automated Forensics Orchestrator for Amazon EC2</b> (an AWS-provided solution that isolates a suspicious instance, captures a memory/disk image, and tags it for investigation with minimal human steps), Step Functions state machines, Amazon Application Recovery Controller (routing traffic away from an impaired resource), and plain Lambda functions triggered by EventBridge.</td></li>
+      </ul>
+      <div class="card">
+        <h4>Typical automated-response pipeline</h4>
+        <p><b>GuardDuty/Security Hub finding</b> → <b>EventBridge rule</b> matches the finding type/severity → target is either a <b>Lambda function</b> (fast, simple remediation such as revoking a security group rule) or a <b>Step Functions state machine</b> (multi-step: isolate → snapshot → notify → open an OpsCenter OpsItem for a human to close out) → <b>SNS/User Notifications</b> alert the on-call security engineer. This pattern — detect, route, automate, notify — is the shape of nearly every "design an automated response" question.</p>
+      </div>
+
+      <h3 id="d2-respond">4.2 · Responding to Events</h3>
+      <div class="callout"><span class="lbl orange">Runbook: compromised EC2 instance</span>
+        <ol>
+          <li><b>Isolate, don't terminate.</b> Move the instance to a quarantine security group that allows no inbound/outbound traffic (or only to a forensics subnet) — terminating it destroys volatile evidence.</li>
+          <li><b>Tag it</b> for tracking and to trigger automation that excludes it from Auto Scaling / load balancer rotation.</li>
+          <li><b>Snapshot the EBS volume(s)</b> for a forensic copy before any further action; if memory capture is needed, do it before powering off.</li>
+          <li><b>Revoke IAM credentials</b> associated with the instance profile / rotate any keys the instance had access to.</li>
+          <li><b>Investigate</b> with Detective/GuardDuty findings and CloudTrail/VPC Flow Logs to determine root cause and blast radius before deciding on eradication and recovery (restore from a known-good AMI/backup, not the compromised instance).</li>
+        </ol>
+      </div>
+      <div class="callout"><span class="lbl orange">Runbook: leaked IAM access key</span>
+        <ol>
+          <li><b>Deactivate the access key immediately</b> (don't delete yet — you may need it for the investigation trail), then delete once the investigation is complete.</li>
+          <li><b>Review CloudTrail</b> for every API call made with that key to determine what the attacker did.</li>
+          <li><b>Rotate</b> any secrets/resources the compromised identity could reach; check for newly created IAM users, access keys, or roles (a common persistence technique) and remove them.</li>
+          <li><b>Attach an explicit Deny</b> (via an inline policy or a quarantine policy) to the affected IAM identity while you finish the investigation, rather than relying only on key deactivation.</li>
+          <li><b>Prevent recurrence</b>: enable IAM Access Analyzer, consider requiring roles/temporary credentials instead of long-lived keys going forward, and set up GuardDuty (it specifically flags API calls from Tor exit nodes / unusual geography using access keys).</li>
+        </ol>
+      </div>
+      <div class="callout"><span class="lbl orange">Runbook: compromised IAM role</span>
+        <ol>
+          <li><b>Add an explicit Deny</b> to the role's permissions (or attach a highly restrictive permissions boundary) to immediately cut off further use while preserving the role for forensics.</li>
+          <li><b>Revoke active sessions</b> using the console's "revoke active sessions" action (this attaches a policy denying access for any credentials issued before that moment — critical because temporary credentials from <code>AssumeRole</code> can't otherwise be individually invalidated before they expire).</li>
+          <li><b>Review the trust policy</b> for how the role was assumable and by whom, then tighten it (external ID, source IP condition, shorter session duration).</li>
+          <li><b>Correlate with CloudTrail/Detective</b> to scope the blast radius, then remediate downstream resources the role touched.</li>
+        </ol>
+      </div>
+      <div class="callout"><span class="lbl orange">Runbook: publicly exposed S3 bucket</span>
+        <ol>
+          <li><b>Restrict public access immediately</b> — enable S3 Block Public Access on the bucket (and check whether the account-level setting was overridden), and remove the offending bucket policy/ACL statement that granted public access.</li>
+          <li><b>Determine what was exposed and for how long</b> using S3 server access logs or CloudTrail S3 data events, if either was enabled before the exposure — this is why enabling data events on sensitive buckets ahead of time matters.</li>
+          <li><b>Run Macie</b> against the bucket if data classification wasn't already in place, to find out whether the exposed data included PII or other sensitive content, which changes notification/compliance obligations.</li>
+          <li><b>Prevent recurrence</b>: apply an SCP/RCP that blocks public bucket policies org-wide, and add a Config rule (<code>s3-bucket-public-read-prohibited</code> style) with auto-remediation so a similar misconfiguration self-heals next time.</li>
+        </ol>
+      </div>
+      <ul>
+        <li><b>Forensic artifacts</b>: capture and preserve relevant logs and snapshots before remediation destroys evidence; store copies in a dedicated forensics account/bucket with restricted access and Object Lock.</li>
+        <li><b>Root cause analysis</b>: Amazon Detective is the exam guide's named tool for this — it correlates findings, IAM activity, and network flow over a rolling window to show how an incident unfolded.</li>
+        <li><b>Recovery</b>: restore from clean backups/AMIs, apply network containment (isolate first, understand blast radius second, remediate third), and only then return the environment to normal operation.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 3 — INFRASTRUCTURE SECURITY ================= -->
+    <section id="t-d3">
+      <h2>5 · Domain 3 — Infrastructure Security <span class="tag d3">18%</span></h2>
+      <p>Three official task statements: <b>(3.1)</b> network edge services, <b>(3.2)</b> compute workloads, and <b>(3.3)</b> network security controls.</p>
+
+      <h3 id="d3-edge">5.1 · Network Edge Controls</h3>
+      <table>
+        <tr><th>Service</th><th>Protects against / does</th></tr>
+        <tr><td><b>AWS WAF</b></td><td>Layer-7 filtering of HTTP(S): SQL injection, XSS, rate-based rules, geo-blocking, and client fingerprinting (JA3/JA4-style signals) for bot mitigation. Attaches to ALB, CloudFront, API Gateway, AppSync, and Cognito. Managed rule groups cover the OWASP Top 10.</td></tr>
+        <tr><td><b>AWS Shield Standard</b></td><td>Free, automatic protection against common network/transport-layer (L3/L4) DDoS attacks for every AWS customer.</td></tr>
+        <tr><td><b>AWS Shield Advanced</b></td><td>Paid ($3,000/month per organization, 1-year commitment) tier adding L3/4/7 DDoS protection, near-real-time attack visibility, 24/7 access to the AWS DDoS Response Team (DRT), and DDoS cost protection (refunds scaling charges incurred during an attack) for resources like EC2, ELB, CloudFront, Global Accelerator, and Route 53.</td></tr>
+        <tr><td><b>AWS Network Firewall</b></td><td>Managed, stateful, deep-packet-inspection firewall for a VPC — supports Suricata-compatible rules, domain filtering, and intrusion prevention; deployed via subnet routing rather than attached to instances.</td></tr>
+        <tr><td><b>S3 CORS configuration</b></td><td>Controls which origins a browser may fetch bucket content from — the edge control for "block cross-origin requests to my bucket."</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Don't mix these up</span> <b>WAF</b> = application-layer rules on HTTP requests you write/manage yourself. <b>Shield</b> = DDoS absorption, mostly automatic. <b>Network Firewall</b> = VPC-wide stateful network/domain filtering, not HTTP-aware in the same way WAF is. A scenario asking to block SQL injection wants WAF; one asking to block a volumetric UDP flood wants Shield (Advanced if it needs 24/7 support and cost protection).</div>
+      <p>Third-party integration is explicitly in scope: ingest findings in the <b>OCSF</b> format (the same normalized schema Security Lake uses) and support third-party WAF rule sets alongside AWS managed rule groups.</p>
+      <table>
+        <tr><th>Edge design decision</th><th>Consideration</th></tr>
+        <tr><td>Where to terminate TLS</td><td>At CloudFront/ALB for simpler cert management via ACM, or pass through/re-encrypt to the origin when a compliance requirement demands encryption all the way to the backend.</td></tr>
+        <tr><td>Which ELB security policy to select</td><td>Newer predefined policies drop older, weaker TLS versions/ciphers (e.g. excluding TLS 1.0/1.1) — pick the policy version that matches your minimum-TLS-version requirement rather than hand-rolling a cipher list.</td></tr>
+        <tr><td>Rate-based rule vs Shield Advanced for a volumetric spike</td><td>A WAF rate-based rule throttles by request rate per source IP at the application layer; Shield Advanced defends against much larger network/transport-layer volumetric attacks that a rate-based rule alone can't absorb.</td></tr>
+      </table>
+
+      <h3 id="d3-compute">5.2 · Compute Workload Security</h3>
+      <ul>
+        <li><b>Hardened images</b>: build golden AMIs and container images with <b>EC2 Image Builder</b>, baking in patches, agents, and CIS-style hardening so every launched instance starts from a known-good state.</li>
+        <li><b>Authorize workloads with roles, not keys</b>: instance profiles for EC2, execution roles for Lambda, task roles for ECS/Fargate — never embed long-lived access keys in an AMI or container image.</li>
+        <li><b>Vulnerability scanning</b>: <b>Amazon Inspector</b> continuously scans EC2 (via SSM), container images pushed to ECR, and Lambda function code/layers for known CVEs; it also reports network reachability findings (is a vulnerable port actually exposed to the internet?). GuardDuty's runtime monitoring watches running EC2/ECS/EKS/Lambda workloads for suspicious process and file-system behavior.</li>
+        <li><b>Patch automation</b>: Systems Manager <b>Patch Manager</b> applies OS/application patches on a schedule against patch baselines, and can be paired with Inspector findings to prioritize what needs patching first.</li>
+        <li><b>Secure admin access</b>: prefer <b>Systems Manager Session Manager</b> (no inbound ports, no bastion host, every session logged to CloudWatch/S3) or <b>EC2 Instance Connect</b> (short-lived SSH keys pushed just-in-time) over a standing bastion host with open port 22/3389.</li>
+        <li><b>Pipeline scanning</b>: <b>Amazon CodeGuru Security</b> and <b>Amazon Q Developer</b> scan application code and IaC for vulnerabilities as part of the CI/CD pipeline, shifting detection left of deployment.</li>
+        <li><b>IMDSv2</b>: the session-oriented, token-required version of the EC2 instance metadata service. Enforce it (and optionally cap the hop limit at 1) to close off the classic SSRF-to-credential-theft path where a vulnerable web app on the instance is tricked into fetching IAM role credentials from <code>169.254.169.254</code>.</li>
+        <li><b>Generative-AI workload guardrails</b>: for Bedrock/SageMaker AI-based applications, apply protections aligned to the OWASP Top 10 for LLM Applications (prompt-injection defenses, output filtering, data leakage prevention) — a newly in-scope area versus the retired exam version.</li>
+      </ul>
+      <table>
+        <tr><th>Compute hardening checklist item</th><th>Mechanism</th></tr>
+        <tr><td>Golden image with pre-baked patches/agents</td><td>EC2 Image Builder</td></tr>
+        <tr><td>No long-lived credentials on the instance</td><td>Instance profile / execution role</td></tr>
+        <tr><td>Metadata service can't be abused via SSRF</td><td>IMDSv2 enforced, hop limit 1</td></tr>
+        <tr><td>Known vulnerabilities surfaced automatically</td><td>Inspector (EC2, ECR images, Lambda)</td></tr>
+        <tr><td>Runtime anomalies on a running workload</td><td>GuardDuty runtime monitoring</td></tr>
+        <tr><td>OS/app patches applied on schedule</td><td>SSM Patch Manager + patch baselines</td></tr>
+        <tr><td>No standing SSH/RDP bastion</td><td>SSM Session Manager or EC2 Instance Connect</td></tr>
+        <tr><td>Vulnerabilities caught pre-deploy</td><td>CodeGuru Security / Amazon Q Developer in the CI/CD pipeline</td></tr>
+      </table>
+      <p><b>Container-specific notes</b>: scan images at rest in ECR with Inspector (triggered on push and on new CVE publication, not just once); use ECS task roles or EKS IAM Roles for Service Accounts (IRSA) so pods/tasks get least-privilege credentials rather than sharing the underlying node's instance role; GuardDuty's EKS protection watches Kubernetes audit logs for suspicious API server activity, layered on top of (not a replacement for) network-level controls.</p>
+
+      <h3 id="d3-network">5.3 · Network Security Controls</h3>
+      <table>
+        <tr><th></th><th>Security Group</th><th>Network ACL</th></tr>
+        <tr><td>Level</td><td>Instance / ENI</td><td>Subnet</td></tr>
+        <tr><td>State</td><td><b>Stateful</b> (return traffic auto-allowed)</td><td><b>Stateless</b> (must allow return traffic explicitly)</td></tr>
+        <tr><td>Rules</td><td><b>Allow only</b></td><td><b>Allow and Deny</b></td></tr>
+        <tr><td>Evaluation</td><td>All rules evaluated</td><td>Rules processed in number order, first match wins</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">SG-to-SG referencing</span> Security groups can reference other security groups as their source/destination instead of IP ranges — the standard tier-to-tier pattern (an app-tier SG allows port 3306 only <i>from the web-tier SG</i>). This removes the need to track IP lists as instances scale in and out, and is frequently the "least operational overhead" answer for tier isolation questions.</div>
+      <ul>
+        <li><b>VPC endpoints</b> keep traffic to AWS services off the public internet: <b>Gateway endpoints</b> (S3, DynamoDB — free, route-table based) and <b>Interface endpoints / PrivateLink</b> (ENI in your subnet, billed, works for most other services and for exposing your own service to other VPCs/accounts). Attach an <b>endpoint policy</b> to further restrict which API actions/resources are reachable through the endpoint, independent of IAM.</li>
+        <li><b>Gateway Load Balancer (GWLB)</b> inserts third-party virtual appliances (deep-packet-inspection firewalls, IDS/IPS) transparently in a traffic path using GENEVE encapsulation — the standard pattern for centralized traffic inspection across many VPCs without re-architecting routing per-appliance.</li>
+        <li><b>AWS Verified Access</b> grants VPN-less, per-request access to internal applications based on identity and device posture signals (Zero Trust), replacing "connect via VPN, then trust the network."</li>
+        <li><b>Route 53 Resolver DNS Firewall</b> blocks or allows DNS queries from VPC resources against domain lists — the standard control for stopping DNS-based command-and-control or exfiltration.</li>
+        <li><b>Hybrid connectivity</b>: <b>Site-to-Site VPN</b> for a quick encrypted tunnel over the internet; <b>Direct Connect</b> for a dedicated private link with more consistent throughput/latency; <b>MACsec</b> for line-rate encryption on a Direct Connect connection when in-transit encryption of that dedicated link itself is required.</li>
+        <li><b>TLS termination</b> — decide deliberately where it happens: at the ALB/NLB (offloads compute from instances, simpler cert management via ACM) vs end-to-end to the instance/container (needed when a compliance requirement demands encryption all the way to the workload, not just to the load balancer).</li>
+        <li><b>Network segmentation</b>: isolate by tier and by trust boundary — north/south (internet ↔ VPC) vs east/west (VPC ↔ VPC, subnet ↔ subnet) traffic gets different controls. Use dedicated isolated subnets for the most sensitive workloads with no route to the internet at all.</li>
+        <li><b>Find unnecessary access</b>: <b>Network Access Analyzer</b> identifies unintended network paths against a set of access requirements you define; Inspector's network-reachability findings flag instances reachable from the internet that shouldn't be; <b>Verified Access</b> logs show exactly which access decisions were made and why.</li>
+      </ul>
+      <table>
+        <tr><th>Connectivity need</th><th>Choose</th></tr>
+        <tr><td>Quick encrypted tunnel over the public internet</td><td>Site-to-Site VPN</td></tr>
+        <tr><td>Dedicated, consistent-latency private circuit to AWS</td><td>Direct Connect</td></tr>
+        <tr><td>Encrypt traffic on that dedicated circuit itself</td><td>Direct Connect + MACsec</td></tr>
+        <tr><td>Individual users need remote access into a VPC</td><td>AWS Client VPN</td></tr>
+        <tr><td>Per-request Zero Trust access, no client software</td><td>AWS Verified Access</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 4 — IAM ================= -->
+    <section id="t-d4">
+      <h2>6 · Domain 4 — Identity and Access Management <span class="tag d4">20%</span></h2>
+      <p>The single largest domain. Two official task statements: <b>(4.1)</b> authentication strategies, and <b>(4.2)</b> authorization strategies.</p>
+
+      <h3 id="d4-authn">6.1 · Authentication</h3>
+      <table>
+        <tr><th>Mechanism</th><th>Use for</th></tr>
+        <tr><td><b>AWS IAM Identity Center</b></td><td>Central workforce SSO across many AWS accounts and supported SaaS apps; integrates with an external IdP (Okta, Entra ID) or AWS Managed Microsoft AD via SAML/SCIM. Grants access via <b>permission sets</b> mapped to accounts.</td></tr>
+        <tr><td><b>SAML 2.0 federation</b></td><td>Enterprise IdP → temporary AWS credentials via <code>AssumeRoleWithSAML</code>, without creating IAM users per employee.</td></tr>
+        <tr><td><b>OIDC federation</b></td><td>Web-identity federation using an OpenID Connect-compatible IdP (Google, GitHub Actions OIDC providers, custom OIDC IdPs) via <code>AssumeRoleWithWebIdentity</code> — the standard pattern for CI/CD pipelines assuming a role without a stored access key.</td></tr>
+        <tr><td><b>Amazon Cognito User Pools</b></td><td>Customer-facing sign-up/sign-in identity for apps; issues JWTs after authentication, supports MFA and social/SAML/OIDC IdPs.</td></tr>
+        <tr><td><b>Amazon Cognito Identity Pools</b></td><td>Exchanges a User Pool token (or another supported identity) for <b>temporary AWS credentials</b> scoped by an IAM role — the bridge from "user is signed in" to "user can call AWS APIs directly," e.g. from a mobile app.</td></tr>
+        <tr><td><b>AWS IAM Roles Anywhere</b></td><td>Issues temporary IAM credentials to workloads running <i>outside</i> AWS (on-prem servers, other clouds) using X.509 certificates issued by a trusted CA — removes the need for long-lived access keys on non-AWS infrastructure.</td></tr>
+        <tr><td><b>AWS STS</b></td><td>Issues all temporary security credentials (<code>AssumeRole</code>, <code>AssumeRoleWithSAML</code>, <code>AssumeRoleWithWebIdentity</code>, <code>GetSessionToken</code>). Underlies every federation mechanism above.</td></tr>
+        <tr><td><b>S3 presigned URLs</b></td><td>Time-limited URLs granting temporary, credential-free access to a specific S3 object — used to let an unauthenticated client upload/download one object without an IAM identity of its own.</td></tr>
+      </table>
+      <p>Troubleshooting authentication failures usually means reading <b>CloudTrail</b> for the denied <code>AssumeRole</code>/<code>Login</code> event, checking <b>Cognito</b> user pool app-client settings, verifying <b>IAM Identity Center permission set</b> assignment, or checking <b>AWS Directory Service</b> trust/connectivity for AD-backed federation.</p>
+      <div class="callout note"><span class="lbl">IAM Identity Center permission sets</span> A <b>permission set</b> is a template of IAM policies (managed, customer-managed, and/or an inline policy) that Identity Center provisions as an actual IAM role in each assigned account when a user or group is granted access. Update the permission set once and Identity Center re-provisions the change everywhere it's assigned — the reason it's the answer for "manage access to 50 accounts from one place" instead of hand-maintaining 50 separate IAM roles.</div>
+      <p><b>MFA</b> options span a strength spectrum: SMS/security questions (weakest, largely deprecated), virtual MFA/TOTP apps, and <b>FIDO2/WebAuthn security keys</b> (phishing-resistant, the strongest option and the one to pick when a scenario says "resistant to phishing" or "hardware-backed"). Root user MFA is a baseline best practice regardless of which mechanism.</p>
+
+      <h3 id="d4-authz">6.2 · Authorization</h3>
+      <ul>
+        <li><b>Amazon Verified Permissions</b> is a managed, fine-grained authorization service (built on the Cedar policy language) for building permission checks directly into your own applications — distinct from IAM, which authorizes calls to AWS APIs.</li>
+        <li><b>IAM paths</b> namespace users/roles for organization at scale and can be used in policy conditions to scope permissions to a subset of identities sharing a path prefix.</li>
+        <li><b>IAM role trust policies</b> control <i>who may assume</i> a role; resource policies (on S3, KMS, SQS, Secrets Manager, Lambda, etc.) control <i>which principals may act on that resource</i> directly, including cross-account. Use an <b>external ID</b> in a trust policy whenever a third party assumes a role into your account, to defend against the confused-deputy problem.</li>
+        <li><b>ABAC (attribute-based access control)</b>: grant/deny based on tags on both the principal and the resource (e.g. <code>aws:PrincipalTag/project</code> must equal <code>aws:ResourceTag/project</code>) — scales far better than writing a new policy per resource, and is the exam's usual answer for "many teams, many resources, minimal policy maintenance." A typical ABAC condition block: <code>"Condition": {"StringEquals": {"aws:ResourceTag/project": "${aws:PrincipalTag/project}"}}</code> — one policy attached to every role, no per-resource edits as new projects/resources appear.</li>
+        <li><b>RBAC (role-based access control)</b>: grant based on a role/job function assignment — simpler to reason about for smaller, more static environments.</li>
+        <li><b>Least privilege in practice</b>: <b>permissions boundaries</b> cap the maximum permissions an IAM entity can ever have (even if its identity policy grants more) — the standard control for "let a team create their own roles, but never let those roles exceed X." <b>Session policies</b> further restrict a specific <code>AssumeRole</code> session below what the role itself allows, without touching the role's permanent policy. Concretely: a developer with <code>iam:CreateRole</code>/<code>iam:AttachRolePolicy</code> can be required (via a <code>Condition</code> on those actions) to always attach a specific permissions-boundary ARN to any role they create — so even a role they define with an overly broad identity policy is capped by the boundary at evaluation time.</li>
+        <li><b>IAM Access Analyzer</b> does double duty here: its <i>external access</i> findings catch unintended cross-account/public exposure, and its <i>unused access</i> findings (unused permissions, unused roles, unused access keys) drive right-sizing overly broad policies toward least privilege. <b>IAM Policy Simulator</b> tests what a policy actually allows before you attach it.</li>
+        <li><b>Investigate and correct over-grants</b>: when Access Analyzer or a manual review turns up unintended permissions, remediate at the source policy (identity, resource, boundary, or SCP/RCP) rather than layering a Deny on top as a permanent fix.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Common trap</span> "App on EC2 needs S3 access" → <b>instance role</b>, never hard-coded keys. "Third-party SaaS needs to assume a role into your account" → <b>cross-account role + external ID</b>, not a shared IAM user. "Limit what a self-service team's roles can ever do" → <b>permissions boundary</b>, not just careful code review.</div>
+      <table>
+        <tr><th>STS API call</th><th>Used for</th></tr>
+        <tr><td><code>AssumeRole</code></td><td>Cross-account access or switching to a role within the same account, given an IAM identity that's already authenticated</td></tr>
+        <tr><td><code>AssumeRoleWithSAML</code></td><td>Enterprise IdP federation (SAML assertion → temporary credentials)</td></tr>
+        <tr><td><code>AssumeRoleWithWebIdentity</code></td><td>OIDC federation — CI/CD pipelines, mobile/web apps using a public identity provider</td></tr>
+        <tr><td><code>GetSessionToken</code></td><td>Temporary credentials for the currently-signed-in IAM user, mainly to support MFA-protected API calls</td></tr>
+        <tr><td><code>GetFederationToken</code></td><td>Temporary credentials for a federated (non-IAM) user with a policy applied directly to the session — increasingly superseded by Identity Center/Cognito patterns</td></tr>
+      </table>
+      <hr class="soft">
+
+      <h3 id="d4-patterns">6.3 · Policy Patterns You Must Be Able to Read</h3>
+      <p>Specialty questions rarely ask "what does IAM do." They show you a policy and ask why a call is being denied, or which single condition key closes a gap. These are the patterns worth recognising on sight.</p>
+
+      <h4>Confused deputy: <code>aws:SourceArn</code> and <code>aws:SourceAccount</code></h4>
+      <p>When an AWS service principal acts on your behalf, anyone else who can persuade that service to call your resource inherits your trust unless you pin the caller. This is the most reliably tested resource-policy pattern on the exam.</p>
+<pre>{
+  "Effect": "Allow",
+  "Principal": { "Service": "cloudtrail.amazonaws.com" },
+  "Action": "s3:PutObject",
+  "Resource": "arn:aws:s3:::my-log-bucket/AWSLogs/111122223333/*",
+  "Condition": {
+    "StringEquals": {
+      "aws:SourceAccount": "111122223333",
+      "s3:x-amz-acl": "bucket-owner-full-control"
+    },
+    "ArnLike": {
+      "aws:SourceArn": "arn:aws:cloudtrail:us-east-1:111122223333:trail/org-trail"
+    }
+  }
+}</pre>
+      <div class="callout trap"><span class="lbl">The trap</span> A resource policy that names only <code>"Service": "cloudtrail.amazonaws.com"</code> with no <code>aws:SourceArn</code> or <code>aws:SourceAccount</code> can be driven by any other account's trail. When one answer option adds one of those keys, that is almost always the correct one.</div>
+
+      <h4>Trust the whole organization without listing accounts</h4>
+      <p><code>aws:PrincipalOrgID</code> keeps working as accounts are added and removed. A hand-maintained list of account ARNs does not, and "without ongoing maintenance" in the stem is the giveaway.</p>
+<pre>{
+  "Effect": "Allow",
+  "Principal": "*",
+  "Action": "s3:GetObject",
+  "Resource": "arn:aws:s3:::shared-config-bucket/*",
+  "Condition": {
+    "StringEquals": { "aws:PrincipalOrgID": "o-a1b2c3d4e5" }
+  }
+}</pre>
+
+      <h4>Force encryption and TLS on the way in</h4>
+      <p>Two separate controls that get conflated. <code>aws:SecureTransport</code> governs the transport; <code>s3:x-amz-server-side-encryption</code> governs what happens to the object at rest. A requirement for both needs both statements.</p>
+<pre>[
+  {
+    "Sid": "DenyUnencryptedUploads",
+    "Effect": "Deny",
+    "Principal": "*",
+    "Action": "s3:PutObject",
+    "Resource": "arn:aws:s3:::secure-bucket/*",
+    "Condition": {
+      "StringNotEquals": { "s3:x-amz-server-side-encryption": "aws:kms" }
+    }
+  },
+  {
+    "Sid": "DenyPlaintextTransport",
+    "Effect": "Deny",
+    "Principal": "*",
+    "Action": "s3:*",
+    "Resource": [
+      "arn:aws:s3:::secure-bucket",
+      "arn:aws:s3:::secure-bucket/*"
+    ],
+    "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+  }
+]</pre>
+      <div class="callout note"><span class="lbl">Why Deny, not Allow</span> An <code>Allow</code> that merely omits the unencrypted case does nothing useful: the default is already implicit deny, and some other policy may still allow it. Only an explicit <code>Deny</code> is unconditional.</div>
+
+      <h4>Constrain a KMS key: <code>kms:ViaService</code> and <code>kms:EncryptionContext</code></h4>
+      <p><code>kms:ViaService</code> means the key can only be used when the request arrives through a named service, so a stolen credential cannot call <code>Decrypt</code> directly. <code>kms:EncryptionContext</code> binds ciphertext to additional authenticated data, so a blob encrypted for one tenant cannot be decrypted in another tenant's context.</p>
+<pre>{
+  "Effect": "Allow",
+  "Principal": { "AWS": "arn:aws:iam::111122223333:role/app-role" },
+  "Action": ["kms:Decrypt", "kms:GenerateDataKey"],
+  "Resource": "*",
+  "Condition": {
+    "StringEquals": {
+      "kms:ViaService": "s3.us-east-1.amazonaws.com",
+      "kms:EncryptionContext:tenant": "${aws:PrincipalTag/tenant}"
+    }
+  }
+}</pre>
+      <div class="callout trap"><span class="lbl">The KMS gotcha</span> The key policy is the root of trust. If the key policy does not delegate to IAM (a statement whose principal is the account root) then no IAM policy in that account can use the key, however permissive it looks. "The IAM policy allows <code>kms:Decrypt</code> but the call still fails" is a key-policy question every time.</div>
+
+      <h4>ABAC: one policy that scales instead of one policy per team</h4>
+      <p>Tag the principal, tag the resource, require them to match. A new team then needs a tag, not a new policy.</p>
+<pre>{
+  "Effect": "Allow",
+  "Action": ["ec2:StartInstances", "ec2:StopInstances"],
+  "Resource": "arn:aws:ec2:*:*:instance/*",
+  "Condition": {
+    "StringEquals": {
+      "aws:ResourceTag/project": "${aws:PrincipalTag/project}"
+    }
+  }
+}</pre>
+
+      <h4>Require MFA for the actions that matter</h4>
+<pre>{
+  "Effect": "Deny",
+  "Action": ["iam:DeleteRole", "kms:ScheduleKeyDeletion", "s3:DeleteBucket"],
+  "Resource": "*",
+  "Condition": {
+    "BoolIfExists": { "aws:MultiFactorAuthPresent": "false" }
+  }
+}</pre>
+      <div class="callout tip"><span class="lbl">BoolIfExists, not Bool</span> Some principals (service roles, certain federated sessions) never populate <code>aws:MultiFactorAuthPresent</code> at all. Plain <code>Bool</code> silently skips the statement when the key is absent; <code>BoolIfExists</code> treats absence as "no MFA" and denies.</div>
+
+      <h4>Condition keys that decide answers</h4>
+      <table>
+        <tr><th>Condition key</th><th>What it pins</th><th>Classic question stem</th></tr>
+        <tr><td><code>aws:PrincipalOrgID</code></td><td>Caller is inside my organization</td><td>"without maintaining a list of account IDs"</td></tr>
+        <tr><td><code>aws:SourceArn</code> / <code>aws:SourceAccount</code></td><td>Which resource or account drove the service call</td><td>"prevent another customer's trail from writing here"</td></tr>
+        <tr><td><code>aws:SecureTransport</code></td><td>TLS was used</td><td>"reject plaintext requests"</td></tr>
+        <tr><td><code>aws:PrincipalTag</code> / <code>aws:ResourceTag</code></td><td>ABAC tag match</td><td>"scales as teams are added"</td></tr>
+        <tr><td><code>kms:ViaService</code></td><td>Key reachable only through a named service</td><td>"the key must not be usable directly"</td></tr>
+        <tr><td><code>kms:EncryptionContext:*</code></td><td>Ciphertext bound to authenticated context</td><td>"one tenant must not decrypt another's data"</td></tr>
+        <tr><td><code>s3:x-amz-server-side-encryption</code></td><td>Object was encrypted on PUT</td><td>"reject unencrypted uploads"</td></tr>
+        <tr><td><code>aws:SourceIp</code> / <code>aws:SourceVpce</code></td><td>Network origin of the request</td><td>"only from the corporate network, only via the endpoint"</td></tr>
+        <tr><td><code>sts:ExternalId</code></td><td>The third party is the intended one</td><td>"a vendor needs access to my account"</td></tr>
+        <tr><td><code>aws:MultiFactorAuthPresent</code></td><td>MFA on the session</td><td>"require MFA to delete"</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 5 — DATA PROTECTION ================= -->
+    <section id="t-d5">
+      <h2>7 · Domain 5 — Data Protection <span class="tag d5">18%</span></h2>
+      <p>Three official task statements: <b>(5.1)</b> data in transit, <b>(5.2)</b> data at rest, and <b>(5.3)</b> confidential data, credentials, secrets, and cryptographic key material.</p>
+
+      <h3 id="d5-transit">7.1 · Data in Transit</h3>
+      <ul>
+        <li><b>Require encryption on connect</b>: ELB security policies pin minimum TLS versions/cipher suites; enforce TLS via bucket policies (<code>aws:SecureTransport</code> condition) and application-level redirects.</li>
+        <li><b>Private, non-internet paths</b>: <b>PrivateLink</b>/VPC endpoints for AWS-service and cross-account private connectivity, <b>Client VPN</b> for user remote access into a VPC, <b>Verified Access</b> for per-request Zero Trust access without a VPN client at all.</li>
+        <li><b>Inter-node/inter-resource encryption</b>: EMR and EKS support encrypting traffic between cluster nodes; SageMaker AI supports inter-container encryption for distributed training jobs; the Nitro System encrypts traffic between Nitro-based instances and their attached storage by default at the hypervisor level.</li>
+      </ul>
+
+      <h3 id="d5-rest">7.2 · Data at Rest</h3>
+      <table>
+        <tr><th>S3 encryption mode</th><th>Key management</th></tr>
+        <tr><td><b>SSE-S3</b></td><td>AWS-owned keys, no configuration, the default for new buckets.</td></tr>
+        <tr><td><b>SSE-KMS</b></td><td>Customer-managed or AWS-managed KMS key; every request is auditable in CloudTrail. <b>S3 Bucket Keys</b> reduce KMS request volume/cost by reusing a time-limited bucket-level key to encrypt many object keys instead of calling KMS per object.</td></tr>
+        <tr><td><b>SSE-C</b></td><td>You supply and manage the encryption key yourself in each request; AWS never stores it.</td></tr>
+        <tr><td><b>DSSE-KMS</b></td><td>Dual-layer server-side encryption with KMS — applies two independent layers of AES-256 encryption, for workloads under compliance mandates that require defense-in-depth at the encryption layer itself.</td></tr>
+      </table>
+      <ul>
+        <li><b>EBS</b>: enable <b>account-level default encryption</b> per Region so every new volume/snapshot is encrypted automatically. Re-encrypting an existing unencrypted volume means snapshot → copy the snapshot with a KMS key specified → create a new volume from the encrypted copy.</li>
+        <li><b>RDS / DynamoDB / EFS</b>: RDS/Aurora encryption is set at creation and can't be toggled on an existing unencrypted instance (same snapshot-copy-restore pattern as EBS); DynamoDB encrypts at rest by default (AWS-owned key, or switch to a KMS customer-managed key for auditability); EFS supports both encryption at rest (KMS) and in transit (TLS on mount).</li>
+        <li><b>Data integrity controls</b>: <b>S3 Object Lock</b> (WORM — governance or compliance retention modes) and <b>S3 Glacier Vault Lock</b> for immutable archive policies; <b>versioning</b> to recover from accidental overwrite/delete; digital code signing and CloudTrail log file validation for tamper-evidence elsewhere.</li>
+        <li><b>Lifecycle &amp; retention</b>: S3 Lifecycle policies (transition/expire), EFS Lifecycle policies (move to EFS-IA), FSx for Lustre backup policies — automate moving/retiring data instead of manual cleanup, which also reduces the amount of sensitive data sitting in hot storage longer than necessary.</li>
+        <li><b>Replication &amp; backup</b>: <b>AWS Backup</b> centralizes backup policy across services; <b>Data Lifecycle Manager</b> automates EBS snapshot schedules; <b>DataSync</b> moves/synchronizes data at scale; consider ransomware protection patterns like immutable, access-restricted backup vaults and cross-account backup copies.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Key policy vs IAM policy for KMS</span> Every KMS key has a <b>key policy</b> — a resource policy that is the root authority for who can use/manage that key. Unlike most AWS resources, KMS keys default to the identity-and-resource-policy intersection rule <i>only if</i> the key policy grants the account root access to delegate through IAM; if a key policy doesn't include the standard "enable IAM policies" statement, IAM policies alone won't be enough. This is the source of the classic exam trap: "IAM says allow, but the KMS action still fails" → check the <b>key policy</b>, not just the IAM policy.</div>
+
+      <h3 id="d5-secrets">7.3 · Secrets &amp; Key Material</h3>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Secret with built-in automatic rotation (RDS/Redshift/DocumentDB native support)</td><td><b>Secrets Manager</b></td></tr>
+        <tr><td>Config value or secret without needing rotation, cost-sensitive</td><td><b>SSM Parameter Store</b> (SecureString, via KMS)</td></tr>
+        <tr><td>Fully managed, dedicated single-tenant HSM (regulatory mandate, FIPS 140-2 Level 3)</td><td><b>CloudHSM</b></td></tr>
+        <tr><td>Public or private TLS certificate with auto-renewal</td><td><b>ACM</b> (public) or <b>AWS Private Certificate Authority</b> (private/internal PKI)</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Hard numbers to memorize</span>
+        <ul>
+          <li><b>Secrets Manager minimum rotation window: every 1 day</b> at the shortest (you set the rotation schedule; the practical floor most guidance cites is daily rotation).</li>
+          <li><b>KMS scheduled key deletion: 7–30 day waiting period</b> (you choose the window) before a key is permanently and irrecoverably destroyed — the safety net against fat-fingering key deletion.</li>
+          <li><b>GuardDuty free trial: 30 days</b> per account/Region before billing starts.</li>
+          <li><b>Shield Advanced: $3,000/month</b> per organization (1-year commitment) plus usage-based data transfer fees.</li>
+        </ul>
+      </div>
+      <ul>
+        <li><b>Imported key material</b>: bring your own key material into a KMS key (instead of AWS generating it) when a compliance requirement mandates control over key generation. You are responsible for re-importing material before it expires (if you set an expiration) and for rotating it yourself — KMS's automatic annual rotation does <b>not</b> apply to imported key material.</li>
+        <li><b>External key store (XKS)</b>: KMS keys backed by key material that never leaves an external key manager you control outside AWS, for the strictest "AWS must never possess my key material" requirements.</li>
+        <li><b>AWS-generated vs imported key material</b>: AWS-generated CMKs support automatic annual rotation and require no key-material lifecycle management from you; imported material gives you full control (and full responsibility) over the key's origin, expiration, and rotation.</li>
+        <li><b>Data masking</b>: <b>CloudWatch Logs data protection policies</b> automatically detect and mask sensitive data patterns (like credit card numbers) in log events at the time they're ingested; <b>SNS message data protection</b> does the equivalent for messages in transit through a topic.</li>
+        <li><b>Multi-Region key management</b>: KMS <b>multi-Region keys</b> let you encrypt in one Region and decrypt in another without re-encrypting data, useful for cross-Region DR and replication scenarios; ACM Private CA can similarly issue certificates usable across a multi-Region deployment.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">ACM vs Private CA vs CloudHSM, one more time</span> <b>ACM</b> issues and auto-renews free <i>public</i> TLS certificates for services AWS trusts by default (ELB, CloudFront, API Gateway). <b>AWS Private Certificate Authority</b> runs your own internal CA hierarchy for certificates that don't need public trust (internal service-to-service mTLS, IoT device certs, IAM Roles Anywhere client certs) — you manage the CA and its certificate rotation policy. <b>CloudHSM</b> is one level further down: dedicated hardware for when you must generate/store cryptographic key material yourself, including as the root of trust for a Private CA if regulations require it.</div>
+      <p><b>Data classification</b> underpins every choice above: define tiers (e.g. public, internal, confidential, restricted) and map each to a minimum control set — restricted data might mandate SSE-KMS with a customer-managed key, Object Lock, and Macie scanning, while public data needs none of that. Amazon Macie's classification job findings can be tagged back onto S3 objects to drive this automatically at scale.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 6 — SECURITY FOUNDATIONS AND GOVERNANCE ================= -->
+    <section id="t-d6">
+      <h2>8 · Domain 6 — Security Foundations and Governance <span class="tag d1">14%</span></h2>
+      <p>Three official task statements: <b>(6.1)</b> centrally deploy and manage AWS accounts, <b>(6.2)</b> secure and consistent deployment strategy for cloud resources, and <b>(6.3)</b> evaluate the compliance of AWS resources.</p>
+
+      <h3 id="d6-accounts">8.1 · Multi-Account Strategy</h3>
+      <table>
+        <tr><th>Service</th><th>Purpose</th></tr>
+        <tr><td><b>AWS Organizations</b></td><td>Central management of many accounts; consolidated billing; organize accounts into OUs for policy targeting.</td></tr>
+        <tr><td><b>AWS Control Tower</b></td><td>Automated setup of a governed multi-account landing zone with baseline guardrails, a Log Archive account, and an Audit account; supports deploying additional optional and fully custom controls on top of the baseline.</td></tr>
+        <tr><td><b>Service Control Policies (SCPs)</b></td><td>Org-wide guardrails that set the <b>maximum</b> available permissions in member accounts — they never <i>grant</i> access, only cap it.</td></tr>
+        <tr><td><b>Resource Control Policies (RCPs)</b></td><td>A newer org-wide guardrail type that restricts what principals — <i>including those outside your organization</i> — can do with a resource, regardless of that resource's own resource policy. Where SCPs constrain your principals, RCPs constrain access <i>to</i> your resources.</td></tr>
+        <tr><td><b>Declarative policies</b></td><td>Organization-wide policies that enforce a desired configuration state for certain account/network settings directly, without relying on a separately-evaluated guardrail — e.g. enforcing that a setting stays in a specific state across every account.</td></tr>
+        <tr><td><b>AI service opt-out policies</b></td><td>Org-wide policy controlling whether accounts can allow AI services to use their content for service improvement.</td></tr>
+      </table>
+      <ul>
+        <li><b>Centrally manage security services</b> via a <b>delegated administrator</b> account (for GuardDuty, Security Hub, Macie, Firewall Manager, and others) so a dedicated security account — not the management account — operates day-to-day security tooling org-wide.</li>
+        <li><b>Root user credential management</b>: centralize/restrict root access for member accounts, enforce MFA on root, and design a documented <b>break-glass procedure</b> for the rare cases root access is genuinely required.</li>
+      </ul>
+      <table>
+        <tr><th>Account setup decision</th><th>Pick</th></tr>
+        <tr><td>Fastest path to a governed multi-account baseline</td><td>Control Tower</td></tr>
+        <tr><td>Custom guardrail Control Tower doesn't ship out of the box</td><td>Control Tower custom control (backed by an SCP/Config rule)</td></tr>
+        <tr><td>Just need consolidated billing and OUs, no guardrail automation</td><td>Organizations alone</td></tr>
+        <tr><td>One security team operates tooling across every account</td><td>Delegated administrator</td></tr>
+      </table>
+
+      <h3 id="d6-deploy">8.2 · Secure Deployment</h3>
+      <ul>
+        <li><b>Infrastructure as Code</b>: CloudFormation StackSets deploy a template consistently across many accounts/Regions; <b>CloudFormation Guard</b> and <b>cfn-lint</b> (and equivalents for other IaC tools) validate templates against policy-as-code rules before deployment, catching misconfigurations pre-deploy rather than post-deploy.</li>
+        <li><b>Tagging strategy</b>: consistent tags (department, cost center, environment, data classification) enable both cost allocation and security automation — ABAC policies, Config rule scoping, and Firewall Manager policy targeting all key off tags.</li>
+        <li><b>Example tag schema</b>: <code>environment</code> (prod/staging/dev), <code>data-classification</code> (public/internal/confidential/restricted), <code>owner</code> (team or cost center), <code>compliance-scope</code> (pci/hipaa/none). ABAC policies and Config rules then reference these keys directly instead of hardcoding resource ARNs, so newly created resources inherit the right controls automatically as long as they're tagged correctly at creation.</li>
+        <li><b>AWS Firewall Manager</b> centrally deploys and enforces WAF rule groups, Shield Advanced protections, security group policies, and Network Firewall policies across every account/resource in an organization from one place — the standard answer for "apply this security policy everywhere, including to accounts created in the future." Its policy types map directly onto Domain 3's controls: a <b>WAF policy</b> attaches a common rule group to every in-scope ALB/CloudFront/API Gateway, a <b>security group policy</b> audits or auto-remediates SG rules that violate a defined baseline, and a <b>DNS Firewall policy</b> rolls out a common Route 53 Resolver DNS Firewall rule group fleet-wide.</li>
+        <li><b>Securely sharing resources across accounts</b>: <b>AWS RAM</b> shares infrastructure (subnets, Transit Gateway attachments, License Manager configurations) without duplicating them; <b>AWS Service Catalog</b> lets you publish pre-approved, governed product templates that other teams/accounts can self-service deploy without needing broad IAM permissions of their own.</li>
+      </ul>
+
+      <h3 id="d6-compliance">8.3 · Compliance Evaluation</h3>
+      <ul>
+        <li><b>AWS Config</b> rules (and conformance packs, which bundle many rules and remediations as a single deployable unit) detect non-compliant resources and can auto-remediate or notify; <b>Security Hub</b> layers standards-based scoring (CIS, PCI DSS, NIST, AWS Foundational Security Best Practices) on top of that same resource/finding data.</li>
+        <li><b>AWS Audit Manager</b> continuously collects evidence mapped to a compliance framework (PCI DSS, HIPAA, SOC 2, and custom frameworks) to make audit prep an ongoing background process instead of a fire drill.</li>
+        <li><b>AWS Artifact</b> is the self-serve library for AWS's own compliance reports (SOC, PCI, ISO) and for reviewing/accepting AWS agreements (BAA, NDA) — the answer whenever a question asks "where do I get AWS's own audit reports."</li>
+        <li><b>AWS Well-Architected Tool</b> evaluates a workload's architecture against best practices (including the Security pillar) and produces a prioritized improvement plan.</li>
+      </ul>
+      <p><b>Example conformance pack contents</b>: a single conformance pack deployed to every account might bundle Config rules for "S3 buckets must not be public," "EBS volumes must be encrypted," "IAM users must have MFA enabled," and "CloudTrail must be enabled," each wired to an SSM Automation remediation — one deployable unit instead of managing dozens of individual rules per account.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 9 SERVICE REFERENCE ================= -->
+    <section id="t-ref">
+      <h2>9 · In-Scope Service Reference (by category)</h2>
+      <p>Taken directly from the official exam guide's appendix. It is explicitly non-exhaustive: "security affects all AWS services," so a service can be relevant for its <i>security</i> configuration even if the service itself isn't on this list. <span class="star">★</span> marks the heavy hitters that dominate scenario questions.</p>
+      <div class="two-col">
+        <div class="card"><h4>Analytics</h4>Amazon Athena <span class="star">★</span> (query logs in S3), Amazon OpenSearch Service (log search/analytics, SIEM-style dashboards).</div>
+        <div class="card"><h4>Application Integration</h4>Amazon SNS <span class="star">★</span> (fan-out, data protection policies), AWS Step Functions (IR automation orchestration).</div>
+        <div class="card"><h4>Compute</h4>Amazon API Gateway (auth/throttling front door), Amazon EC2 <span class="star">★</span> (+ Image Builder, Instance Connect), Amazon EKS, Amazon EMR, AWS Lambda <span class="star">★</span>, Amazon Data Lifecycle Manager (EBS snapshot automation).</div>
+        <div class="card"><h4>Developer Tools</h4>AWS Fault Injection Service (test IR/resilience plans).</div>
+        <div class="card"><h4>Internet of Things</h4>AWS IoT Core (device policies).</div>
+        <div class="card"><h4>Machine Learning</h4>Amazon Bedrock (GenAI guardrails), Amazon CodeGuru Security, Amazon Q Business, Amazon Q Developer (pipeline scanning), Amazon SageMaker AI.</div>
+        <div class="card"><h4>Management and Governance</h4>AWS CloudFormation (+ Guard), AWS CloudTrail <span class="star">★</span> (+ Lake), Amazon CloudWatch <span class="star">★</span>, AWS Config <span class="star">★</span>, AWS Control Tower <span class="star">★</span>, Amazon Managed Grafana, AWS Organizations <span class="star">★</span>, AWS Resilience Hub, AWS RAM, AWS Service Catalog, AWS Systems Manager <span class="star">★</span>, AWS Trusted Advisor, AWS User Notifications, AWS Well-Architected Tool.</div>
+        <div class="card"><h4>Networking &amp; Content Delivery</h4>Amazon Application Recovery Controller, Amazon VPC <span class="star">★</span> (Network Access Analyzer, NACLs, security groups, VPC endpoints, Site-to-Site VPN, Flow Logs, Verified Access), AWS Client VPN, Amazon CloudFront, Amazon Verified Permissions, Amazon Route 53 <span class="star">★</span> (Resolver DNS Firewall), AWS Direct Connect, Elastic Load Balancing <span class="star">★</span>, AWS Transit Gateway.</div>
+        <div class="card"><h4>Security, Identity &amp; Compliance</h4>AWS Artifact, AWS Audit Manager, ACM <span class="star">★</span>, AWS CloudHSM, Amazon Cognito <span class="star">★</span>, Amazon Detective, AWS Directory Service, AWS Firewall Manager, Automated Forensics Orchestrator for Amazon EC2, Amazon GuardDuty <span class="star">★</span>, IAM <span class="star">★</span>, AWS IAM Identity Center <span class="star">★</span>, Amazon Inspector <span class="star">★</span>, AWS KMS <span class="star">★</span>, Amazon Macie <span class="star">★</span>, AWS Network Firewall, AWS Private Certificate Authority, AWS Secrets Manager <span class="star">★</span>, AWS Security Hub <span class="star">★</span>, Amazon Security Lake, AWS Shield / Shield Advanced <span class="star">★</span>, AWS STS <span class="star">★</span>, AWS WAF <span class="star">★</span>.</div>
+        <div class="card"><h4>Storage &amp; Data Management</h4>Amazon S3 <span class="star">★</span>, AWS Backup, AWS DataSync, Amazon EFS (+ lifecycle policies), Amazon FSx for Lustre.</div>
+      </div>
+      <hr class="soft">
+      <p>A handful of services show up under more than one hat in the exam guide's own text — worth calling out since it's easy to file them under only one category mentally:</p>
+      <ul>
+        <li><b>Amazon EC2</b> is both a Compute entry (Image Builder, Instance Connect) and the subject of half of Domain 3's compute-hardening task statement.</li>
+        <li><b>Amazon VPC</b>'s sub-features (Flow Logs, endpoints, Verified Access, Network Access Analyzer) are individually named in the appendix precisely because each is tested as its own concept, not just as "part of VPC."</li>
+        <li><b>AWS Systems Manager</b> spans Patch Manager (Domain 3), Session Manager (Domain 3 admin access), OpsCenter and Automation (Domain 2 incident response), and State Manager (Domain 1 assessments).</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Explicitly out of scope</span> The exam guide's out-of-scope appendix is short: <b>Amazon Managed Workflows for Apache Airflow (MWAA)</b> and <b>AWS Payment Cryptography</b>. Almost everything else in the AWS catalog is technically fair game for its <i>security</i> aspects even if it isn't a named focus area — the exam guide explicitly warns this in-scope list is non-exhaustive and subject to change, so don't treat it as a hard ceiling.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 10 DECISION GUIDES ================= -->
+    <section id="t-decision">
+      <h2>10 · Decision Guides &amp; "Which Service?" Tables</h2>
+      <p>The exam constantly asks you to choose between similar-sounding services. Memorize these discriminators.</p>
+
+      <h4>Threat detection &amp; auditing by job</h4>
+      <table>
+        <tr><th>Job</th><th>Service</th></tr>
+        <tr><td>Continuous threat detection from logs/network flow, no agents</td><td>GuardDuty</td></tr>
+        <tr><td>Aggregate findings across services, score vs. standards</td><td>Security Hub</td></tr>
+        <tr><td>Investigate root cause / visualize a security graph</td><td>Detective</td></tr>
+        <tr><td>Scan EC2/ECR images/Lambda for CVEs</td><td>Inspector</td></tr>
+        <tr><td>Find PII/sensitive data in S3</td><td>Macie</td></tr>
+        <tr><td>Continuous config-compliance rules + remediation</td><td>Config</td></tr>
+        <tr><td>Who called this API / control-plane audit trail</td><td>CloudTrail</td></tr>
+        <tr><td>Central normalized security data lake for SIEM/analytics</td><td>Security Lake</td></tr>
+      </table>
+
+      <h4>Key &amp; secret management</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Managed encryption keys, most services, envelope encryption</td><td>KMS</td></tr>
+        <tr><td>Dedicated single-tenant HSM, FIPS 140-2 Level 3</td><td>CloudHSM</td></tr>
+        <tr><td>Key material must never leave an external manager</td><td>KMS external key store</td></tr>
+        <tr><td>Secrets with native automatic rotation (RDS etc.)</td><td>Secrets Manager</td></tr>
+        <tr><td>Config/secret value, no rotation needed, cheaper</td><td>SSM Parameter Store</td></tr>
+        <tr><td>Public TLS certs, auto-renew</td><td>ACM</td></tr>
+        <tr><td>Private/internal PKI issuing certificates</td><td>AWS Private Certificate Authority</td></tr>
+      </table>
+
+      <h4>Network &amp; edge protection</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Block SQLi/XSS, rate-limit HTTP requests</td><td>WAF</td></tr>
+        <tr><td>DDoS protection (volumetric/protocol)</td><td>Shield (Advanced for 24/7 DRT + cost protection)</td></tr>
+        <tr><td>Stateful, VPC-wide network/domain filtering</td><td>Network Firewall</td></tr>
+        <tr><td>Insert third-party inspection appliance transparently</td><td>Gateway Load Balancer</td></tr>
+        <tr><td>Private connectivity to an AWS service</td><td>VPC endpoint (Gateway for S3/DynamoDB, Interface/PrivateLink otherwise)</td></tr>
+        <tr><td>Zero-trust access to an internal app, no VPN client</td><td>Verified Access</td></tr>
+        <tr><td>Block malicious DNS lookups from a VPC</td><td>Route 53 Resolver DNS Firewall</td></tr>
+        <tr><td>Central policy enforcement (WAF/Shield/SG) org-wide</td><td>Firewall Manager</td></tr>
+      </table>
+
+      <h4>Identity &amp; federation</h4>
+      <table>
+        <tr><th>Scenario</th><th>Choose</th></tr>
+        <tr><td>Workforce SSO across many AWS accounts</td><td>IAM Identity Center</td></tr>
+        <tr><td>Customer sign-up/sign-in for an app</td><td>Cognito User Pools</td></tr>
+        <tr><td>Exchange a signed-in identity for temporary AWS credentials</td><td>Cognito Identity Pools</td></tr>
+        <tr><td>CI/CD pipeline assumes a role without stored keys</td><td>OIDC federation via <code>AssumeRoleWithWebIdentity</code></td></tr>
+        <tr><td>Workload running outside AWS needs temporary AWS credentials</td><td>IAM Roles Anywhere</td></tr>
+        <tr><td>Third party needs to assume a role into your account</td><td>Cross-account role + external ID</td></tr>
+        <tr><td>Fine-grained authorization inside your own application</td><td>Amazon Verified Permissions</td></tr>
+      </table>
+
+      <h4>Governance &amp; guardrails</h4>
+      <table>
+        <tr><th>Need</th><th>Choose</th></tr>
+        <tr><td>Cap max permissions for your own principals org-wide</td><td>SCP</td></tr>
+        <tr><td>Restrict access to your resources, even from outside your org</td><td>RCP</td></tr>
+        <tr><td>Enforce a specific configuration state directly</td><td>Declarative policy</td></tr>
+        <tr><td>Stand up a governed multi-account landing zone fast</td><td>Control Tower</td></tr>
+        <tr><td>Share infrastructure across accounts without duplicating it</td><td>AWS RAM</td></tr>
+        <tr><td>Publish self-service, pre-approved deployable products</td><td>AWS Service Catalog</td></tr>
+        <tr><td>Collect continuous audit evidence against a framework</td><td>Audit Manager</td></tr>
+        <tr><td>Get AWS's own compliance reports (SOC/PCI/ISO)</td><td>AWS Artifact</td></tr>
+      </table>
+
+      <h4>Data-at-rest encryption, by requirement</h4>
+      <table>
+        <tr><th>Requirement</th><th>Choose</th></tr>
+        <tr><td>Simplest, zero-config, no auditability needed</td><td>SSE-S3</td></tr>
+        <tr><td>Need to see every decrypt/encrypt call in CloudTrail</td><td>SSE-KMS</td></tr>
+        <tr><td>Reduce KMS API cost/throttling at high request volume</td><td>SSE-KMS with S3 Bucket Keys</td></tr>
+        <tr><td>Full control of the encryption key, AWS never stores it</td><td>SSE-C</td></tr>
+        <tr><td>Compliance mandates two independent encryption layers</td><td>DSSE-KMS</td></tr>
+        <tr><td>Compliance mandates key material never touch AWS</td><td>KMS external key store</td></tr>
+      </table>
+
+      <h4>Encryption in transit, by scenario</h4>
+      <table>
+        <tr><th>Scenario</th><th>Choose</th></tr>
+        <tr><td>Public-facing web app, standard TLS termination</td><td>ACM cert on ALB/CloudFront</td></tr>
+        <tr><td>Compliance requires TLS all the way to the instance</td><td>End-to-end TLS, cert installed on the instance/container (Private CA-issued if internal)</td></tr>
+        <tr><td>Private access between VPCs/accounts, no internet</td><td>PrivateLink / VPC endpoints</td></tr>
+        <tr><td>Remote users need encrypted access into a VPC</td><td>Client VPN</td></tr>
+        <tr><td>Zero-trust per-request access without a VPN client</td><td>Verified Access</td></tr>
+        <tr><td>Encrypt traffic on a dedicated Direct Connect circuit</td><td>MACsec</td></tr>
+      </table>
+
+      <h4>Incident-response automation, by question</h4>
+      <table>
+        <tr><th>Question being asked</th><th>Service</th></tr>
+        <tr><td>"Test whether our IR plan actually works"</td><td>AWS Fault Injection Service</td></tr>
+        <tr><td>"Does this workload meet its recovery objectives?"</td><td>AWS Resilience Hub</td></tr>
+        <tr><td>"Automatically isolate and image a suspicious EC2 instance"</td><td>Automated Forensics Orchestrator for Amazon EC2</td></tr>
+        <tr><td>"Track a security incident through to resolution"</td><td>Systems Manager OpsCenter</td></tr>
+        <tr><td>"Reroute traffic away from an impaired resource during an incident"</td><td>Amazon Application Recovery Controller</td></tr>
+        <tr><td>"Why did this happen — show me the timeline"</td><td>Amazon Detective</td></tr>
+      </table>
+
+      <h4>Common reference architectures</h4>
+      <div class="two-col">
+        <div class="card"><h4>Centralized security account</h4>A dedicated account (often Control Tower's Audit account) is the <b>delegated administrator</b> for GuardDuty, Security Hub, Macie, and Firewall Manager, and receives copies of every member account's CloudTrail, Config, and VPC Flow Logs into a separate Log Archive account with Object Lock enabled.</div>
+        <div class="card"><h4>Zero-trust internal app access</h4>Employees reach an internal app through <b>Verified Access</b>, which evaluates identity (via IAM Identity Center) and device posture per request — no VPN client, no standing network-level trust, and every access decision is logged.</div>
+        <div class="card"><h4>Inspected multi-VPC egress</h4>All outbound traffic from spoke VPCs routes through a central inspection VPC via <b>Transit Gateway</b>, where a <b>Gateway Load Balancer</b> fronts a fleet of third-party firewall appliances before traffic reaches a NAT Gateway and the internet.</div>
+        <div class="card"><h4>Least-privilege CI/CD deploys</h4>A pipeline authenticates via <b>OIDC</b> to assume a deploy role scoped by a permissions boundary; the role's trust policy restricts <code>AssumeRoleWithWebIdentity</code> to a specific repository and branch, closing off use by any other workflow.</div>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 11 STUDY MATERIALS ================= -->
+    <section id="t-materials">
+      <h2>11 · Recommended Study Materials <span class="kbd">(community consensus)</span></h2>
+      <p class="legend">SCS-C03 launched too recently for its own deep catalog of exam-specific write-ups; the sources below are what could be directly verified. Course/practice-exam vendors are still selling and describing this material largely under the "SCS-C02" name, and community discussion follows the same pattern. Treat the underlying content as current — the domain <i>names and weights</i> changed, not most of the service knowledge. Source links are in the <a href="#materials-sources">table at the end of this section</a>.</p>
+
+      <div class="consensus"><b>TL;DR consensus stack:</b> <b>one</b> video course (<b>Maarek</b> to move fast <i>or</i> <b>Cantrill</b> to go deep) + <b>Tutorials Dojo</b> practice exams drilled in review mode + the <b>AWS Skill Builder Security Learning Plan</b> and the official exam guide's service lists to plug the gap between what a C02-era course covers and what SCS-C03 actually tests.</div>
+
+      <h3>1 · Video courses</h3>
+      <table>
+        <tr><th>Course</th><th>Profile</th><th>Notes</th></tr>
+        <tr><td><span class="rank">#1</span><b>Adrian Cantrill</b><br><span class="kbd">learn.cantrill.io</span></td><td>Theory-before-service teaching with hands-on labs, covering the same six broad areas (threat detection/incident response, logging/monitoring, infrastructure security, IAM, data protection, management/governance) that the retired SCS-C02 used as its domain names.</td><td>Deepest coverage of the underlying services; expect the course's domain labels to still say SCS-C02 rather than the newer six-domain SCS-C03 structure.</td></tr>
+        <tr><td><span class="rank">#1</span><b>Stephané Maarek</b><br><span class="kbd">Udemy</span></td><td>The "fast, efficient pass" pick, exam-focused and concise, cheap on a Udemy sale.</td><td>Same caveat: sold and structured as an SCS-C02 course as of this writing.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Consensus takeaways</span> Comparison write-ups of AWS security training consistently rate Maarek as the affordable, concise pick and Tutorials Dojo as the practice-exam specialist, and flag A Cloud Guru/Pluralsight as a pricier, lab-heavy alternative rather than a top recommendation. Never pay full Udemy list price — wait for a sale.</div>
+
+      <h3>2 · Practice exams</h3>
+      <ul>
+        <li><b>Tutorials Dojo</b> publishes a dedicated SCS-C03 exam-guide study path page with bookmarked resources organized by the current domain structure — a useful way to sanity-check that a given topic is actually still in scope.</li>
+        <li>Practice-exam review mode (detailed per-answer explanations for both the right and the wrong options) is the feature community write-ups credit most for retention, consistent with the same pattern seen on other AWS Specialty/Associate exams.</li>
+        <li><b>Maarek's own practice tests</b> (Udemy, bundled with or sold alongside the video course) are a second legitimate source, though comparison write-ups still rate Tutorials Dojo's explanations as more thorough.</li>
+        <li><b>Never use "guaranteed" question dumps.</b> Real exam questions sold online are brain dumps — high risk of failing and of a certification ban. Original practice questions (TD, Maarek) are fine; dumps are not.</li>
+      </ul>
+
+      <h3>3 · Official AWS resources</h3>
+      <ul>
+        <li><b>AWS Security Learning Plan</b> (AWS Training and Certification's Security learning path on Skill Builder) — a curated, self-paced set of digital courses on securing AWS workloads, identity, and compliance.</li>
+        <li><b>AWS Security Ramp-Up Guide</b> — a downloadable aggregation of digital courses, blogs, and whitepapers for building security expertise at your own pace, independent of any single certification's exam guide.</li>
+        <li><b>The official exam guide itself</b> (linked in the footer of this page) — read it once end-to-end; it is the only document that is guaranteed to reflect the current SCS-C03 scope.</li>
+      </ul>
+
+      <h3>4 · Hands-on</h3>
+      <p>Community write-ups on the (SCS-C02-era) Security Specialty repeatedly stress hands-on practice over passive video-watching: build a small multi-account Organizations setup with SCPs, enable GuardDuty/Security Hub and trigger a sample finding, rotate a Secrets Manager secret, and walk through the compromised-IAM-role runbook in <a href="#d2-respond">§4.2</a> yourself in a sandbox account with a billing budget set first.</p>
+      <p>Concrete lab ideas that map directly onto the highest-weight domains:</p>
+      <ul>
+        <li><b>IAM (20%):</b> set up an OIDC provider trust to a GitHub Actions repo and assume a role from a workflow run; write an ABAC policy keyed on a <code>project</code> tag; attach a permissions boundary to a role you create and confirm it caps what that role can do even with a broader identity policy attached.</li>
+        <li><b>Infrastructure Security (18%):</b> enforce IMDSv2 on an instance and confirm IMDSv1 calls are rejected; stand up a VPC endpoint for S3 and attach a restrictive endpoint policy; enable GuardDuty and review a sample finding it generates.</li>
+        <li><b>Data Protection (18%):</b> create a customer-managed KMS key, encrypt an S3 object with it, then try decrypting from a second account to see the cross-account KMS key-policy requirement fail until you fix the key policy.</li>
+      </ul>
+
+      <h3>5 · Notes &amp; review aids</h3>
+      <ul>
+        <li><b>Condensed personal notes</b> — after each domain, write a one-page summary in your own words; the act of condensing is itself a recall exercise. Fold your notes into the <a href="cram.html">Cram Jam</a> format used on this site.</li>
+        <li><b>Tutorials Dojo cheat sheets</b> — repeatedly cited across AWS certifications as a strong pre-exam review aid; check whether an SCS-C03-labeled version exists yet, and fall back to the SCS-C02 cheat sheets (cross-checked against §9's in-scope list) if not.</li>
+        <li><b>Books</b> — generally discouraged for a fast-moving service catalog; anything published before SCS-C03 launched (December 2025, per secondary reporting — see the note in <a href="#t-exam">§1</a>) will be using the old domain names.</li>
+      </ul>
+
+      <h4 id="materials-sources">Sources</h4>
+      <table>
+        <tr><th>Source</th><th>What it provided</th></tr>
+        <tr><td><a href="https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html" target="_blank" rel="noopener">AWS Certification: SCS-C03 exam guide</a></td><td>Domain titles/weights, task statements, target-candidate description, in-scope/out-of-scope service appendices.</td></tr>
+        <tr><td><a href="https://aws.amazon.com/certification/certified-security-specialty/" target="_blank" rel="noopener">AWS Certified Security – Specialty product page</a></td><td>Question count, time limit, price, delivery method, validity period, recommended-experience wording.</td></tr>
+        <tr><td><a href="https://tutorialsdojo.com/aws-certified-security-specialty-scs-c03-exam-guide-study-path/" target="_blank" rel="noopener">Tutorials Dojo SCS-C03 study path</a></td><td>Confirms an SCS-C03-specific study path exists and is organized around the current exam guide.</td></tr>
+        <tr><td><a href="https://learn.cantrill.io/p/aws-certified-security-specialty" target="_blank" rel="noopener">Adrian Cantrill — AWS Certified Security Specialty course page</a></td><td>Course scope/structure, confirms current course material is organized around the six SCS-C02-style domain names.</td></tr>
+        <tr><td><a href="https://cisobility.com/training/aws-security/" target="_blank" rel="noopener">CISObility — AWS Security training comparison</a></td><td>Maarek vs A Cloud Guru vs Tutorials Dojo cost/positioning comparison.</td></tr>
+        <tr><td><a href="https://dev.to/ejher/how-i-passed-the-aws-certified-security-specialty-scs-c02-exam-267d" target="_blank" rel="noopener">"How I passed the AWS Certified Security Specialty (SCS-C02) exam" — DEV Community</a></td><td>A real candidate's resource mix, study hours, and topics that appeared on their exam.</td></tr>
+        <tr><td><a href="https://aws.amazon.com/training/learn-about/security/" target="_blank" rel="noopener">AWS Training and Certification — Security learning</a></td><td>Confirms the Security Learning Plan and Security Ramp-Up Guide as official, certification-agnostic study resources.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 12 STUDY PLAN ================= -->
+    <section id="t-plan">
+      <h2>12 · Full Study Plan (≈8 weeks part-time)</h2>
+      <p>This plan is built on <b>evidence-based learning science</b>, not just "watch videos and cram." Passive re-watching feels productive but produces weak, short-lived memory. The methods below are what actually move knowledge into long-term memory.</p>
+
+      <h3>The learning principles this plan uses</h3>
+      <table>
+        <tr><th>Principle</th><th>Why it works</th><th>How to apply it to SCS-C03</th></tr>
+        <tr><td><b>Active recall</b></td><td>Retrieving an answer from memory strengthens it far more than re-reading.</td><td>After each domain, close the notes and write everything you remember about that domain's decision tables from a blank page.</td></tr>
+        <tr><td><b>Spaced repetition</b></td><td>Reviewing at growing intervals beats massed cramming.</td><td>Review the WAF-vs-Shield-vs-Network-Firewall and KMS-vs-CloudHSM style discriminators at day 1, 3, 7, then weekly — they're the questions people miss on repeat exposure.</td></tr>
+        <tr><td><b>Interleaving</b></td><td>Mixing topics trains you to <i>choose</i> the right approach.</td><td>Don't drill IAM in isolation for a week; mix IAM + data-protection + incident-response questions together, like the real exam.</td></tr>
+        <tr><td><b>Elaboration / Feynman technique</b></td><td>Explaining <i>why</i> exposes gaps and builds durable understanding.</td><td>Talk through the three incident-response runbooks in <a href="#d2-respond">§4.2</a> out loud from memory, step by step.</td></tr>
+        <tr><td><b>Concrete practice</b></td><td>Doing beats watching.</td><td>Build a sandbox Organizations setup with an SCP; enable GuardDuty/Security Hub; rotate a Secrets Manager secret.</td></tr>
+        <tr><td><b>Sleep &amp; spacing over cramming</b></td><td>Memory consolidates during sleep.</td><td>Study most days for 45–60 minutes rather than one long weekend session; never pull an all-nighter before the exam.</td></tr>
+      </table>
+
+      <h3>The weekly plan</h3>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions</th></tr>
+        <tr><td><b>Weeks 1–4</b><br>Foundations &amp; domains 1–3</td><td>Shared responsibility, IAM evaluation logic, Detection, Incident Response, Infrastructure Security</td><td><b>Learn:</b> first half of your video course. <b>Retrieve:</b> after each section, blank-page recall + flashcards for any "which service?" comparison. <b>Apply:</b> enable GuardDuty/Security Hub in a sandbox account, review a sample finding.</td></tr>
+        <tr><td><b>Weeks 5–6</b><br>Domains 4–5 (the biggest 38%)</td><td>IAM (20%) and Data Protection (18%)</td><td><b>Learn:</b> finish the course. <b>Apply:</b> build a cross-account role with an external ID; rotate a Secrets Manager secret; encrypt an S3 bucket with SSE-KMS and inspect the CloudTrail data event. <b>Retrieve:</b> daily flashcard review of prior weeks.</td></tr>
+        <tr><td><b>Week 7</b><br>Domain 6 + decision tables</td><td>Governance, SCP vs RCP, and every decision-guide table in §10</td><td>Read the exam guide's in-scope/out-of-scope appendices directly. Start interleaved topic quizzes across all six domains.</td></tr>
+        <tr><td><b>Week 8</b><br>Practice &amp; polish</td><td>Full practice exams in review mode</td><td>Take Tutorials Dojo (or equivalent) sets. Read every explanation, even for questions you got right. Turn each miss into a flashcard. Retake fresh sets until <b>consistent 80%+</b>. Final 2 days: light flashcard review only, sleep well, skim the <a href="cram.html">Cram Jam</a> the morning of.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can explain <i>why</i> each wrong answer option is wrong across all six domains, and can walk through the compromised-EC2, leaked-key, and compromised-role runbooks from a blank page — recognition ≠ recall.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 13 TIPS ================= -->
+    <section id="t-tips">
+      <h2>13 · Exam-Day Tips &amp; Common Traps</h2>
+      <h4>Technique</h4>
+      <ul>
+        <li><b>Read the last sentence first.</b> Identify what's actually being asked for — "most secure," "least operational overhead," "with the least disruption." That qualifier decides between two technically-correct-sounding options.</li>
+        <li><b>Eliminate distractors first.</b> Usually two options are clearly wrong on a factual basis (wrong service, wrong scope); decide between the remaining two on the optimization keyword.</li>
+        <li><b>Flag &amp; move on.</b> 170 minutes / 65 questions ≈ 2.5 minutes each. Don't sink 8 minutes into one question — flag it and return later.</li>
+        <li><b>Never leave a blank</b> — there is no penalty for guessing.</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>SCPs and RCPs don't grant permissions</b> — they cap them. You still need an explicit IAM Allow somewhere.</li>
+        <li><b>WAF (app-layer rules) vs Shield (DDoS) vs Network Firewall (VPC-wide stateful filtering)</b> — these are commonly conflated on the exam; match the attack type to the right layer.</li>
+        <li><b>KMS (managed, multi-tenant) vs CloudHSM (dedicated, single-tenant, FIPS 140-2 L3)</b> — only reach for CloudHSM when the scenario explicitly demands dedicated hardware or that compliance level.</li>
+        <li><b>Gateway VPC endpoint (S3/DynamoDB, free)</b> vs <b>Interface endpoint / PrivateLink (most other services, billed)</b>.</li>
+        <li><b>Secrets Manager (built-in rotation) vs Parameter Store (cheaper, no built-in rotation)</b> — a scenario emphasizing "automatic rotation" almost always wants Secrets Manager.</li>
+        <li><b>Same-account access needs either side to allow; cross-account access needs both sides to allow</b> — a very commonly missed distinction in IAM evaluation-logic questions.</li>
+        <li><b>Isolate a compromised instance before you investigate; investigate before you remediate; remediate before you restore normal service</b> — answering out of this order is the classic wrong-answer trap in incident-response scenarios.</li>
+        <li><b>Imported KMS key material does not auto-rotate</b> — only AWS-generated key material supports automatic annual rotation.</li>
+        <li><b>Revoking active sessions on a role</b> is not the same as deleting the role or rotating its trust policy — it specifically invalidates temporary credentials issued before that action.</li>
+        <li><b>Data events are billed and off by default</b> in CloudTrail — a scenario complaining "we can't see who downloaded this S3 object" is missing S3 data events, not missing CloudTrail entirely.</li>
+        <li><b>Permissions boundary vs SCP</b>: a boundary caps one IAM entity (set by whoever creates it); an SCP caps an entire account/OU from the Organizations management account. A boundary can be self-service; an SCP cannot.</li>
+        <li><b>DSSE-KMS vs SSE-KMS</b>: DSSE adds a second, independent encryption layer — pick it only when a requirement explicitly asks for dual-layer/defense-in-depth encryption, not as a default upgrade.</li>
+        <li><b>MACsec encrypts the Direct Connect link itself</b>, not the application-layer traffic riding over it — don't confuse it with end-to-end TLS.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Keyword → intent</span> "cap max permissions org-wide" = SCP · "restrict access to my resources even from outside the org" = RCP · "no long-lived keys for CI/CD" = OIDC + <code>AssumeRoleWithWebIdentity</code> · "customer sign-in identity" = Cognito · "temporary credentials for a non-AWS workload" = IAM Roles Anywhere · "immutable, tamper-evident logs" = S3 Object Lock + log file validation · "third-party firewall inline" = Gateway Load Balancer · "zero trust, no VPN client" = Verified Access.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 14 GLOSSARY ================= -->
+    <section id="t-glossary">
+      <h2>14 · Glossary of Acronyms</h2>
+      <p>The exam guide itself is dense with acronyms. This is a fast lookup table, not a study section — use it when a task statement or a practice question drops an abbreviation you don't immediately recognize.</p>
+      <div class="two-col">
+        <table>
+          <tr><th>Acronym</th><th>Stands for</th></tr>
+          <tr><td>ABAC</td><td>Attribute-Based Access Control</td></tr>
+          <tr><td>ACM</td><td>AWS Certificate Manager</td></tr>
+          <tr><td>CMK</td><td>Customer Master/Managed Key (KMS)</td></tr>
+          <tr><td>DRT</td><td>DDoS Response Team (Shield Advanced)</td></tr>
+          <tr><td>DSSE</td><td>Dual-Layer Server-Side Encryption</td></tr>
+          <tr><td>FIS</td><td>Fault Injection Service</td></tr>
+          <tr><td>GWLB</td><td>Gateway Load Balancer</td></tr>
+          <tr><td>IdP</td><td>Identity Provider</td></tr>
+          <tr><td>IMDS</td><td>Instance Metadata Service</td></tr>
+          <tr><td>IRSA</td><td>IAM Roles for Service Accounts (EKS)</td></tr>
+          <tr><td>KMS</td><td>Key Management Service</td></tr>
+          <tr><td>MACsec</td><td>Media Access Control Security</td></tr>
+          <tr><td>NACL</td><td>Network Access Control List</td></tr>
+        </table>
+        <table>
+          <tr><th>Acronym</th><th>Stands for</th></tr>
+          <tr><td>OCSF</td><td>Open Cybersecurity Schema Framework</td></tr>
+          <tr><td>OIDC</td><td>OpenID Connect</td></tr>
+          <tr><td>OU</td><td>Organizational Unit (Organizations)</td></tr>
+          <tr><td>RAM</td><td>Resource Access Manager</td></tr>
+          <tr><td>RBAC</td><td>Role-Based Access Control</td></tr>
+          <tr><td>RCP</td><td>Resource Control Policy</td></tr>
+          <tr><td>SAML</td><td>Security Assertion Markup Language</td></tr>
+          <tr><td>SCP</td><td>Service Control Policy</td></tr>
+          <tr><td>SG</td><td>Security Group</td></tr>
+          <tr><td>SSE</td><td>Server-Side Encryption</td></tr>
+          <tr><td>STS</td><td>Security Token Service</td></tr>
+          <tr><td>WORM</td><td>Write Once, Read Many</td></tr>
+          <tr><td>XKS</td><td>External Key Store (KMS)</td></tr>
+        </table>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= 15 WORKED EXAMPLES ================= -->
+    <section id="t-samples">
+      <h2>15 · Worked Example Questions</h2>
+      <p>Three scenario-style questions, one per major weight tier, worked through the way you should approach the real exam: identify the optimization keyword, eliminate the wrong-service distractors, then pick between what's left.</p>
+
+      <div class="card">
+        <h4>Example 1 — Identity and Access Management</h4>
+        <p><i>"A company runs a CI/CD pipeline in GitHub Actions that needs to deploy CloudFormation stacks into an AWS account. The security team requires that no long-lived AWS credentials be stored in GitHub. Which approach meets this requirement with the least ongoing credential-management overhead?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> an IAM user with an access key stored as a GitHub secret — this is exactly the long-lived-credential pattern the requirement forbids.</li>
+          <li><b>Eliminate:</b> IAM Roles Anywhere — designed for workloads with an X.509 certificate and a private CA, not for a SaaS CI/CD runner authenticating via its own OIDC identity.</li>
+          <li><b>Correct:</b> configure GitHub Actions as an <b>OIDC identity provider</b> in IAM and create a role with a trust policy scoped to that repository/branch; the pipeline calls <code>AssumeRoleWithWebIdentity</code> to get short-lived credentials per run. Zero long-lived secrets, no manual rotation.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 2 — Infrastructure Security</h4>
+        <p><i>"An application on Amazon EC2 is vulnerable to server-side request forgery (SSRF). An attacker exploited the vulnerability and is attempting to retrieve temporary IAM credentials. Which single configuration change most directly closes this specific attack path with the least operational impact?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> deploying AWS WAF — WAF operates on inbound HTTP requests to a web tier; it doesn't stop the vulnerable application itself from making an outbound metadata-service call once compromised.</li>
+          <li><b>Eliminate:</b> removing the instance role entirely — breaks the application's legitimate AWS access, failing "least operational impact."</li>
+          <li><b>Correct:</b> enforce <b>IMDSv2</b> (require the session token, disallow IMDSv1) and set the metadata hop limit to 1. This is the standard, narrowly-scoped fix for exactly this SSRF-to-credential-theft chain.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 3 — Security Foundations and Governance</h4>
+        <p><i>"A company's Organizations structure has dozens of member accounts. The security team wants to guarantee that no account — including ones created next quarter — can ever disable its Region's GuardDuty detector, while still letting individual account admins manage their own IAM users and roles freely. What should they implement?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> an IAM permissions boundary — boundaries are applied per identity within a single account and must be attached individually; they don't automatically apply to future accounts or cap what account admins can do to security-service configuration org-wide.</li>
+          <li><b>Eliminate:</b> a Config rule that flags disabled GuardDuty — detects the problem after the fact, doesn't prevent it.</li>
+          <li><b>Correct:</b> attach a <b>Service Control Policy</b> at the OU level that denies <code>guardduty:DeleteDetector</code> / <code>guardduty:DisableOrganizationAdminAccount</code>-type actions. Because SCPs apply to every account under that OU automatically — including ones created later — and only cap the security-tooling actions in question, IAM user/role management inside each account is untouched.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 4 — Detection</h4>
+        <p><i>"A security team needs to be alerted within minutes whenever an IAM principal makes an unusually large number of failed <code>AssumeRole</code> calls, which could indicate a credential-stuffing attempt against a role's trust policy. Which combination of services provides this with the least custom code?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> a daily Athena query over CloudTrail logs in S3 — technically finds the pattern eventually, but "within minutes" rules out a batch/scheduled query approach.</li>
+          <li><b>Eliminate:</b> writing a custom Lambda function that polls CloudTrail on a timer and computes a rolling failure count — works, but is exactly the "custom code" the question is steering you away from.</li>
+          <li><b>Correct:</b> <b>CloudTrail Insights</b>, which uses ML to baseline normal API call volume/error rates and automatically surfaces anomalies like an unusual spike in failed <code>AssumeRole</code> calls — no custom aggregation logic required. Route the Insights event through EventBridge to notify the team in near real time.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 5 — Incident Response</h4>
+        <p><i>"An engineer accidentally commits an IAM user's access key to a public GitHub repository. CloudTrail shows the key has already made API calls the team didn't initiate. What is the FIRST action to take?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> deleting the IAM user — destroys the audit trail (the CloudTrail events tied to that principal become harder to correlate) and is disproportionate before the scope of damage is known.</li>
+          <li><b>Eliminate:</b> rotating every secret in the account — reasonable eventually, but not the <i>first</i> action, and not scoped to what this specific key could actually reach.</li>
+          <li><b>Correct:</b> <b>deactivate the compromised access key immediately</b> to stop further use, then use CloudTrail to determine the blast radius before deciding what else that identity touched and needs rotating. Containment before investigation before broad remediation.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 6 — Data Protection</h4>
+        <p><i>"A healthcare company must guarantee that backup copies of patient records in S3 cannot be deleted or overwritten by anyone, including an account administrator, for a regulatory-mandated 7-year retention period. Which S3 feature satisfies this?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> versioning alone — protects against accidental overwrite by keeping prior versions, but a sufficiently privileged administrator can still delete versions or the bucket itself.</li>
+          <li><b>Eliminate:</b> a bucket policy denying <code>s3:DeleteObject</code> — an IAM administrator can simply modify or remove that bucket policy, so it isn't tamper-proof against admins.</li>
+          <li><b>Correct:</b> <b>S3 Object Lock in Compliance mode</b> with a 7-year retention period — once applied, <i>no principal, including the root user,</i> can shorten the retention period or delete the protected objects until it expires. This is the WORM guarantee the scenario is asking for.</li>
+        </ul>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <div class="footer">
+      <p><b>Sources:</b> the official SCS-C03 exam guide and its domain/task-statement/appendix pages (docs.aws.amazon.com), the AWS Certified Security – Specialty product page (aws.amazon.com), and study-material recommendations synthesized from Tutorials Dojo, learn.cantrill.io, CISObility, a public DEV Community write-up, and AWS's own Security Learning Plan/Ramp-Up Guide pages — all listed in <a href="#materials-sources">§11's sources table</a>. Always verify service limits &amp; pricing against current AWS docs before the exam — figures here are study aids, not guarantees.</p>
+      <p>Built as a personal study aid for the AWS Certified Security – Specialty (SCS-C03) exam. Not affiliated with or endorsed by AWS.</p>
+    </div>
+    <p class="backtop"><a href="#top">↑ back to top</a></p>
+
+  </main>
+</div>
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
