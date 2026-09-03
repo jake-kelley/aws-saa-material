@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-anthropic">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ Claude Certified Architect – Foundations — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>$125</b> · 4 core areas: Code / SDK / API / MCP<br>
+      Official: 60 items · 120 min · pass 720/1000 · 12-mo valid<br>
+      Official: 4 of 6 scenarios · proctored (online and/or test center) · closed book
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Official Exam Facts (CCAR-F Exam Guide)</h2>
+      <ul>
+        <li><span class="k">Cert page:</span> $125 · four core areas (Code, Agent SDK, API, MCP) · must review Exam Guide + Terms + Cert Policy first.</li>
+        <li><span class="k">Exam Guide:</span> 60 items/120min · multi-choice &amp; multi-response (each states how many to pick) · scaled 720/1000 pass · 12-mo valid · 4 of 6 scenarios · proctored (online and/or test center) · pass/fail + percent-correct by domain.</li>
+        <li>Guide itself can change — re-check before booking. ~6mo hands-on experience is a community rule of thumb, not an official figure.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Four Core Areas</h2>
+      <ul>
+        <li><b>Claude Code</b> — agentic coding CLI.</li>
+        <li><b>Claude Agent SDK</b> — build custom agent apps.</li>
+        <li><b>Claude API</b> — messages, tools, streaming, caching…</li>
+        <li><b>MCP</b> — standard protocol for tools/data/prompts.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>5 Domains (official weights)</h2>
+      <table class="mini">
+        <tr><th>Domain</th><th>Wt</th></tr>
+        <tr><td>Agentic Architecture &amp; Orchestration</td><td><b>27%</b></td></tr>
+        <tr><td>Tool Design &amp; MCP Integration</td><td><b>18%</b></td></tr>
+        <tr><td>Claude Code Configuration &amp; Workflows</td><td><b>20%</b></td></tr>
+        <tr><td>Prompt Engineering &amp; Structured Output</td><td><b>20%</b></td></tr>
+        <tr><td>Context Management &amp; Reliability</td><td><b>15%</b></td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Scenario Bank (4 of 6 drawn)</h2>
+      <ul>
+        <li>1. Customer Support Resolution Agent — Agent SDK, MCP tools (get_customer/lookup_order/process_refund/escalate_to_human), 80%+ first-contact resolution.</li>
+        <li>2. Code Generation with Claude Code — CLAUDE.md, permission modes, subagent handoff.</li>
+        <li>3. Multi-Agent Research System — lead agent + subagents, fan-out, synthesis.</li>
+        <li>4. Developer Productivity with Claude — review/docs/refactor automation vs human control.</li>
+        <li>5. Claude Code for CI — non-interactive mode, hooks as gates, rate-limit/cost discipline.</li>
+        <li>6. Structured Data Extraction — tool-schema forced output, field validation.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Agent Loop Anatomy</h2>
+      <ul>
+        <li>Gather context → act → verify → repeat, until stop.</li>
+        <li>API mechanics: send messages+tools → model emits <span class="mono">tool_use</span> → you execute → return <span class="mono">tool_result</span> → repeat until <span class="mono">end_turn</span>.</li>
+        <li>Always define a stop condition: turns, tokens, or human interrupt.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Prompt vs Agent vs Multi-Agent</h2>
+      <table class="mini">
+        <tr><th>Signal</th><th>Use</th></tr>
+        <tr><td>Everything's in the input, one pass</td><td><b>Prompt</b></td></tr>
+        <tr><td>Needs live data/action, bounded</td><td><b>Tool-using agent</b></td></tr>
+        <tr><td>Decomposes / parallelizable</td><td><b>Multi-agent</b></td></tr>
+      </table>
+      <p>Default rule: start simplest, escalate only as needed. Every step up = more cost/latency/failure surface.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">MCP Primitives</h2>
+      <table class="mini">
+        <tr><th>Primitive</th><th>Driven by</th></tr>
+        <tr><td><b>Tools</b></td><td>Model-controlled</td></tr>
+        <tr><td><b>Resources</b></td><td>Application-controlled</td></tr>
+        <tr><td><b>Prompts</b></td><td>User-controlled</td></tr>
+        <tr><td><b>Sampling</b></td><td>Server-initiated (asks client's model)</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">MCP Transports</h2>
+      <ul>
+        <li><b>stdio</b> — local subprocess, simple, no network. Claude Code default for local servers.</li>
+        <li><b>Streamable HTTP</b> — remote/shared servers, multiple clients, streaming.</li>
+      </ul>
+      <p>Host = app (Claude Code). Client = 1:1 connection inside host. Server = exposes tools/resources/prompts.</p>
+    </div>
+
+    <div class="box">
+      <h2>Tool Schema Design Rules</h2>
+      <ul>
+        <li>Description <b>is a prompt</b> — vague description → wrong tool / bad args.</li>
+        <li>Explicit types, constraints, enums over free text.</li>
+        <li>Granularity: not too narrow (tool-selection + context overhead), not too broad (ambiguous args).</li>
+        <li>Document idempotency &amp; side effects; gate non-idempotent/destructive tools.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Claude Code Features</h2>
+      <table class="mini">
+        <tr><th>Feature</th><th>One-liner</th></tr>
+        <tr><td><b>CLAUDE.md</b></td><td>project instructions, auto-loaded</td></tr>
+        <tr><td><b>Subagents</b></td><td>separate context, bounded subtask</td></tr>
+        <tr><td><b>Hooks</b></td><td>deterministic shell cmds at loop points</td></tr>
+        <tr><td><b>Skills</b></td><td>on-demand packaged instructions</td></tr>
+        <tr><td><b>Slash commands</b></td><td>reusable custom workflows</td></tr>
+        <tr><td><b>MCP integration</b></td><td>Claude Code = MCP host</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Permission Modes</h2>
+      <ul>
+        <li><b>Interactive</b> (default) — approve each sensitive action.</li>
+        <li><b>Plan mode</b> — research/propose only, no edits until approved.</li>
+        <li><b>Auto-accept edits</b> — edits auto-approved, other sensitive actions still gated.</li>
+        <li><b>Autonomous/bypass</b> — no prompts; sandboxed/CI use only, not a production default.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Prompt Engineering Ladder</h2>
+      <ol>
+        <li>Clear direct instructions</li>
+        <li>System prompt for standing context</li>
+        <li>Examples (few-shot)</li>
+        <li>Chain-of-thought / extended thinking</li>
+        <li>Structured sections (XML tags)</li>
+        <li>Prefill / constrained (tool-schema) output</li>
+      </ol>
+      <p>Prompt → retrieval → fine-tune, in that cost order. Try cheapest fix first.</p>
+    </div>
+
+    <div class="box">
+      <h2>Context Budget — What Consumes It</h2>
+      <ul>
+        <li>System prompt + <b>every tool def</b> (costs tokens even unused) + history + retrieved docs + tool results.</li>
+        <li><b>Context rot</b>: quality degrades as window fills, before hitting the hard limit.</li>
+        <li>Fix: trim stale tool output, summarize/compact, scope tools to the task.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Prompt Caching Rules of Thumb</h2>
+      <ul>
+        <li>Mark a stable prefix (system prompt, tools, big doc) cacheable → cuts cost+latency on reuse.</li>
+        <li>Best fit: long stable content reused across many requests, <b>fast</b> (cache expires after inactivity, ~minutes by default).</li>
+        <li>Stable content <b>first</b>, variable content <b>last</b> — cache matches a prefix.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Retrieval vs Long Context</h2>
+      <table class="mini">
+        <tr><th></th><th>Long context</th><th>Retrieval</th></tr>
+        <tr><td>Fit</td><td>small/bounded, reused often</td><td>large/changing/huge corpora</td></tr>
+        <tr><td>Cost</td><td>caching helps</td><td>pay per fetch + infra</td></tr>
+        <tr><td>Complexity</td><td>simple</td><td>index/retriever needed</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Model Selection</h2>
+      <table class="mini">
+        <tr><th>Tier</th><th>Fit</th></tr>
+        <tr><td><b>Opus</b></td><td>hardest reasoning, highest cost/latency</td></tr>
+        <tr><td><b>Sonnet</b></td><td>balanced default workhorse</td></tr>
+        <tr><td><b>Haiku</b></td><td>fast/cheap, high-volume simple tasks</td></tr>
+      </table>
+      <p>Mixing tiers within one architecture (cheap for bulk, top tier for the hard step) is expected, not a shortcut.</p>
+    </div>
+
+    <div class="box">
+      <h2>Streaming vs Batch vs Sync</h2>
+      <ul>
+        <li><b>Streaming</b> — interactive user waiting; improves <i>perceived</i> latency only.</li>
+        <li><b>Sync</b> — short programmatic call, no one watching it stream.</li>
+        <li><b>Batch</b> — high volume, non-urgent, discounted; trades latency for cost.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Evaluation &amp; Guardrails</h2>
+      <ul>
+        <li><b>Evals</b> = held-out task set, run on prompt/tool/model change → catch systemic regressions.</li>
+        <li><b>Guardrails</b> = runtime layers: input classify, tool-level constraints, output validation → catch bad individual outcomes.</li>
+        <li>Complementary, not substitutes.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Cost Levers</h2>
+      <ul>
+        <li>Model-tier mixing · prompt caching · batch for non-urgent volume · shorten prompts before adding infra.</li>
+        <li>Per-task token/turn/dollar budgets; alert on anomalous spend.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Failure Modes &amp; Fixes</h2>
+      <table class="mini">
+        <tr><th>Failure</th><th>Fix</th></tr>
+        <tr><td>Looping/thrashing</td><td>step/retry budget</td></tr>
+        <tr><td>Context rot</td><td>compaction/context editing</td></tr>
+        <tr><td>Tool misuse</td><td>better schema/description</td></tr>
+        <tr><td>Ungrounded claims</td><td>citations, verification</td></tr>
+        <tr><td>Runaway cost</td><td>explicit budgets</td></tr>
+        <tr><td>Unsafe autonomous action</td><td>human checkpoint, least privilege</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Keyword → Answer</h2>
+      <ul>
+        <li>"needs live data/action" → <b>tool-using agent</b></li>
+        <li>"decomposes / parallel" → <b>multi-agent</b></li>
+        <li>"repo conventions repeated every session" → <b>CLAUDE.md</b></li>
+        <li>"before this runs it must be approved" → <b>human-in-the-loop / plan mode</b></li>
+        <li>"same tool needed by many apps" → <b>MCP server</b></li>
+        <li>"answers get worse the longer it runs" → <b>context rot → compact</b></li>
+        <li>"huge / changing corpus" → <b>retrieval</b></li>
+        <li>"same big prompt reused often, fast" → <b>prompt caching</b></li>
+        <li>"high volume, no one waiting" → <b>batch</b></li>
+        <li>"guaranteed parseable output" → <b>structured output / tool schema</b></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Top Traps</h2>
+      <div class="warn">
+        Tools(model) vs Resources(app) vs Prompts(user) · retrieval vs caching-eligible long context · multi-agent as default overkill · agent with no human checkpoint before irreversible action · caching used to mask a bloated prompt instead of shortening it · assuming the Exam Guide can't change between now and your booking
+      </div>
+      <div class="tip">Ask what the scenario optimizes for — cost / latency / accuracy / autonomy&amp;safety / simplicity — then pick the <b>simplest</b> architecture that satisfies it.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · Claude Certified Architect – Foundations · pairs with the full study guide · figures sourced from Anthropic's official CCAR-F Exam Guide PDF, which can change — re-check before booking · not affiliated with Anthropic.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAO-F — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-anthropic">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ Claude Associate CCAO-F — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>60 Q</b> · 120 min · pass <b>720</b>/1000<br>
+      Standalone items · $99 · 12-mo valid<br>
+      Eval 21% · Workflow 16% · Prompt 14% · Gov 15%
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Exam Facts</h2>
+      <ul>
+        <li><span class="k">Confirmed</span> (Anthropic's own official Exam Guide PDF, v1.0, July 2026): 60 standalone items, 120 min, MC/MR, scaled score 100–1000, pass <b>720</b>, $99, Pearson VUE (online proctored or test center), 12-month validity, free on-time renewal.</li>
+        <li><b>Closed book:</b> no Claude, no docs, no browser tabs, no notes, no phone, no second monitor.</li>
+        <li>Retakes: wait 14 / 30 / 90 days after 1st/2nd/3rd fail; max 4 attempts / 12 months.</li>
+        <li class="warn" style="display:block;">Guide says "subject to change without notice" — re-verify before booking.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">The 7 Domains</h2>
+      <table class="mini">
+        <tr><th>Domain</th><th>Wt</th></tr>
+        <tr><td>1 Prompting &amp; Task Execution</td><td>14%</td></tr>
+        <tr><td><b>2 Output Evaluation &amp; Validation</b></td><td><b>21%</b></td></tr>
+        <tr><td>3 Product &amp; Model Selection</td><td>12%</td></tr>
+        <tr><td>4 Workflow Integration &amp; Solution Design</td><td>16%</td></tr>
+        <tr><td>5 Configuration &amp; Knowledge Mgmt</td><td>12%</td></tr>
+        <tr><td>6 Governance, Risk &amp; Responsible Use</td><td>15%</td></tr>
+        <tr><td>7 Troubleshooting &amp; Optimization</td><td>10%</td></tr>
+      </table>
+      <p>Non-engineer exam: no code, no API, no SDK. That scope = Claude Developer/Architect.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">What an LLM Is / Isn't</h2>
+      <ul>
+        <li>Claude predicts fluent next text from a prompt — it is <b>not</b> a search engine or a database of verified facts.</li>
+        <li>Confident tone ≠ accurate. Fluency and accuracy are separate things.</li>
+        <li>No knowledge of "today," internal company data, or events after training cutoff unless you provide it or a connected tool (search) supplies it.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Tokens &amp; Context Window</h2>
+      <ul>
+        <li><b>Token</b> ≈ chunk of a word. <b>Context window</b> = everything visible in one exchange (prompt + files + history + reply) — finite.</li>
+        <li>Long chat drifting/inconsistent → <b>summarize + start fresh</b>, or move stable info into a Project. Don't just pile on more instructions.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Model Tiers</h2>
+      <table class="mini">
+        <tr><th>Tier</th><th>Use</th></tr>
+        <tr><td><b>Haiku</b></td><td>Fast/cheap, high-volume, simple</td></tr>
+        <tr><td><b>Sonnet</b></td><td>Balanced, everyday default</td></tr>
+        <tr><td><b>Opus</b></td><td>Complex reasoning, high stakes</td></tr>
+      </table>
+      <div class="warn">"Always use the top model" = wrong-answer pattern. Match tier to task.</div>
+    </div>
+
+    <div class="box">
+      <h2>Seven Prompting Moves</h2>
+      <ul>
+        <li>Be clear &amp; direct — state task/audience/format/length</li>
+        <li>Give it a role</li>
+        <li>Show examples</li>
+        <li>Let it reason step by step for real reasoning tasks</li>
+        <li>Structure long/multi-part prompts (headings, sections)</li>
+        <li>Give the material, not a description of it</li>
+        <li>Say what "done" looks like (length, confidence flags, style)</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Before / After + Decomposition</h2>
+      <p><b>Before:</b> "Summarize this report." → generic, wrong focus.</p>
+      <p><b>After:</b> "5 bullets for a VP audience, focus on budget impact and timeline risk, skip methodology."</p>
+      <p><b>Before:</b> "Fix our onboarding." <b>After:</b> decompose — list steps &amp; drop-off points → propose alternatives → draft the emails.</p>
+      <ul>
+        <li>Multi-part request → split into ordered steps, verify each before building on it.</li>
+        <li>Iterate the <b>prompt</b>, not just the output — name specifically what's wrong (tone, missing data, wrong audience). Keep a prompt journal.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Hallucination Checklist</h2>
+      <ul>
+        <li>High-risk: specific numbers, dates, citations, quotes, very recent events.</li>
+        <li>Ask: is it checkable? did you check it? does it match a doc you already have?</li>
+        <li><b>Self-rated confidence from Claude ≠ validation.</b> Verify against an authoritative source instead.</li>
+      </ul>
+      <div class="warn">Exam pattern: confident cited claim → correct move is always "verify before sharing," never "send it, it sounded sure."</div>
+    </div>
+
+    <div class="box">
+      <h2>Escalate to Human / Engineer</h2>
+      <table class="mini">
+        <tr><th>Situation</th><th>Escalate to</th></tr>
+        <tr><td>Legal/medical/financial judgment</td><td>Human expert</td></tr>
+        <tr><td>API integration, agentic system</td><td>Developer</td></tr>
+        <tr><td>Enterprise architecture decisions</td><td>Architect</td></tr>
+        <tr><td>Business workflow, built-in features</td><td>Stays with you (Associate)</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Projects vs. Chats</h2>
+      <ul>
+        <li><b>Project</b> = recurring task, shared instructions + knowledge sources + consistent team voice.</li>
+        <li><b>One-off chat</b> = single question, no reuse.</li>
+        <li>Team getting inconsistent tone/format → shared Project, not longer individual prompts.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Artifacts</h2>
+      <ul>
+        <li>Use for output you'll keep, edit, export, or share standalone (document, table, simple view).</li>
+        <li>Inline chat text is fine for a quick, disposable answer.</li>
+        <li>Structured data (table) &gt; prose when the next step is comparing/sorting.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">File Upload vs. Connector</h2>
+      <ul>
+        <li>Fixed/reference doc that doesn't change often → <b>upload</b>.</li>
+        <li>Live, changing source (shared drive, mailbox) → <b>connector</b>, if org policy allows.</li>
+        <li>Connector to a live mailbox/drive can expose more than intended — check what's actually in it first.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Web Search — Helps vs. Hurts</h2>
+      <ul>
+        <li>Helps: current events, prices, "status right now."</li>
+        <li>Hurts/irrelevant: pure analysis of material you already gave it; highly sensitive internal-only questions.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Skills &amp; Memory</h2>
+      <ul>
+        <li><b>Skill</b> = repeatable, saved way of doing a task, often shareable across a team.</li>
+        <li><b>Memory</b> = carries relevant detail forward across chats; convenience layer, not a substitute for Project instructions the whole team can see.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>What Never to Paste In</h2>
+      <ul>
+        <li>Secrets/credentials (passwords, API keys)</li>
+        <li>Regulated personal data (health, financial, government ID) unredacted</li>
+        <li>Other people's personal data without a clear need/right</li>
+        <li>Confidential business info beyond what the task needs</li>
+        <li>Anything your org policy specifically restricts</li>
+      </ul>
+      <div class="warn">Exam pattern: spreadsheet with names/account numbers → <b>anonymize first</b>, not "upload, it's internal" or "tell Claude not to retain it."</div>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Usage Policy &amp; Ethics</h2>
+      <ul>
+        <li>Anthropic's Usage Policy sets outer bounds; your org's policy is often stricter — both apply.</li>
+        <li>Bias: outputs can reflect training-data bias — extra scrutiny for hiring/performance/lending decisions about people.</li>
+        <li>Transparency: don't hide that a document started as an AI draft when it matters to the audience.</li>
+        <li>Human stays accountable for consequential decisions — Claude assists judgment, doesn't replace it.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Verification Habits</h2>
+      <ul>
+        <li>Match scrutiny to stakes: low-stakes draft = skim; customer/legal/regulatory = verify every claim + normal sign-off process still applies.</li>
+        <li>Escalating to a human is a correct answer, not a failure.</li>
+        <li>Edit/adapt output for its actual audience before sending.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Team / Admin Concepts</h2>
+      <ul>
+        <li>Shared Project &gt; individual reinvented prompts — one instruction set, one voice.</li>
+        <li>Org-level admin sets access + data-source policy defaults — a second line of defense beyond individual judgment.</li>
+        <li>Adoption: start with one scoped Project, write guardrails once, revisit configuration periodically (it goes stale).</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Workflow Recipes</h2>
+      <table class="mini">
+        <tr><th>Recipe</th><th>Prompt shape</th></tr>
+        <tr><td>Summarize</td><td>source + audience + length + what to prioritize</td></tr>
+        <tr><td>Extract</td><td>source + exact fields + table format</td></tr>
+        <tr><td>Draft</td><td>goal + audience + tone/examples + iterate</td></tr>
+        <tr><td>Analyze</td><td>data + specific question + reasoning first</td></tr>
+        <tr><td>Translate</td><td>text + audience/register + human review for anything customer-facing</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Troubleshooting Table</h2>
+      <table class="mini">
+        <tr><th>Symptom</th><th>Fix</th></tr>
+        <tr><td>Generic output</td><td>Add specifics (audience/format/length)</td></tr>
+        <tr><td>Confidently wrong</td><td>Verify independently</td></tr>
+        <tr><td>"Forgets" instruction</td><td>Summarize + restart, or use a Project</td></tr>
+        <tr><td>Inconsistent across team</td><td>Shared Project</td></tr>
+        <tr><td>Slow / costly</td><td>Right-size model tier, decompose task</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2>Keyword → Answer</h2>
+      <ul>
+        <li>"confident but unverified" → <b>hallucination risk, verify</b></li>
+        <li>"recurring task, shared context" → <b>Project</b></li>
+        <li>"standalone doc to keep/share" → <b>Artifact</b></li>
+        <li>"speed/cost over depth" → <b>faster/cheaper model</b></li>
+        <li>"complex reasoning, high stakes" → <b>most capable model</b></li>
+        <li>"sensitive data, internal use" → <b>still redact/check policy</b></li>
+        <li>"beyond your role" → <b>escalate to human or engineer</b></li>
+        <li>"current events" → <b>web search / research mode</b></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Top Traps</h2>
+      <div class="warn">
+        Confidence ≠ accuracy · self-rated Claude confidence ≠ validation · "best model for everything" is wrong · unredacted sensitive data upload is wrong · code/API answer choices are the wrong exam · unsupervised high-stakes automation removes accountability
+      </div>
+      <div class="tip">When two options both sound right, pick the one that keeps a human verifying/accountable, not the one that trusts Claude's tone.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · Claude Certified Associate – Foundations (CCAO-F) · pairs with the full study guide · verify exam details against Anthropic's current official Exam Guide before booking · not affiliated with or endorsed by Anthropic.</div>
+</div>
+</body>
+</html>

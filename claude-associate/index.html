@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Associate – Foundations (CCAO-F) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-anthropic">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">Anthropic · CCAO-F</span>
+      <h1>Claude Certified Associate</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What & Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 7 Domains</a>
+      <a href="#ov-skills">Core Skill Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details</a>
+      <a href="#t-llm">2 · What Claude Actually Is</a>
+      <a href="#llm-what" class="lvl2">2.1 What an LLM Is (and Isn't)</a>
+      <a href="#llm-tokens" class="lvl2">2.2 Tokens &amp; the Context Window</a>
+      <a href="#llm-models" class="lvl2">2.3 The Model Lineup</a>
+
+      <a href="#t-prompt">3 · Prompting (Domain 1)</a>
+      <a href="#p-moves" class="lvl2">3.1 The Seven Prompting Moves</a>
+      <a href="#p-decompose" class="lvl2">3.2 Task Decomposition</a>
+      <a href="#p-iterate" class="lvl2">3.3 Iterating on a Prompt</a>
+      <a href="#p-types" class="lvl2">3.4 Matching Strategy to Task Type</a>
+      <a href="#p-fail" class="lvl2">3.5 Common Prompt Failures</a>
+
+      <a href="#t-eval">4 · Output Evaluation &amp; Validation (Domain 2)</a>
+      <a href="#e-hallucinate" class="lvl2">4.1 Spotting Hallucinations</a>
+      <a href="#e-verify" class="lvl2">4.2 Fact-Checking &amp; When to Escalate to a Human</a>
+      <a href="#e-format" class="lvl2">4.3 Editing, Refining &amp; Choosing an Output Format</a>
+      <a href="#e-rubric" class="lvl2">4.4 Output Evaluation Rubric</a>
+
+      <a href="#t-product">5 · Product &amp; Model Selection (Domain 3)</a>
+      <a href="#pr-surface" class="lvl2">5.1 Chat, Projects, Artifacts, Research</a>
+      <a href="#pr-model" class="lvl2">5.2 Choosing a Model</a>
+      <a href="#pr-context" class="lvl2">5.3 Managing Context &amp; Memory</a>
+
+      <a href="#t-workflow">6 · Workflow Integration &amp; Solution Design (Domain 4)</a>
+      <a href="#wf-analyze" class="lvl2">6.1 Analyzing a Use Case</a>
+      <a href="#wf-recipes" class="lvl2">6.2 Workflow Recipes</a>
+      <a href="#wf-stakeholders" class="lvl2">6.3 Communicating Value &amp; Limits</a>
+      <a href="#wf-escalate" class="lvl2">6.4 Escalation Signals</a>
+
+      <a href="#t-config">7 · Configuration &amp; Knowledge Management (Domain 5)</a>
+      <a href="#cfg-projects" class="lvl2">7.1 Configuring a Project</a>
+      <a href="#cfg-connectors" class="lvl2">7.2 Uploaded Knowledge &amp; Connectors</a>
+      <a href="#cfg-maintain" class="lvl2">7.3 Maintaining Instructions Over Time</a>
+
+      <a href="#t-governance">8 · Responsible &amp; Safe Use (Domain 6)</a>
+      <a href="#g-policy" class="lvl2">8.1 The Usage Policy in Practice</a>
+      <a href="#g-data" class="lvl2">8.2 What Never to Paste In</a>
+      <a href="#g-bias" class="lvl2">8.3 Bias, Transparency &amp; Ethics</a>
+
+      <a href="#t-team">9 · Working with Claude in a Team</a>
+      <a href="#team-projects" class="lvl2">9.1 Shared Projects</a>
+      <a href="#team-admin" class="lvl2">9.2 Admin &amp; Team Concepts</a>
+      <a href="#team-adoption" class="lvl2">9.3 Getting Adoption Without Chaos</a>
+
+      <a href="#t-troubleshoot">10 · Troubleshooting &amp; Optimization (Domain 7)</a>
+
+      <a href="#t-decision">11 · Decision Guides</a>
+      <a href="#t-materials">12 · Study Materials</a>
+      <a href="#t-plan">13 · Study Plan</a>
+      <a href="#t-tips">14 · Exam-Day Tips &amp; Traps</a>
+      <a href="#t-glossary">15 · Glossary</a>
+      <a href="#t-questions">16 · Worked Example Questions</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>Claude Certified Associate – Foundations</h1>
+      <p><b>Exam code CCAO-F.</b> This single page holds two things: a fast <b>high-level overview</b> to orient you, and a <b>thorough study guide</b> covering every exam domain, worked examples, decision tables, and study materials. This exam is written for <b>business and productivity users</b> — no coding, no API calls, no SDKs. If you have never written a line of code, you are exactly who this certification is for. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>60</b> questions</span>
+      <span class="pill"><b>120</b> minutes</span>
+      <span class="pill"><b>720</b>/1000 to pass</span>
+      <span class="pill"><b>$99</b> USD</span>
+      <span class="pill">Valid <b>12 months</b></span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>Claude Certified Associate – Foundations</b> credential validates that you can apply Claude to real business and productivity tasks with minimal guidance: using built-in platform features to streamline work, spotting where Claude could improve a process, weighing quality against speed and cost, and knowing when a task is too technical for you and belongs with a Claude Architect or Claude Developer instead. It is Anthropic's own foundational, non-engineering certification, sitting at the base of the Claude Certification Program alongside the Developer and Architect tracks.</p>
+      <p>You are <b>not</b> expected to write code, call an API, or configure an SDK. You <b>are</b> expected to write a clear prompt, judge whether the answer is trustworthy, pick the right Claude surface and model for a job, set up a shared Project sensibly, and recognize a data-handling or governance problem before it happens.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> Anthropic aims this exam at operations, marketing, project management, education, communications, and general knowledge-work roles that use Claude daily and build Claude Projects, not at software developers building against the API. Full detail in <a class="jump" href="#t-exam">§1 Exam Details</a>.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Exam code</td><td>CCAO-F</td></tr>
+        <tr><td>Questions</td><td>60, standalone items (no multi-question scenarios)</td></tr>
+        <tr><td>Question types</td><td>Multiple choice &amp; multiple response — each item states how many responses to select</td></tr>
+        <tr><td>Time</td><td>120 minutes</td></tr>
+        <tr><td>Passing score</td><td>720 out of 100–1000 (scaled, criterion-referenced)</td></tr>
+        <tr><td>Cost</td><td>99 USD</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE — online proctored or a Pearson test center, closed book</td></tr>
+        <tr><td>Validity</td><td>12 months, free on-time renewal assessment</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 7 Domains</h2>
+      <p>Anthropic's own Exam Guide PDF publishes seven weighted content domains. Output Evaluation is the single biggest chunk — this is fundamentally a "can you judge Claude's work" exam, not a "can you write a clever prompt" exam.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">14%</div><div class="nm">1 — Prompting &amp; Task Execution</div></div>
+        <div class="db"><div class="pct">21%</div><div class="nm">2 — Output Evaluation &amp; Validation</div></div>
+        <div class="db"><div class="pct">12%</div><div class="nm">3 — Product &amp; Model Selection</div></div>
+        <div class="db"><div class="pct">16%</div><div class="nm">4 — Workflow Integration &amp; Solution Design</div></div>
+        <div class="db"><div class="pct">12%</div><div class="nm">5 — Configuration &amp; Knowledge Management</div></div>
+        <div class="db"><div class="pct">15%</div><div class="nm">6 — Governance, Risk &amp; Responsible Use</div></div>
+        <div class="db"><div class="pct">10%</div><div class="nm">7 — Troubleshooting &amp; Optimization</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>What it tests</th><th>Deep dive</th></tr>
+        <tr><td><b>1 · Prompting</b> <span class="tag d1">14%</span></td><td>Writing effective prompts, decomposing complex requests, iterating, adapting strategy to task type.</td><td><a class="jump" href="#t-prompt">→ §3</a></td></tr>
+        <tr><td><b>2 · Output Evaluation</b> <span class="tag d2">21%</span></td><td>Judging accuracy, catching hallucinations and bias, fact-checking, knowing when a human must review, choosing an output format.</td><td><a class="jump" href="#t-eval">→ §4</a></td></tr>
+        <tr><td><b>3 · Product &amp; Model Selection</b> <span class="tag d3">12%</span></td><td>Picking the right Claude feature and model for the job, managing context and memory.</td><td><a class="jump" href="#t-product">→ §5</a></td></tr>
+        <tr><td><b>4 · Workflow Integration</b> <span class="tag d4">16%</span></td><td>Using Claude for requirements analysis, research, process redesign, and explaining Claude's value and limits to others.</td><td><a class="jump" href="#t-workflow">→ §6</a></td></tr>
+        <tr><td><b>5 · Configuration</b> <span class="tag d5">12%</span></td><td>Setting up Projects with instructions and knowledge sources, connectors, keeping configuration current.</td><td><a class="jump" href="#t-config">→ §7</a></td></tr>
+        <tr><td><b>6 · Governance &amp; Responsible Use</b> <span class="tag d1">15%</span></td><td>Appropriate use cases, data sensitivity and privacy, organizational policy, ethics.</td><td><a class="jump" href="#t-governance">→ §8</a></td></tr>
+        <tr><td><b>7 · Troubleshooting</b> <span class="tag d2">10%</span></td><td>Diagnosing a weak prompt or poor output, adjusting approach, optimizing a workflow.</td><td><a class="jump" href="#t-troubleshoot">→ §10</a></td></tr>
+      </table>
+    </section>
+
+    <section id="ov-skills">
+      <h2>Core Skill Snapshot</h2>
+      <p>If you master this shortlist, you cover the majority of questions. Each links to its detailed treatment.</p>
+      <div class="grid">
+        <div class="card"><h4>Prompting</h4>Clear instructions, examples, role framing, step-by-step structure, iteration. <a class="jump" href="#p-moves">→ details</a></div>
+        <div class="card"><h4>Judging output</h4>Hallucination spotting, fact-checking, knowing when to escalate to a human. <a class="jump" href="#e-hallucinate">→ details</a></div>
+        <div class="card"><h4>Claude surfaces</h4>Chat, Projects, Artifacts, research mode, and matching Haiku/Sonnet/Opus to the task. <a class="jump" href="#pr-surface">→ details</a></div>
+        <div class="card"><h4>Configuration</h4>Project instructions, uploaded knowledge, connectors, keeping it current. <a class="jump" href="#cfg-projects">→ details</a></div>
+        <div class="card"><h4>Responsible use</h4>What never to paste in, organizational policy, bias awareness. <a class="jump" href="#g-data">→ details</a></div>
+        <div class="card"><h4>Team adoption</h4>Shared Projects, consistent prompts, admin basics. <a class="jump" href="#team-projects">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-decision">→ Full "which one" decision tables (§11)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials</h2>
+      <p>This is a brand-new certification (the exam guide is dated July 2026), so the practice-question market is thin and full of low-quality guesswork. The only material worth trusting fully is Anthropic's own.</p>
+      <div class="consensus"><b>The honest stack:</b> read the <b>official Exam Guide PDF</b> in full → work through Anthropic's own <b>help center and documentation</b> for Projects, Artifacts, Memory, and Skills → use Claude on <b>real work daily</b> for two weeks and keep a short prompt journal. Treat any third-party "exam dump" or "guaranteed pass" practice set for this specific exam with real skepticism until it has a track record.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources (§12)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>Built on learning science — <b>active recall + spaced repetition</b> — but the real engine here is daily hands-on use. You cannot cram judgment about AI output quality; you build it by using Claude on real tasks and checking your own work.</p>
+      <ol>
+        <li><b>Days 1–3:</b> Read the exam guide's blueprint, skim Anthropic's help center for Projects/Artifacts/Memory/Skills, and start a daily prompt journal.</li>
+        <li><b>Days 4–9:</b> Use Claude on real work every day. After each session, write down one prompt that worked and one that didn't, and redo the weak one.</li>
+        <li><b>Days 10–12:</b> Study Domains 2 and 6 hard (Output Evaluation and Governance are the two most conceptually dense, together over a third of the exam). Teach the shared-responsibility-style "what Claude can and can't do" idea out loud.</li>
+        <li><b>Days 13–14:</b> Work every worked example in this guide, review the Cram Jam, sleep well — don't cram new material.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed retention-based plan (§13)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§14)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details</h2>
+      <div class="callout note"><span class="lbl">Confirmed vs. reported</span> Anthropic's public certification page confirms the <b>$99 price</b> and that candidates must review the <b>Exam Guide, Certification Terms and Conditions, and Certification Exam Policy</b> before the exam session. This guide was written after directly retrieving Anthropic's official <b>CCAO-F Exam Guide PDF (version 1.0, effective July 2026)</b> from the Anthropic Partner Academy, so the facts below — question count, timing, domain weights, scoring, delivery, and policies — come from that primary document, not third-party guesswork. Even so, the guide itself states it "is subject to change without notice," so <b>re-check the current PDF on anthropic-partners.skilljar.com before you book.</b></div>
+      <p>The certification validates that a candidate can apply Claude to complete business and productivity tasks with minimal guidance: using built-in features and tools to streamline workflows, identifying opportunities to improve a process with Claude, selecting an approach that balances quality, efficiency, and cost, and recognizing limitations that should be escalated to a Claude Architect or Claude Developer.</p>
+      <h3>Who it's for</h3>
+      <p>Professionals who use Claude as a productivity tool and build Claude Projects, across operations, marketing, project management, education, communications, and general knowledge work — both internal staff and external consultants. The guide is explicit that this is <b>not</b> for software developers who build against APIs or design agentic systems, and candidates are not expected to design enterprise-scale AI architectures; that scope belongs to the Architect and Developer credentials. There are <b>no mandatory prerequisites</b>, and no software-development or API experience is needed — the credential is awarded on exam performance alone.</p>
+      <h3>Scoring mechanics</h3>
+      <ul>
+        <li><b>60 items, standalone.</b> Each is a self-contained multiple-choice or multiple-response question — there are no shared-scenario item sets. Multiple-response items tell you how many answers to select.</li>
+        <li><b>Scaled score 100–1000, pass at 720.</b> It is <b>criterion-referenced</b>: you are measured against a fixed performance standard set by a formal standard-setting study, not ranked against other candidates.</li>
+        <li>Your score report shows pass/fail plus <b>percent-correct by domain</b> — useful for retake prep, but domain scores do not themselves determine pass/fail; only the total scaled score does.</li>
+      </ul>
+      <h3>Logistics</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>Price</td><td>99 USD (partner-tier discounts may apply at checkout).</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE, online proctored or at a Pearson VUE test center. <b>Closed book</b>: no Claude, no documentation, no browser tabs, no external tools, no notes, phones, or secondary monitors.</td></tr>
+        <tr><td>Registration</td><td>Through the Anthropic Partner Academy; you create a Pearson VUE account to schedule. You can cancel or reschedule up to 24 hours ahead without penalty.</td></tr>
+        <tr><td>Retakes</td><td>Waiting periods of 14 / 30 / 90 days after the 1st / 2nd / 3rd failed attempt; up to 4 attempts per exam within a rolling 12 months. Full fee applies each attempt.</td></tr>
+        <tr><td>Validity &amp; renewal</td><td>12 months from the award date. Renew on time with a <b>free, non-proctored</b> assessment; a lapsed credential requires retaking the full paid exam.</td></tr>
+        <tr><td>Before you sit</td><td>You must accept a confidentiality/non-disclosure agreement before the exam starts, and you must review the Exam Guide, Certification Terms and Conditions, and Certification Exam Policy beforehand.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Closed-book, no exceptions</span> This is a proctored exam like any other professional certification. You cannot have Claude open, cannot browse documentation, and cannot use a second monitor or phone. Prohibited items include phones, smart watches, headphones, and any recording device. Treat it exactly like an in-person exam even if you sit it from home.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 WHAT CLAUDE IS ---------- -->
+    <section id="t-llm">
+      <h2>2 · What Claude Actually Is</h2>
+      <p>A surprising number of exam-worthy mistakes come from a fuzzy mental model of what a large language model actually does. Get this part solid first — it underlies almost every other domain.</p>
+
+      <h3 id="llm-what">2.1 · What an LLM Is (and Isn't)</h3>
+      <p>Claude is a <b>large language model (LLM)</b>: a system trained on enormous amounts of text to predict, one piece at a time, what text should come next given everything before it. From that simple mechanism, useful behavior emerges — Claude can summarize, draft, explain, translate, brainstorm, and reason through multi-step problems in plain language.</p>
+      <ul>
+        <li><b>Claude is not a search engine.</b> Left to its training data alone, it does not "look things up" — it generates plausible, fluent text. This is why it can state a false fact with complete confidence: fluency and accuracy are not the same thing.</li>
+        <li><b>Claude is not a database.</b> It does not query a system of record for exact figures, and it does not know today's date, your company's internal numbers, or anything after its training cutoff unless you provide it or it uses a connected tool like web search.</li>
+        <li><b>Claude does not "remember" by default</b> the way a person does — see <a class="jump" href="#pr-context">§5.3</a> for what Memory and context actually do.</li>
+        <li><b>Claude is a tool you direct</b>, not an autonomous coworker with judgment equal to a human's. It has no stake in the outcome, no accountability, and no ability to independently verify a claim against reality unless you give it a way to check.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">The one-sentence version</span> Claude is extremely good at manipulating and generating language and reasoning through structured problems, and it is not a reliable, verified source of fact on its own — that gap is exactly what Domain 2 (Output Evaluation) is built around.</div>
+
+      <h3 id="llm-tokens">2.2 · Tokens &amp; the Context Window</h3>
+      <p>Claude reads and writes in <b>tokens</b>, roughly chunks of a word (a short word is often one token; a long or unusual word may be several). You don't need to count tokens by hand, but two consequences matter for daily use:</p>
+      <ul>
+        <li><b>The context window</b> is the total amount of text — your prompt, any uploaded files, the conversation history, and Claude's reply — that fits into one exchange. It is large, but it is <b>finite</b>. A very long conversation or a huge pasted document can fill it.</li>
+        <li><b>When context fills up or a conversation gets too long and wandering</b>, quality degrades: Claude may lose track of an instruction from early in the chat, or conflate details. The fix is not "add more instructions" — it's to <b>start a fresh conversation</b>, summarize what matters so far, or move stable, reusable context into a Project (see <a class="jump" href="#cfg-projects">§7.1</a>) instead of re-pasting it every time.</li>
+        <li>Uploaded files count against the same context budget. A very large file or a large number of files may need to be trimmed, summarized, or split into a follow-up question rather than one giant ask.</li>
+      </ul>
+      <div class="callout tip"><span class="lbl">Practical habit</span> If a long-running chat starts giving inconsistent or repetitive answers, that's a signal to summarize progress, start a new conversation with that summary, and drop stale context — not to keep piling on more instructions.</div>
+
+      <h3 id="llm-models">2.3 · The Model Lineup</h3>
+      <p>Anthropic offers Claude in a small family of models, generally described along a speed/cost vs. depth-of-reasoning spectrum. Exact model names, versions, and specific limits change over time — <b>check Anthropic's current documentation for what's live today</b> — but the three-tier shape is stable and is explicitly named in the exam blueprint:</p>
+      <table>
+        <tr><th>Tier</th><th>Best for</th></tr>
+        <tr><td><b>Haiku</b> (fastest, cheapest)</td><td>High-volume, low-complexity tasks: quick replies, simple classification or extraction, short drafts where speed matters more than depth.</td></tr>
+        <tr><td><b>Sonnet</b> (balanced)</td><td>The everyday default for most business writing, analysis, and drafting — a strong balance of quality, speed, and cost for typical knowledge work.</td></tr>
+        <tr><td><b>Opus</b> (most capable)</td><td>Complex reasoning, high-stakes analysis, long or nuanced documents, and tasks where getting it right matters more than getting it fast or cheap.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Common trap</span> "Always use the most capable model for everything" is a wrong answer pattern on this exam. Matching model to task — cheap and fast for simple, high-volume work; capable for complex reasoning — is a named exam objective, not just a nice-to-have.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 3 PROMPTING ---------- -->
+    <section id="t-prompt">
+      <h2>3 · Prompting &amp; Task Execution <span class="tag d1">Domain 1 · 14%</span></h2>
+      <p>Objectives: create effective prompts for business and technical tasks, apply task decomposition, iterate to improve output, and adapt strategy to task type.</p>
+
+      <h3 id="p-moves">3.1 · The Seven Prompting Moves</h3>
+      <p>These are drawn from Anthropic's own published prompt-engineering guidance, translated for a non-technical audience. None of them require special syntax — they are ways of thinking about what you ask for.</p>
+      <ol>
+        <li><b>Be clear and direct.</b> State the task, the audience, the format, and the length up front, the way you'd brief a new hire who can't read your mind. Vague asks get vague answers.</li>
+        <li><b>Give it a role.</b> "You are an experienced grant writer reviewing this proposal for clarity" focuses tone and priorities far better than no framing at all.</li>
+        <li><b>Show examples.</b> One or two examples of the input/output pattern you want ("here's a sample of the tone we use") teach a format faster than a paragraph of description.</li>
+        <li><b>Let it think in steps.</b> For anything with real reasoning (comparing options, working through a policy question), ask Claude to reason through the problem before giving a final answer — this improves quality on non-trivial tasks.</li>
+        <li><b>Structure a long or complex prompt.</b> When a request has several distinct parts (background, constraints, the actual ask), separate them clearly — headings or numbered sections — so nothing gets missed or blended together.</li>
+        <li><b>Give it the material, not just the question.</b> Paste in the actual document, data, or draft rather than describing it from memory; Claude works from what's in front of it, not what you assume it already knows.</li>
+        <li><b>Tell it what "done" looks like.</b> Specify the acceptance bar: "flag anything you're not confident about," "keep it under 200 words," "match this style guide" — this is what turns a first draft into a usable one.</li>
+      </ol>
+      <table>
+        <tr><th>Move</th><th>When it helps most</th><th>One-line example</th></tr>
+        <tr><td>Give context</td><td>Claude doesn't know your team, product, or situation</td><td>"We're a 12-person nonprofit; this goes to first-time donors."</td></tr>
+        <tr><td>Be specific</td><td>The task has more than one reasonable interpretation</td><td>"Trim to 150 words, keep the second paragraph's numbers."</td></tr>
+        <tr><td>Give examples</td><td>You want a particular tone or format matched exactly</td><td>"Match this style: [paste one sample sentence]."</td></tr>
+        <tr><td>Assign a role</td><td>You want a specific lens or priority applied</td><td>"You're reviewing this as a skeptical procurement officer."</td></tr>
+        <tr><td>Ask for a format</td><td>The output feeds a next step (comparison, import, forwarding)</td><td>"Return this as a table with columns Name, Date, Amount."</td></tr>
+        <tr><td>Set constraints</td><td>There's a real limit — length, audience, what to avoid</td><td>"Under 200 words, no jargon, don't mention pricing."</td></tr>
+        <tr><td>Decompose</td><td>The ask has several distinct deliverables</td><td>"First just outline it. I'll approve before you draft it in full."</td></tr>
+        <tr><td>Iterate</td><td>The first draft is close but not right</td><td>"Keep the structure, but make the tone warmer."</td></tr>
+      </table>
+
+      <h3 id="p-decompose">3.2 · Task Decomposition</h3>
+      <p>A single sprawling request ("reorganize our onboarding process and also draft the new email templates and also summarize stakeholder feedback") reliably produces a worse result than the same work broken into steps. <b>Task decomposition</b> means splitting a complex ask into smaller, ordered pieces, often across separate turns in the same conversation:</p>
+      <div class="grid">
+        <div class="card"><h4>Before</h4>"Fix our customer onboarding process." (Too broad — Claude has to guess what "fix" means and for whom.)</div>
+        <div class="card"><h4>After</h4>Turn 1: "List the current onboarding steps from this document and flag where users seem to drop off." Turn 2: "For the two worst drop-off points, propose two alternatives each." Turn 3: "Draft the email copy for the option we picked."</div>
+      </div>
+      <p>Decomposition also makes output easier to evaluate — you can check each small step before building on it, instead of discovering a flawed assumption buried inside a huge final answer.</p>
+
+      <h3 id="p-iterate">3.3 · Iterating on a Prompt</h3>
+      <p>The first draft of a prompt is rarely the best one. Treat it like editing: read the actual output, name specifically what's wrong ("too formal," "missed the Q3 numbers," "assumed the wrong audience"), and revise the prompt rather than manually rewriting the output every time.</p>
+      <div class="grid">
+        <div class="card"><h4>Before</h4>"Summarize this report." → gets a generic, oddly-focused summary.</div>
+        <div class="card"><h4>After</h4>"Summarize this report in 5 bullet points for a VP audience who cares about budget impact and timeline risk, not methodology." → gets a summary that's actually usable.</div>
+      </div>
+      <div class="callout tip"><span class="lbl">Keep a prompt journal</span> Save prompts that worked well and the ones that needed three tries to get right, with a note on what changed. This is the single highest-leverage exam-prep habit for Domains 1, 2, and 7 — you're building the exact judgment the exam tests.</div>
+
+      <h3 id="p-types">3.4 · Matching Strategy to Task Type</h3>
+      <table>
+        <tr><th>Task type</th><th>What changes about the prompt</th></tr>
+        <tr><td><b>Analysis</b></td><td>Give the source material directly, state the specific question, ask for reasoning steps before the conclusion.</td></tr>
+        <tr><td><b>Research</b></td><td>Be explicit about scope and recency needs; if current information matters, use a Claude surface with web search rather than relying on training knowledge alone (see <a class="jump" href="#pr-surface">§5.1</a>).</td></tr>
+        <tr><td><b>Drafting</b></td><td>Provide examples of tone/format, specify audience and length, ask for a first pass rather than a "final" version.</td></tr>
+        <tr><td><b>Brainstorming</b></td><td>Ask for a wide, unfiltered set of options first, then a separate follow-up to narrow or rank them — mixing generation and judgment in one prompt narrows the ideas too early.</td></tr>
+      </table>
+      <p>A more granular breakdown, by the nine task types the exam blueprint touches on most:</p>
+      <table>
+        <tr><th>Task type</th><th>What to give Claude</th><th>What to ask for</th><th>How to check it</th></tr>
+        <tr><td>Summarize</td><td>The full source document</td><td>Length, audience, and what to prioritize</td><td>Spot-check 2-3 claims against the source</td></tr>
+        <tr><td>Extract</td><td>The source and the exact fields you need</td><td>A table or list with consistent fields</td><td>Confirm every row against the source, not just a sample</td></tr>
+        <tr><td>Draft</td><td>Goal, audience, tone or a sample</td><td>A first pass, not a final version</td><td>Read for factual claims and tone fit, then iterate</td></tr>
+        <tr><td>Rewrite</td><td>The original text and what should change</td><td>What to preserve (facts, structure) vs. what to change (tone, length)</td><td>Diff the meaning against the original, not just the wording</td></tr>
+        <tr><td>Analyze</td><td>The data or documents and the specific question</td><td>Reasoning steps before the conclusion</td><td>Sanity-check the reasoning, not just the final number</td></tr>
+        <tr><td>Compare</td><td>Both items and the criteria that matter to you</td><td>A structured table, not a paragraph</td><td>Verify each criterion independently rather than trusting the summary row</td></tr>
+        <tr><td>Brainstorm</td><td>The constraint and the goal, minimal filtering</td><td>A wide list first, ranking as a separate step</td><td>Check that ideas are actually distinct, not restatements</td></tr>
+        <tr><td>Translate</td><td>The text and the target audience/register</td><td>A draft translation, flagged for idioms or ambiguity</td><td>Have a fluent human reviewer check anything customer-facing or legal</td></tr>
+        <tr><td>Classify</td><td>The item and the exact categories allowed</td><td>One category per item, with a stated reason</td><td>Review borderline cases by hand; don't assume 100% consistency</td></tr>
+      </table>
+
+      <h3 id="p-fail">3.5 · Common Prompt Failures</h3>
+      <p>Most weak prompts fail in one of a handful of predictable ways. Recognizing the pattern in the <i>output</i> tells you which part of the prompt to fix.</p>
+      <table>
+        <tr><th>Failure</th><th>Symptom in the output</th><th>The fix</th></tr>
+        <tr><td>Vague ask</td><td>Generic, unfocused, technically responsive but not useful</td><td>Add audience, purpose, and what "good" looks like</td></tr>
+        <tr><td>Missing context</td><td>Reasonable-sounding but wrong for your actual situation</td><td>Paste the real document, data, or background instead of describing it</td></tr>
+        <tr><td>Too many asks at once</td><td>Shallow on every part, misses at least one entirely</td><td>Decompose into ordered steps (§3.2)</td></tr>
+        <tr><td>Wrong format requested</td><td>Correct content, unusable shape (prose when you needed a table)</td><td>Name the exact structure you need up front</td></tr>
+        <tr><td>Leading question</td><td>Output agrees with the framing rather than giving an independent read</td><td>Ask neutrally first ("what are the risks here?"), not "don't you think this is a bad idea?"</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Leading questions</span> Framing a question to imply the answer you want ("this vendor seems overpriced, right?") tends to get you agreement, not analysis. For anything you actually need judged fairly, ask neutrally and let Claude reason to its own conclusion before you share your own view.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 4 OUTPUT EVALUATION ---------- -->
+    <section id="t-eval">
+      <h2>4 · Output Evaluation &amp; Validation <span class="tag d2">Domain 2 · 21%</span></h2>
+      <p>The largest domain on the exam. Objectives: evaluate outputs for accuracy and completeness, identify hallucinations/inconsistencies/bias, apply fact-checking, determine when human review is required, and edit/organize output into the right format.</p>
+
+      <h3 id="e-hallucinate">4.1 · Spotting Hallucinations</h3>
+      <p>A <b>hallucination</b> is fluent, confident, wrong output — a fabricated citation, a plausible-sounding statistic that doesn't exist, a policy detail invented to fill a gap. Confidence in Claude's tone is <b>not evidence of accuracy</b>; a hallucinated fact and a correct one can read identically.</p>
+      <ul>
+        <li><b>Highest-risk spots:</b> specific numbers, dates, named sources, legal or regulatory citations, quotes attributed to a real person or document, and anything about very recent events.</li>
+        <li><b>Checklist:</b> does the claim cite something checkable? Can you find that source independently? Does the number match a document you already have? Would this claim be embarrassing or costly if wrong — and if so, is it verified yet?</li>
+        <li><b>Asking Claude to self-rate its confidence and trusting a high score is not a validation technique</b> — self-reported confidence is not a reliable accuracy signal. Verify against an authoritative source instead.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Exam pattern</span> A scenario gives you a confident-sounding output with a specific citation or figure and asks what to do next. The correct answer is almost always "verify it against the original source before using it," never "send it because it sounded confident" or "ask Claude to rate its own confidence."</div>
+
+      <p>Hallucinations aren't all the same shape. Recognizing which kind you're looking at speeds up the check:</p>
+      <table>
+        <tr><th>Type</th><th>What it looks like</th><th>Why it happens</th><th>How to catch it</th></tr>
+        <tr><td>Invented facts</td><td>A specific detail — a policy clause, a product feature — that sounds plausible but doesn't exist</td><td>The model fills a gap in its knowledge with the most statistically likely-sounding text</td><td>Ask "where does this come from" and check the source directly</td></tr>
+        <tr><td>Invented citations</td><td>A named source, article, or case that doesn't exist or doesn't say what's claimed</td><td>Citations are a common, high-confidence surface for fabrication when the real source wasn't provided</td><td>Look up the citation independently before using it</td></tr>
+        <tr><td>Wrong numbers</td><td>A statistic, total, or date that's close to right but off, or entirely fabricated</td><td>Language models predict plausible text, not arithmetic or lookups, unless given the actual data</td><td>Recompute or cross-check against the source document</td></tr>
+        <tr><td>Confident vagueness</td><td>An answer that sounds complete but is actually generic filler dressed in specific-sounding language</td><td>Fluent phrasing can mask a lack of real substance</td><td>Ask "what specifically supports this" and see if a real answer follows</td></tr>
+        <tr><td>Outdated information</td><td>A correct-as-of-training-cutoff fact presented as current</td><td>Claude's training knowledge has a cutoff and no built-in sense of "today" unless told</td><td>For anything time-sensitive, use a surface with web search or supply current data (§5.1)</td></tr>
+        <tr><td>Misread source document</td><td>A summary or extraction that quietly contradicts or misstates the document you provided</td><td>Long or dense documents increase the chance a detail gets blended, dropped, or misattributed</td><td>Spot-check the summary's specific claims against the original, not just its overall shape</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Misread-source risk</span> Even when Claude is given the correct document, it can still misstate what's in it — this is different from inventing a fact from nothing, and it's easy to miss because the summary "sounds" like it came from your document. Treat a summary of your own material with the same spot-checking discipline as a claim from memory.</div>
+
+      <h3 id="e-verify">4.2 · Fact-Checking &amp; When to Escalate to a Human</h3>
+      <p>Not every output needs the same level of scrutiny — match the check to the stakes:</p>
+      <table>
+        <tr><th>Stakes</th><th>Appropriate check</th></tr>
+        <tr><td>Low (internal brainstorm, first draft)</td><td>Skim for obvious errors; refine as you go.</td></tr>
+        <tr><td>Medium (external-facing draft, internal report)</td><td>Check factual claims against your own source documents; have a colleague skim before sending.</td></tr>
+        <tr><td>High (legal, financial, medical, regulatory, anything going to a customer or regulator)</td><td>Verify every specific claim against an authoritative source, and route through the human expert or process your organization already requires for that category — Claude output does not change that requirement.</td></tr>
+      </table>
+      <p>Framed the other way — by the actual document you're producing, and who has to stand behind it:</p>
+      <table>
+        <tr><th>Stakes</th><th>Verification required</th><th>Who signs off</th></tr>
+        <tr><td>Throwaway draft (personal notes, a first pass you'll rework)</td><td>None beyond a quick sanity read</td><td>You, informally</td></tr>
+        <tr><td>Internal document (team memo, internal report)</td><td>Check factual claims that matter to the decision being made</td><td>You, or a colleague on a quick skim</td></tr>
+        <tr><td>Customer-facing (email, proposal, public post)</td><td>Verify every specific claim, name, and figure against a source</td><td>You plus a reviewer before it goes out</td></tr>
+        <tr><td>Regulated or legal (compliance language, contracts, medical or financial advice)</td><td>Full verification against authoritative sources, no exceptions</td><td>The qualified human expert or process your organization already requires — unchanged by Claude being involved</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Effort should scale with stakes, not with how impressive the draft looks</span> A polished, well-formatted draft is not lower-risk than a rough one — formatting quality and factual accuracy are unrelated. Judge the required verification effort by what the output is for, not by how finished it looks.</div>
+      <p><b>Escalating to a human</b> (or to a Claude Architect/Developer for a technical build) is a core, tested skill, not an admission of failure. Signals it's time to escalate: the task requires professional judgment you're not qualified to give (legal, medical, financial advice), the stakes of being wrong are high and unverifiable, or the task has moved from "using Claude" to "building a technical integration."</p>
+
+      <h3 id="e-format">4.3 · Editing, Refining &amp; Choosing an Output Format</h3>
+      <p>Part of evaluation is deciding <i>how</i> the output should be packaged, not just whether its content is right:</p>
+      <ul>
+        <li><b>Inline chat text</b> — fine for a quick answer, a short explanation, or something you'll copy a sentence or two from.</li>
+        <li><b>An Artifact</b> — better for anything you'll keep editing, share as a standalone document, or that benefits from a dedicated view (a long document, a table, a simple mockup). See <a class="jump" href="#pr-surface">§5.1</a>.</li>
+        <li><b>Structured data</b> (a table, a list with consistent fields) — better than prose when the next step is comparison, sorting, or feeding it into another tool.</li>
+      </ul>
+      <p>Editing and adapting output for its actual audience — trimming jargon for an executive summary, adding detail for a technical reviewer — is itself a tested skill, not a "nice to have" after the fact.</p>
+
+      <h3 id="e-rubric">4.4 · Output Evaluation Rubric</h3>
+      <p>This is the highest-weighted domain on the exam — a working checklist matters more here than anywhere else in the guide. Run any consequential output past these six dimensions before it goes anywhere:</p>
+      <table>
+        <tr><th>Dimension</th><th>What to check</th><th>How to check it quickly</th><th>What a failure looks like</th></tr>
+        <tr><td>Accuracy</td><td>Are the facts, numbers, and claims actually true</td><td>Spot-check specific claims against a source you trust</td><td>A confident, specific-sounding statement that turns out to be fabricated or wrong</td></tr>
+        <tr><td>Completeness</td><td>Does it answer the whole question, not just part of it</td><td>Reread the original ask and check each part was addressed</td><td>A polished answer to only one of three things you asked</td></tr>
+        <tr><td>Relevance</td><td>Is it actually useful for what you asked, not just technically responsive</td><td>Ask "would this help the actual audience make a decision"</td><td>Generic content that could apply to almost any similar request</td></tr>
+        <tr><td>Tone</td><td>Does it match the audience and occasion</td><td>Read it as the recipient would</td><td>Overly casual for an executive, or stiff and jargon-heavy for a general reader</td></tr>
+        <tr><td>Format</td><td>Is it structured the way the next step needs</td><td>Check if you can use it as-is or have to reformat it first</td><td>A wall of prose when the next step needed a table or list</td></tr>
+        <tr><td>Sourcing</td><td>Can every specific claim be traced back to something checkable</td><td>Ask "where did this come from" for any number, quote, or citation</td><td>A statistic or quote with no traceable origin</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Exam pattern</span> A question describes output that is well-written, well-organized, and confidently delivered, then asks whether it's ready to send. Good writing quality is not one of the six dimensions above — the correct answer checks accuracy and sourcing regardless of how polished the prose reads.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 5 PRODUCT & MODEL SELECTION ---------- -->
+    <section id="t-product">
+      <h2>5 · Product &amp; Model Selection <span class="tag d3">Domain 3 · 12%</span></h2>
+      <p>Objectives: select the right Claude product feature, differentiate model types, align model choice with task requirements, and manage context/memory considerations.</p>
+
+      <h3 id="pr-surface">5.1 · Chat, Projects, Artifacts, Research</h3>
+      <table>
+        <tr><th>Surface</th><th>What it's for</th></tr>
+        <tr><td><b>A one-off chat</b></td><td>A single question or task with no need to reuse context later — quick, disposable, no setup.</td></tr>
+        <tr><td><b>A Project</b></td><td>Recurring work that shares context: instructions, reference documents, and a consistent voice across many conversations. See <a class="jump" href="#cfg-projects">§7.1</a>.</td></tr>
+        <tr><td><b>An Artifact</b></td><td>A standalone piece of output you'll keep, edit, or share separately from the chat — a document, a table, a simple interactive view — rather than scrolling back through conversation text to find it.</td></tr>
+        <tr><td><b>Research / web search</b></td><td>Tasks that need current information beyond Claude's training knowledge — recent events, current prices, today's status of something. Turn it off when currency doesn't matter and speed or a controlled, closed set of sources does.</td></tr>
+      </table>
+
+      <p>The full surface map, including the pieces covered in more depth elsewhere in this guide:</p>
+      <table>
+        <tr><th>Surface</th><th>What it is</th><th>When to reach for it</th><th>The mistake people make with it</th></tr>
+        <tr><td>Chat</td><td>A single conversation with no persistent shared setup</td><td>A quick, one-off question or task</td><td>Re-explaining the same standing context every single time instead of moving it into a Project</td></tr>
+        <tr><td>Projects</td><td>A container of shared instructions, knowledge, and chats</td><td>Recurring work a team or individual repeats often</td><td>Treating it as "set once, forget forever" instead of reviewing it (§7.3)</td></tr>
+        <tr><td>Artifacts</td><td>A standalone, editable view of a piece of output</td><td>Anything you'll keep, edit, export, or share on its own</td><td>Leaving finished work buried in chat scroll instead of promoting it to an Artifact</td></tr>
+        <tr><td>Research / web search</td><td>A mode that lets Claude pull current information from outside its training data</td><td>Anything time-sensitive: current events, prices, live status</td><td>Leaving it on for pure analysis of material you already supplied, adding noise and latency for no benefit</td></tr>
+        <tr><td>Connectors</td><td>A live link to an external system (drive, mailbox, workspace tool)</td><td>Recurring need for current data from a system of record</td><td>Connecting a whole mailbox or drive when only one folder's worth of content was actually needed (§7.2)</td></tr>
+        <tr><td>Skills</td><td>A saved, repeatable way of doing a specific task</td><td>A task pattern your team performs the same way often enough to standardize</td><td>Building a one-off Skill for something that only happens once, instead of just prompting directly</td></tr>
+        <tr><td>Memory</td><td>Carries relevant detail forward from past conversations automatically</td><td>Personal convenience across your own sessions</td><td>Assuming memory is a substitute for documented, team-visible Project instructions (§5.3)</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Surfaces are not access controls</span> Which surface you use (chat vs. Project vs. Artifact) governs convenience and context-sharing, not who else can see sensitive data. A Project shared with the wrong team, or a connector pointed at a mailbox with more than intended in it, is a governance mistake regardless of which surface it happened on — see §8.2.</div>
+
+      <h3 id="pr-model">5.2 · Choosing a Model</h3>
+      <p>Reuse the tiering from <a class="jump" href="#llm-models">§2.3</a>: match model capability to task complexity, not the other way around. A high-volume, low-complexity job (short customer-reply drafts, simple tagging) run through the most expensive, slowest model wastes budget and time without buying meaningfully better output. A complex, high-stakes analysis run through the fastest, cheapest model risks a shallower result than the task deserves.</p>
+      <table>
+        <tr><th>Tier (conceptual)</th><th>Typical fit</th><th>Tradeoff</th></tr>
+        <tr><td>Fast / small</td><td>High-volume, low-complexity, latency-sensitive work — simple replies, tagging, short extraction</td><td>Cheapest and quickest, but shallower on nuance and multi-step reasoning</td></tr>
+        <tr><td>Balanced</td><td>Everyday business writing, analysis, and drafting</td><td>The default good-enough choice for most tasks; not the deepest option for genuinely hard problems</td></tr>
+        <tr><td>Most capable</td><td>Complex reasoning, high-stakes analysis, long or nuanced documents</td><td>Slower and costlier — worth it only when depth actually changes the outcome</td></tr>
+      </table>
+      <p class="legend">Exact model names, generation numbers, and which tier is "current" all change over time — this table is deliberately generic. Check Anthropic's current model documentation for what's live today rather than memorizing a name.</p>
+
+      <h3 id="pr-context">5.3 · Managing Context &amp; Memory</h3>
+      <p>Two related but different things:</p>
+      <ul>
+        <li><b>Context</b> is what's visible to Claude <i>right now</i> — this conversation, any files attached to it, and a Project's instructions/knowledge if you're in one. It resets with a new chat (outside a Project's persistent knowledge).</li>
+        <li><b>Memory</b>, where available, lets Claude carry forward relevant details from your past conversations so you don't have to restate your role or preferences every time. It is a convenience layer, not a substitute for putting stable, important instructions in a Project where the whole team can see and edit them.</li>
+      </ul>
+      <p>Know <b>when to restart, summarize, or persist</b>: restart a conversation that's grown long and inconsistent; summarize progress before restarting if you need continuity; persist genuinely stable, reusable information (style guides, standing instructions, reference documents) in a Project instead of re-explaining it every session.</p>
+      <div class="callout trap"><span class="lbl">Memory is not a source of truth</span> Memory carries forward what you told Claude in past conversations, not verified facts about your company or a guarantee of consistency. Treat anything Memory surfaces the same way you'd treat any other Claude output — worth checking, not worth citing as authoritative. Standing facts your whole team relies on belong in documented Project instructions, not personal Memory.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 6 WORKFLOW INTEGRATION ---------- -->
+    <section id="t-workflow">
+      <h2>6 · Workflow Integration &amp; Solution Design <span class="tag d4">Domain 4 · 16%</span></h2>
+      <p>Objectives: analyze requirements and use cases, use Claude for research/planning/process optimization, support solution design and iteration, integrate Claude into existing workflows, and communicate Claude's value and limits to stakeholders.</p>
+
+      <h3 id="wf-analyze">6.1 · Analyzing a Use Case</h3>
+      <p>Before automating or augmenting a process with Claude, ask three questions: <b>Is this task language-shaped?</b> (drafting, summarizing, classifying, extracting, explaining — Claude's strengths). <b>Is the risk of an error tolerable</b> given the review step you'll put around it? <b>Does a person still need to own the outcome?</b> A process where the answer to the third question is "no, it can run unsupervised" is usually a sign the task has moved beyond this certification's scope and needs an engineer to build proper guardrails.</p>
+      <div class="callout note"><span class="lbl">A helpful draft is not the same as a validated process</span> A single good result from Claude on a use case doesn't mean the use case is ready to roll out. Test it on a handful of real, messy examples — not just the clean one you tried first — before treating it as a repeatable workflow.</div>
+
+      <h3 id="wf-recipes">6.2 · Workflow Recipes</h3>
+      <p>Five patterns cover most business use of Claude. Each is really the same shape: give Claude the material, be specific about the transformation you want, specify the audience and format.</p>
+      <table>
+        <tr><th>Recipe</th><th>Shape of the prompt</th></tr>
+        <tr><td><b>Summarize</b></td><td>Paste the source, state the audience and length, name what to prioritize (decisions, risks, numbers — not "everything").</td></tr>
+        <tr><td><b>Extract</b></td><td>Paste the source, specify exactly which fields/values to pull and the format to return them in (a table is usually easiest to check).</td></tr>
+        <tr><td><b>Draft</b></td><td>Give the goal, audience, tone/examples, and length; ask for a first pass, then iterate rather than expecting a final version immediately.</td></tr>
+        <tr><td><b>Analyze</b></td><td>Give the data or documents, ask a specific question, request the reasoning before the conclusion so you can sanity-check it.</td></tr>
+        <tr><td><b>Translate</b></td><td>Provide the text and target audience/register (formal vs. casual, technical vs. general); for anything customer-facing or legal, have a fluent human reviewer check it — translation nuance is a real evaluation risk.</td></tr>
+      </table>
+
+      <p>The same six recipes again, this time by what triggers reaching for Claude at all and what to check before you actually use the result:</p>
+      <table>
+        <tr><th>Recurring task</th><th>Trigger</th><th>Prompt pattern</th><th>Check before you use it</th></tr>
+        <tr><td>Weekly status summary</td><td>A report or thread has piled up and needs distilling for an audience that won't read the whole thing</td><td>Paste the source, name the audience and what to prioritize, ask for a fixed length</td><td>Spot-check 2-3 claims against the source; confirm nothing decision-relevant was dropped</td></tr>
+        <tr><td>Data extraction into a table</td><td>The same fields need pulling from many similar documents</td><td>Paste one example, specify the exact fields and the output format</td><td>Confirm every row, not a sample — extraction errors don't announce themselves</td></tr>
+        <tr><td>First-draft external email</td><td>A routine but customer-facing message needs writing</td><td>Give goal, audience, tone, and constraints; ask for a first pass</td><td>Verify every fact and figure before sending; check tone reads right for the recipient</td></tr>
+        <tr><td>Rewriting for a new audience</td><td>Existing content needs to work for a different reader (technical → exec, formal → casual)</td><td>Give the original and name what must stay the same vs. change</td><td>Confirm meaning survived the rewrite, not just that the wording changed</td></tr>
+        <tr><td>Comparing options</td><td>A decision needs weighing two or more choices against criteria that matter</td><td>Give both items and your criteria, ask for a structured table</td><td>Verify each criterion's cell independently — don't trust a single "winner" line</td></tr>
+        <tr><td>Brainstorming a solution set</td><td>A problem needs more options than the room has generated on its own</td><td>State the constraint and goal, ask for a wide list before any ranking</td><td>Check ideas are genuinely distinct, not the same idea worded five ways</td></tr>
+        <tr><td>Classifying a backlog</td><td>A queue of items needs sorting into a fixed set of categories</td><td>Give the items and the exact allowed categories, ask for one category plus a reason per item</td><td>Hand-review borderline or low-confidence items rather than assuming full consistency</td></tr>
+      </table>
+
+      <h3 id="wf-stakeholders">6.3 · Communicating Value &amp; Limits to Stakeholders</h3>
+      <p>Part of this domain is explaining Claude accurately to colleagues who haven't studied it: what it speeds up (drafting, first passes, structuring), what it doesn't replace (accountability, verified facts, domain expertise, final sign-off on anything regulated), and where the review step lives in a new workflow. Overselling what Claude can do to a stakeholder creates exactly the kind of ungoverned, unverified use that Domain 6 exists to prevent.</p>
+      <div class="callout trap"><span class="lbl">"It'll save us a headcount" is a red flag, not a pitch</span> Framing Claude to stakeholders as a replacement for a role rather than an assist to one tends to produce exactly the unsupervised, unaccountable use this domain warns against. The accurate pitch is faster first drafts and less repetitive work with a human still owning the outcome — not fewer humans in the loop on anything consequential.</div>
+
+      <h3 id="wf-escalate">6.4 · Escalation Signals</h3>
+      <p>Not every gap belongs to the same fix. Three different escalation targets show up on this exam, and mixing them up is a common wrong answer:</p>
+      <table>
+        <tr><th>Sign you're seeing</th><th>Escalate to</th><th>Why that target</th></tr>
+        <tr><td>The task needs an API integration, custom automation, or an agentic system wired into other software</td><td>Claude Developer</td><td>Building against the API and designing agentic systems is explicitly outside Associate scope</td></tr>
+        <tr><td>The task needs enterprise-scale architecture decisions — how Claude fits across many systems and teams</td><td>Claude Architect</td><td>Architecture-level design is a separate, higher-scope credential</td></tr>
+        <tr><td>The output needs legal, medical, financial, or other specialist judgment</td><td>The qualified human expert your organization already uses</td><td>No amount of Claude configuration substitutes for professional accountability</td></tr>
+        <tr><td>The stakes of an error are high and you genuinely can't verify the claim yourself</td><td>A human reviewer with the standing to check it</td><td>Verification effort has to scale with stakes (§4.2), and some verification requires expertise you may not have</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 7 CONFIGURATION ---------- -->
+    <section id="t-config">
+      <h2>7 · Configuration &amp; Knowledge Management <span class="tag d5">Domain 5 · 12%</span></h2>
+      <p>Objectives: configure Projects with instructions and knowledge sources, manage uploaded knowledge and connectors, write effective system-level instructions, and keep configuration current.</p>
+
+      <h3 id="cfg-projects">7.1 · Configuring a Project</h3>
+      <p>A Project bundles three things: <b>instructions</b> (standing guidance Claude follows in every chat inside the Project — tone, format, constraints, "always do X"), <b>knowledge sources</b> (reference documents everyone in the Project can draw on without re-uploading them each time), and the <b>chats</b> themselves, which share that context. Use a Project the moment a task repeats — see the decision table in <a class="jump" href="#t-decision">§11</a>.</p>
+      <h4>Writing a good system-level instruction</h4>
+      <ul>
+        <li>State the Project's purpose and audience up front, not just a list of rules.</li>
+        <li>Be specific about tone and format ("always answer in a table," "never use jargon without defining it").</li>
+        <li>Name what's out of bounds as clearly as what's expected — an instruction that only says what to do leaves gaps around what not to do.</li>
+        <li>Keep it short enough that a teammate can actually read and remember it; a wall of rules gets skimmed and ignored.</li>
+      </ul>
+      <p>The most common configuration mistake is putting the right content in the wrong place. A quick sort:</p>
+      <table>
+        <tr><th>Goes in</th><th>What belongs there</th><th>Example</th></tr>
+        <tr><td>Project instructions</td><td>Standing rules that apply to every chat in the Project — tone, format, constraints, scope</td><td>"Always answer in a table." "Never quote a price without flagging it as an estimate."</td></tr>
+        <tr><td>Uploaded knowledge</td><td>Reference material chats can draw on but that isn't a rule about behavior — documents, data, past examples</td><td>The current style guide, last quarter's report, a set of approved product descriptions</td></tr>
+        <tr><td>The individual prompt</td><td>What's specific to this one request and not reusable — this week's numbers, this one recipient, today's exact ask</td><td>"Using the above, draft this week's update for the Tuesday leadership meeting."</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Exam pattern</span> A scenario shows someone repeatedly re-typing the same tone and format rules into every prompt inside a Project that already exists. The fix is moving that standing guidance into the Project's instructions once, not writing a longer individual prompt each time.</div>
+
+      <h3 id="cfg-connectors">7.2 · Uploaded Knowledge &amp; Connectors</h3>
+      <p><b>Uploading a file</b> puts specific content directly in front of Claude for that Project or chat — good for a fixed document (a policy, a style guide, last quarter's report) that doesn't change often. <b>Connectors</b> link Claude to a live external source (a shared drive, an email account, a workspace tool) so it can pull current information without you manually exporting and re-uploading it every time. See the "file vs. connector" line in <a class="jump" href="#t-decision">§11</a> for exactly when each fits.</p>
+      <div class="callout trap"><span class="lbl">Governance angle</span> A connector to a live mailbox or shared drive can expose far more than the one document you meant to share. Before connecting a data source, know what's actually in it and whether your organization's data policy allows Claude to see all of it, not just the part you care about.</div>
+      <p>Zooming out to every way information reaches Claude, not just the two above:</p>
+      <table>
+        <tr><th>Knowledge source</th><th>Freshness</th><th>General size limits</th><th>When to use</th><th>Failure mode</th></tr>
+        <tr><td>Pasted text</td><td>As current as what you typed, right now</td><td>Small — a paragraph or two before it's easier to upload instead</td><td>Quick, one-off context you won't reuse</td><td>Gets lost once the chat ends; nobody else can find it later</td></tr>
+        <tr><td>Uploaded file</td><td>Fixed as of upload — stale the moment the source changes</td><td>Finite and counted against context; large files may need trimming or splitting — check current limits rather than assuming</td><td>A stable reference document that doesn't change often</td></tr>
+        <tr><td>Project knowledge</td><td>Fixed as of upload, same as any file, but shared and visible to the whole Project</td><td>Same general constraints as an uploaded file, aggregated across everything in the Project</td><td>Reference material the whole team should draw on consistently</td></tr>
+        <tr><td>Connector</td><td>Live — reflects the connected system as of the moment it's queried</td><td>Governed by the connected system, not a fixed upload size</td><td>Recurring need for current data from a system of record</td></tr>
+        <tr><td>Web search</td><td>Live, public web as of the search</td><td>Not applicable in the same sense — bounded by what a search returns</td><td>Current events, prices, or status not covered by anything you've provided</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Freshness is the variable, not quality</span> None of these five sources is inherently "more accurate" than another — a stale uploaded file and an out-of-date pasted paragraph fail the same way. The question to ask is whether the information is current enough for the task, not which method you used to get it in front of Claude.</div>
+
+      <h3 id="cfg-maintain">7.3 · Maintaining Instructions Over Time</h3>
+      <p>Configuration goes stale: a style guide gets revised, a policy changes, a Project's purpose drifts as the team's work evolves. Treat Project instructions and knowledge sources like any other living document — review them periodically, remove outdated files, and update instructions when you notice Claude following guidance that no longer matches how the team actually works.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 8 GOVERNANCE ---------- -->
+    <section id="t-governance">
+      <h2>8 · Responsible &amp; Safe Use <span class="tag d1">Domain 6 · 15%</span></h2>
+      <p>Objectives: identify appropriate and inappropriate use cases, apply data-sensitivity/regulatory/privacy considerations, follow organizational AI policy, and understand the ethical implications of AI use.</p>
+
+      <h3 id="g-policy">8.1 · The Usage Policy in Practice</h3>
+      <p>Anthropic publishes a Usage Policy that sets the outer bounds of acceptable use of Claude — prohibiting things like generating content for illegal activity, weapons development, deliberate deception at scale, and other clearly harmful uses. For this exam, the practical takeaway is simpler than memorizing every clause: <b>Claude is a tool, and the person directing it is responsible for how it's used.</b> Two layers of judgment apply on top of Anthropic's policy: your organization's own AI usage policy (often stricter, and specific to your industry), and plain professional judgment about a use case that seems fine in the abstract but is wrong for a specific, sensitive situation.</p>
+      <p>Three layers, working together in practice:</p>
+      <table>
+        <tr><th>Layer</th><th>Sets</th><th>What happens if it's ignored</th></tr>
+        <tr><td>Anthropic's Usage Policy</td><td>The outer bound of acceptable use for everyone, everywhere</td><td>Access to Claude itself can be restricted — this floor isn't negotiable at the individual or org level</td></tr>
+        <tr><td>Your organization's AI policy</td><td>Rules specific to your industry, data, and risk tolerance, usually stricter than the floor above</td><td>An org-level compliance or data-handling incident, even if Anthropic's policy was technically followed</td></tr>
+        <tr><td>Individual professional judgment</td><td>The specific, situational call neither policy could fully anticipate</td><td>A use case that's technically permitted but wrong for this particular sensitive situation</td></tr>
+      </table>
+
+      <h3 id="g-data">8.2 · What Never to Paste In</h3>
+      <p>The single most testable, practical habit in this whole domain: know what categories of information should not go into a prompt, an upload, or a connector without your organization's explicit sign-off.</p>
+      <ul>
+        <li><b>Secrets and credentials</b> — passwords, API keys, access tokens, internal system details.</li>
+        <li><b>Regulated personal data</b> — health information, financial account details, government ID numbers, anything covered by a privacy regulation your organization must comply with — unless it has been redacted or anonymized and policy allows the remaining use.</li>
+        <li><b>Other people's personal data</b> you don't have a clear right or need to share, even if it's "just for internal analysis."</li>
+        <li><b>Confidential business information</b> beyond what the task actually requires — trade secrets, unreleased financials, legal strategy.</li>
+        <li><b>Anything your organization's policy specifically restricts</b>, even if it seems harmless to you personally — the point of an org policy is that individual judgment isn't the final word on regulated data.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Exam pattern</span> A scenario describes uploading a file with names and account numbers so Claude can "just look for trends." The correct move is to <b>remove or anonymize the identifiers first</b>, not to upload as-is because the analysis is "internal," and not to upload anyway while telling Claude "don't retain this" — that instruction doesn't satisfy a policy control.</div>
+      <p>The same five categories, with the reasoning and the safer path for each:</p>
+      <table>
+        <tr><th>Category</th><th>Why it's a problem</th><th>Safer alternative</th></tr>
+        <tr><td>Secrets and credentials</td><td>A prompt or upload isn't a secure secrets store, and exposure can compromise a system well beyond the current task</td><td>Never include them; reference that a credential exists without pasting its value</td></tr>
+        <tr><td>Regulated personal data</td><td>Privacy regulations govern how this data can be processed and by whom, independent of intent</td><td>Redact or anonymize identifiers before sharing, or get explicit policy clearance first</td></tr>
+        <tr><td>Other people's personal data</td><td>You may not have the right or the need to share it, even internally</td><td>Ask whether the task actually requires the personal detail, or just the pattern behind it</td></tr>
+        <tr><td>Confidential business information</td><td>Trade secrets, unreleased financials, or legal strategy carry consequences beyond the immediate task if exposed</td><td>Share only the minimum needed for the task, not the full underlying document</td></tr>
+        <tr><td>Unreleased material</td><td>Pre-announcement product, financial, or legal information can carry disclosure or insider-trading implications if it leaks</td><td>Treat it with the same handling rules as any other pre-release confidential document</td></tr>
+      </table>
+
+      <h3 id="g-bias">8.3 · Bias, Transparency &amp; Ethics</h3>
+      <ul>
+        <li><b>Bias:</b> Claude's output reflects patterns in its training data and can carry the same biases present in that data. Treat outputs touching hiring, performance evaluation, lending, or other consequential decisions about people with extra scrutiny, and keep a human decision-maker accountable for the outcome.</li>
+        <li><b>Transparency with colleagues and customers:</b> don't present AI-drafted work as entirely human-authored when that distinction matters to the audience, and don't hide from a colleague that a shared document or analysis started as an AI draft — this is both an ethics point and a practical trust issue on a team.</li>
+        <li><b>Human oversight:</b> the recurring theme across this domain is that Claude assists judgment, it doesn't replace the accountable human — captured concretely in "recognize when human review, validation, or escalation is required" from the Minimally Qualified Candidate profile.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Neutral-sounding is not the same as neutral</span> Claude's fluent, even-handed tone can make a biased output feel objective simply because it reads calmly. Judge outputs touching people-decisions by their actual content and pattern across cases, not by how measured the language sounds.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 9 TEAM ---------- -->
+    <section id="t-team">
+      <h2>9 · Working with Claude in a Team</h2>
+      <p>Not a separately weighted exam domain on its own, but it threads through Domains 4, 5, and 6 (workflow integration, configuration, and governance), and it's where most of the "how do we actually roll this out" real-world value lives.</p>
+
+      <h3 id="team-projects">9.1 · Shared Projects</h3>
+      <p>A Project shared across a team turns individual prompting skill into an organizational asset: one set of instructions, one set of reference documents, one consistent voice, instead of every person reinventing their own approach (and their own mistakes) from scratch. The team member who sets up the Project should document <i>why</i> each instruction exists, not just what it says — that context is what lets someone else maintain it later.</p>
+
+      <h3 id="team-admin">9.2 · Admin &amp; Team Concepts</h3>
+      <p>Organizations using Claude at team or enterprise scale typically have an administrator role responsible for provisioning access, setting organization-wide policy defaults, and managing which connectors and data sources are permitted. Specific plan names, seat limits, and admin controls change over time and vary by current offering — <b>check Anthropic's current plan and admin documentation</b> rather than relying on a fixed number here. The concept that's stable and exam-relevant: administrative and governance controls exist at the organization level precisely so that individual judgment isn't the only line of defense for the concerns in <a class="jump" href="#t-governance">§8</a>.</p>
+
+      <h3 id="team-adoption">9.3 · Getting Adoption Without Chaos</h3>
+      <ul>
+        <li><b>Start with one well-scoped Project</b> for a real, recurring pain point, not a company-wide mandate on day one — a working example spreads faster than a policy memo.</li>
+        <li><b>Write down the guardrails once</b> (what data can go in, what needs human review, which model tier for which task) so new team members inherit judgment instead of rediscovering it themselves.</li>
+        <li><b>Expect uneven skill levels.</b> Some teammates will write excellent prompts immediately; others need the worked examples and decision tables in this guide. Pair people rather than assuming a single training session fixes it.</li>
+        <li><b>Revisit configuration periodically</b> (§7.3) — adoption chaos usually shows up months in, as instructions drift out of date and nobody owns updating them.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 10 TROUBLESHOOTING ---------- -->
+    <section id="t-troubleshoot">
+      <h2>10 · Troubleshooting &amp; Optimization <span class="tag d2">Domain 7 · 10%</span></h2>
+      <p>Objectives: identify, diagnose, and resolve issues with underperforming prompts or poor outputs; adjust approach based on feedback and results; optimize workflows for efficiency and effectiveness.</p>
+      <table>
+        <tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+        <tr><td>Output is generic or misses the point</td><td>Prompt was too vague, or the wrong context was provided</td><td>Add specifics: audience, format, length, what to prioritize (§3.1)</td></tr>
+        <tr><td>Output is confidently wrong</td><td>Hallucination, or a question outside what Claude can actually know</td><td>Verify facts independently; provide the source material instead of relying on recall (§4.1)</td></tr>
+        <tr><td>Claude "forgets" an earlier instruction</td><td>Conversation has grown too long, filling the context window</td><td>Summarize and restart, or move standing instructions into a Project (§2.2, §5.3)</td></tr>
+        <tr><td>Answers are inconsistent across a team</td><td>No shared instructions or reference material</td><td>Consolidate into a shared Project (§7.1, §9.1)</td></tr>
+        <tr><td>Task is taking too long / costing too much</td><td>Wrong model tier for the task, or task not decomposed</td><td>Match model to complexity (§5.2); break the task into steps (§3.2)</td></tr>
+        <tr><td>Output format is unusable downstream</td><td>Didn't specify format needs</td><td>Ask for the specific structure you need — table, list, Artifact (§4.3)</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">The general method</span> Diagnose before you re-prompt: is the problem the instruction, the context, the model choice, or the underlying task itself? Fixing the wrong layer wastes the most time — a vague prompt to a more expensive model still produces a vague answer.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 11 DECISION GUIDES ---------- -->
+    <section id="t-decision">
+      <h2>11 · Decision Guides</h2>
+      <p>The exam frequently gives you two plausible-sounding options and expects you to pick the one that actually fits. Memorize these discriminators.</p>
+
+      <h4>Project vs. one-off chat</h4>
+      <table>
+        <tr><th>Situation</th><th>Choose</th></tr>
+        <tr><td>Task repeats weekly with the same tone/format/reference material</td><td>Project</td></tr>
+        <tr><td>One-time question, no reuse expected</td><td>One-off chat</td></tr>
+        <tr><td>Team needs a consistent voice across many people</td><td>Project</td></tr>
+        <tr><td>Sensitive, one-off exploration you don't want lingering as reusable context</td><td>One-off chat (and mind §8.2 regardless)</td></tr>
+      </table>
+
+      <h4>Upload a file vs. paste text</h4>
+      <table>
+        <tr><th>Situation</th><th>Choose</th></tr>
+        <tr><td>Long document, spreadsheet, or something you'll reference again</td><td>Upload</td></tr>
+        <tr><td>A short paragraph or two, quick one-off context</td><td>Paste</td></tr>
+        <tr><td>Data needs to persist for a whole Project's lifetime</td><td>Upload as a Project knowledge source</td></tr>
+        <tr><td>Content changes frequently and lives in a live system</td><td>Connector, if your org permits it, rather than repeated manual uploads</td></tr>
+      </table>
+
+      <h4>When to use an Artifact</h4>
+      <table>
+        <tr><th>Situation</th><th>Choose</th></tr>
+        <tr><td>Output you'll keep editing, export, or share standalone</td><td>Artifact</td></tr>
+        <tr><td>Quick answer you'll read once and move on</td><td>Inline chat text</td></tr>
+        <tr><td>Structured content (table, list, document) that benefits from its own view</td><td>Artifact</td></tr>
+      </table>
+
+      <h4>When web search helps vs. hurts</h4>
+      <table>
+        <tr><th>Situation</th><th>Guidance</th></tr>
+        <tr><td>Question needs current events, prices, or status</td><td>Helps — turn it on</td></tr>
+        <tr><td>Task is pure drafting/analysis of material you already provided</td><td>Hurts or is irrelevant — off, avoid unnecessary latency/noise</td></tr>
+        <tr><td>Highly sensitive internal question with no public answer</td><td>Hurts — searching won't help and may not be appropriate to run at all</td></tr>
+      </table>
+
+      <h4>When to break a task into steps</h4>
+      <table>
+        <tr><th>Situation</th><th>Guidance</th></tr>
+        <tr><td>Request has multiple distinct deliverables</td><td>Decompose (§3.2)</td></tr>
+        <tr><td>You need to check an assumption before building on it</td><td>Decompose, verify the first step, then continue</td></tr>
+        <tr><td>Simple, single-purpose ask</td><td>One prompt is fine</td></tr>
+      </table>
+
+      <h4>When to escalate to a developer or engineer</h4>
+      <table>
+        <tr><th>Situation</th><th>Escalate?</th></tr>
+        <tr><td>Task needs an API integration, custom automation, or agentic system</td><td>Yes — Claude Developer/Architect scope</td></tr>
+        <tr><td>Task needs enterprise-scale architecture decisions</td><td>Yes — Claude Architect scope</td></tr>
+        <tr><td>Task is a business workflow using built-in features (Projects, Artifacts, connectors already offered)</td><td>No — this is Associate scope</td></tr>
+        <tr><td>Output needs specialist judgment you don't have (legal, medical, financial sign-off)</td><td>Escalate to the appropriate human expert, not a technical role</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 12 STUDY MATERIALS ---------- -->
+    <section id="t-materials">
+      <h2>12 · Study Materials</h2>
+      <p class="legend">This certification is new — the official Exam Guide is dated July 2026 — so be conservative about anything claiming to be a comprehensive practice-question bank for it. A vendor advertising "guaranteed" real exam questions for a brand-new exam is a red flag, not a shortcut.</p>
+
+      <h3>1 · Official Anthropic resources (start here)</h3>
+      <ul>
+        <li><b>The official Exam Guide PDF</b>, available from the certification's page on the Anthropic Partner Academy (anthropic-partners.skilljar.com). Read it in full — it includes the blueprint, sample questions with rationale, scoring, and every policy you're bound by.</li>
+        <li><b>Anthropic's help center and documentation</b> (docs.claude.com and support.claude.com) for Projects, Artifacts, Memory, Skills, and connectors — the exam guide itself points here for feature knowledge, not to a third-party course.</li>
+        <li><b>Anthropic's prompt engineering guidance</b>, the primary source for the techniques in §3.1.</li>
+        <li><b>Anthropic Academy prep courses</b>, if offered for this credential on the Partner Academy platform at the time you're studying — check what's currently listed, since course offerings change.</li>
+      </ul>
+
+      <h3>2 · Community material — read with caution</h3>
+      <p>Because CCAO-F is new, community write-ups and third-party practice exams for it have little track record yet. Treat any third-party practice set as a rough style guide at best, not a predictor of your score, until it has been through at least a few real exam cycles. Prefer material that explains <i>why</i> an answer is correct over material that just hands you an answer key.</p>
+
+      <h3>3 · What's usually not needed</h3>
+      <p>You do not need a coding environment, an API key, or SDK familiarity to prepare for this exam — if a resource is teaching you to call the Claude API, it's studying for the wrong certification (that's Claude Certified Developer territory). The best preparation is hands-on daily use of Claude on real work, not passive video-watching.</p>
+
+      <h4>Sources</h4>
+      <ul class="legend">
+        <li>Official: Anthropic's CCAO-F Exam Guide PDF (v1.0, effective July 2026), retrieved from the Anthropic Partner Academy · the public Claude Certified Associate – Foundations certification page · Anthropic's public documentation and help center.</li>
+        <li>Community: general awareness that third-party practice content for this specific exam is early and unproven as of this writing — verify recency and track record before trusting any of it.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 13 STUDY PLAN ---------- -->
+    <section id="t-plan">
+      <h2>13 · Study Plan (≈2 weeks)</h2>
+      <p>This is a foundational, non-engineering exam, so the plan is short and deliberately hands-on. Passive reading will not build the judgment Domain 2 and Domain 7 test — daily real use will.</p>
+
+      <h3>The learning principles this plan uses</h3>
+      <table>
+        <tr><th>Principle</th><th>How to apply it to CCAO-F</th></tr>
+        <tr><td><b>Active recall</b></td><td>After reading a domain's objectives, close the guide and write out what each one means in your own words before checking.</td></tr>
+        <tr><td><b>Spaced repetition</b></td><td>Revisit your prompt journal and the glossary every few days rather than once at the end.</td></tr>
+        <tr><td><b>Teach-back</b></td><td>Explain "what a hallucination is and how you'd catch one" or "when to use a Project vs. a chat" out loud to a colleague, unscripted.</td></tr>
+        <tr><td><b>Deliberate practice</b></td><td>Redo a prompt that didn't work well, don't just move past it — the redo is where the learning happens.</td></tr>
+      </table>
+
+      <h3>The daily plan</h3>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions</th></tr>
+        <tr><td><b>Days 1–2</b></td><td>Orientation</td><td>Read the official Exam Guide PDF in full. Skim Anthropic's documentation for Projects, Artifacts, Memory, Skills, and connectors. Start a prompt journal.</td></tr>
+        <tr><td><b>Days 3–9</b></td><td>Daily practice</td><td>Use Claude on real work every day: at least one summarize, one draft, and one analyze task across the week. Log one prompt that worked and one that didn't each day; redo the weak one the next day.</td></tr>
+        <tr><td><b>Days 10–11</b></td><td>Governance &amp; evaluation deep-dive</td><td>Study §4 and §8 hard — together over a third of the exam. Write your own "never paste in" list from memory, then check it against §8.2.</td></tr>
+        <tr><td><b>Days 12–13</b></td><td>Practice &amp; decision tables</td><td>Work every worked example in §16 without looking at the answer first. Drill the decision tables in §11 until you can answer them from memory.</td></tr>
+        <tr><td><b>Day 14</b></td><td>Light review</td><td>Skim the Cram Jam and glossary. No new material. Sleep well.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can explain, from a blank page, what a hallucination is and how to catch one, when to use a Project vs. a one-off chat, what never to paste into Claude, and when a task belongs with an engineer instead of you.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 14 TIPS ---------- -->
+    <section id="t-tips">
+      <h2>14 · Exam-Day Tips &amp; Traps</h2>
+      <h4>Before you sit</h4>
+      <ul>
+        <li><b>Closed book, proctored, no exceptions.</b> No Claude, no documentation, no browser tabs, no external tools, no notes, no second monitor, no phone in the room. If testing from home, clear your desk and be prepared for the proctor to review your space on camera.</li>
+        <li>Bring a valid, unexpired, <b>government-issued photo ID</b> that matches your registration name exactly.</li>
+        <li>You'll accept a confidentiality/non-disclosure agreement before the exam starts — declining ends the session with no refund.</li>
+      </ul>
+      <h4>Strategy</h4>
+      <ul>
+        <li><b>120 minutes / 60 questions</b> is 2 minutes a question on average — comfortable pacing. Flag anything you're unsure of and move on rather than stalling.</li>
+        <li>Items are <b>standalone</b>, not shared scenarios — nothing from question 12 carries into question 13. Read each one fresh.</li>
+        <li>Multiple-response items state exactly how many answers to pick — <b>select that number</b>, not more or fewer, even if another option looks tempting.</li>
+        <li>When two options both sound reasonable, check which one matches the "verify, don't assume" pattern that runs through Domain 2, or which one keeps a human accountable rather than delegating judgment entirely to Claude.</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>Confidence is not accuracy.</b> A fluent, specific-sounding answer can still be a hallucination — the correct move is almost always independent verification, not trusting the tone.</li>
+        <li><b>"Always use the best/most powerful model" is a wrong-answer pattern.</b> Matching model to task complexity and cost is the tested skill.</li>
+        <li><b>Uploading sensitive data "because it's just for internal use" is a wrong-answer pattern.</b> Redact or anonymize first, or don't proceed without policy clearance.</li>
+        <li><b>This exam is not testing API or coding knowledge.</b> If an answer choice requires writing code, calling an API, or building an integration, it is very likely the wrong choice for an Associate-level item — that's Developer or Architect scope.</li>
+        <li><b>Self-rated confidence from Claude is not validation.</b> Asking Claude "are you sure?" and trusting a confident "yes" doesn't satisfy a fact-checking requirement.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Keyword → intent</span> "confident but unverified" = hallucination risk · "recurring task, shared context" = Project · "standalone document to keep/share" = Artifact · "sensitive data, internal use" = still needs redaction/policy check · "cost and speed matter more than depth" = smaller/faster model · "complex reasoning, high stakes" = most capable model · "beyond your role's scope" = escalate to a human expert or an engineer.</div>
+
+      <div class="footer">
+        <p><b>Sources:</b> Anthropic's official Claude Certified Associate – Foundations Exam Guide PDF (version 1.0, effective July 2026), retrieved directly from the Anthropic Partner Academy; the public Anthropic certification page; Anthropic's public documentation, help center, and prompt engineering guidance. Anthropic's own guide states it "is subject to change without notice" — always verify current exam details, pricing, and features against the official Exam Guide before you book. Not affiliated with or endorsed by Anthropic.</p>
+        <p>Built as a personal study aid for the Claude Certified Associate – Foundations (CCAO-F) exam.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 15 GLOSSARY ---------- -->
+    <section id="t-glossary">
+      <h2>15 · Glossary</h2>
+      <table>
+        <tr><th>Term</th><th>Plain-language meaning</th></tr>
+        <tr><td><b>LLM (large language model)</b></td><td>An AI system trained on large amounts of text to generate fluent, relevant language in response to a prompt. Claude is an LLM.</td></tr>
+        <tr><td><b>Prompt</b></td><td>The instruction or question you give Claude.</td></tr>
+        <tr><td><b>Token</b></td><td>A small chunk of text (roughly part of a word) that Claude reads and writes in; the unit its context window is measured in.</td></tr>
+        <tr><td><b>Context window</b></td><td>The total amount of text — prompt, files, conversation history, and reply — that fits into one exchange with Claude.</td></tr>
+        <tr><td><b>Hallucination</b></td><td>Confident, fluent output that is factually wrong or fabricated.</td></tr>
+        <tr><td><b>Project</b></td><td>A container in Claude for recurring work: shared instructions, reference documents, and the chats that use them.</td></tr>
+        <tr><td><b>Artifact</b></td><td>A standalone piece of output (document, table, simple interactive view) Claude creates that you can view, edit, and share separately from the chat.</td></tr>
+        <tr><td><b>Connector</b></td><td>A link between Claude and an external, live data source (like a shared drive or email account) so Claude can use current information from it.</td></tr>
+        <tr><td><b>Memory</b></td><td>A feature that lets Claude carry forward relevant details from past conversations without you restating them each time.</td></tr>
+        <tr><td><b>Skill</b></td><td>A repeatable, saved way of doing a specific task that Claude can apply consistently, often shareable across a team.</td></tr>
+        <tr><td><b>Model tier (Haiku/Sonnet/Opus)</b></td><td>Anthropic's spectrum from fastest/cheapest to most capable; match tier to task complexity.</td></tr>
+        <tr><td><b>Task decomposition</b></td><td>Breaking a complex request into smaller, ordered steps.</td></tr>
+        <tr><td><b>Usage policy</b></td><td>Anthropic's published rules for acceptable use of Claude, on top of which your own organization's policy usually adds further restrictions.</td></tr>
+        <tr><td><b>Escalation</b></td><td>Handing a task off to someone better positioned to own it — a human expert, or a Claude Developer/Architect for technical build work.</td></tr>
+        <tr><td><b>Standalone item</b></td><td>An exam question that is self-contained, not part of a linked multi-question scenario — the format CCAO-F uses throughout.</td></tr>
+        <tr><td><b>Scaled score</b></td><td>Your exam result expressed on a fixed 100–1000 scale rather than a raw percentage; 720 is the passing cut score.</td></tr>
+        <tr><td><b>Criterion-referenced</b></td><td>Scored against a fixed standard of required knowledge, not ranked against other test-takers.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 16 WORKED EXAMPLES ---------- -->
+    <section id="t-questions">
+      <h2>16 · Worked Example Questions</h2>
+      <p class="legend">Standalone items in the exam's own style. Each states how many answers to select, gives an answer, and explains why every distractor is wrong.</p>
+
+      <h3>1 · Domain 2 — Output Evaluation</h3>
+      <p>Claude drafts a client-facing summary of a new regulation and cites a specific subsection number with full confidence. Before it goes to the compliance team, what should you do? <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Send it as-is; Claude sounded certain.</li>
+        <li>Verify the cited subsection against the official regulation text first.</li>
+        <li>Ask Claude to rate its own confidence and send it if the rating is high.</li>
+        <li>Reword it to sound more formal, then send it.</li>
+      </ol>
+      <p><b>Answer: B.</b> Confident tone is not evidence of accuracy, and specific citations are a classic hallucination risk. A is wrong because tone isn't a validity check. C is wrong because self-reported confidence is not a reliable accuracy signal. D is wrong because rewording doesn't touch correctness.</p>
+
+      <h3>2 · Domain 3 — Product &amp; Model Selection</h3>
+      <p>You need to generate hundreds of short, simple customer-reply drafts where speed and cost matter more than deep reasoning. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Use the most capable, highest-cost model for every reply.</li>
+        <li>Use a faster, lower-cost model suited to high-volume, straightforward tasks.</li>
+        <li>Turn off all product features to cut cost.</li>
+        <li>Switch to a different AI platform.</li>
+      </ol>
+      <p><b>Answer: B.</b> Matching model tier to task complexity is a named skill; the top-tier model wastes budget and latency on simple work. A ignores the cost/speed trade-off. C and D don't address the actual requirement.</p>
+
+      <h3>3 · Domain 6 — Governance</h3>
+      <p>A colleague wants to upload a spreadsheet of customer names and account numbers so Claude can spot trends. Company policy restricts sharing regulated personal data. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Upload it as-is; the analysis is internal.</li>
+        <li>Remove or anonymize the identifiers before uploading.</li>
+        <li>Upload it but tell Claude not to retain it.</li>
+        <li>Skip the analysis.</li>
+      </ol>
+      <p><b>Answer: B.</b> Redacting or anonymizing regulated identifiers lets the analysis proceed within policy. A violates policy outright. C doesn't satisfy a policy control just because you asked nicely. D is unnecessary once anonymization is possible.</p>
+
+      <h3>4 · Domain 1 — Prompting</h3>
+      <p>A prompt asking Claude to "improve this email" repeatedly returns generic edits that miss the point. What's the most likely fix? <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Ask a more capable model the exact same prompt.</li>
+        <li>Specify the audience, the goal of the email, and what "improve" should mean (tone, length, persuasiveness).</li>
+        <li>Repeat the same prompt several times and pick the best result.</li>
+        <li>Shorten the prompt so Claude has less to process.</li>
+      </ol>
+      <p><b>Answer: B.</b> A vague instruction produces a vague result regardless of model; specificity about audience and goal is the fix. A treats a prompting problem as a model problem. C wastes effort without addressing the ambiguity. D removes information the task actually needs.</p>
+
+      <h3>5 · Domain 5 — Configuration</h3>
+      <p>A team keeps getting inconsistent tone and formatting from Claude across five different people doing the same weekly report. What should they do? <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Ask each person to write longer prompts.</li>
+        <li>Set up a shared Project with standing instructions and the reference material everyone should use.</li>
+        <li>Have one person do all the reports going forward.</li>
+        <li>Switch everyone to the same model tier.</li>
+      </ol>
+      <p><b>Answer: B.</b> A shared Project centralizes instructions and reference material so output is consistent regardless of who's prompting. A doesn't fix inconsistency across people. C avoids the actual problem rather than solving it. D doesn't address tone/format consistency.</p>
+
+      <h3>6 · Domain 4 — Workflow Integration</h3>
+      <p>A stakeholder asks you to have Claude "just automatically approve routine expense reports without anyone checking." What is the appropriate response? <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Set it up as requested since it will save time.</li>
+        <li>Explain that unsupervised approval removes human accountability and exceeds this role's scope; propose Claude assist with a flagged draft that a person still approves, or escalate the automation to an engineer if full automation is truly needed.</li>
+        <li>Refuse to discuss the idea at all.</li>
+        <li>Have Claude approve reports but only on Fridays.</li>
+      </ol>
+      <p><b>Answer: B.</b> This combines recognizing an inappropriate use case (Domain 6) with knowing when to escalate technical automation (workflow scope). A removes needed human oversight. C is unhelpfully dismissive rather than constructive. D doesn't solve the actual concern.</p>
+
+      <h3>7 · Domain 2 — Output Evaluation</h3>
+      <p>Claude produces a market analysis with a statistic you can't locate in any of your source documents or a quick outside check. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Keep the statistic since Claude is generally reliable.</li>
+        <li>Remove or flag the statistic until it can be verified against an authoritative source.</li>
+        <li>Change the number slightly so it seems more plausible.</li>
+        <li>Ask a different AI tool to confirm it.</li>
+      </ol>
+      <p><b>Answer: B.</b> An unverifiable specific claim should be flagged or removed, not kept on faith. A relies on general reliability rather than checking this specific claim. C fabricates further rather than verifying. D doesn't constitute checking against an authoritative source.</p>
+
+      <h3>8 · Domain 7 — Troubleshooting</h3>
+      <p>A long-running chat starts giving inconsistent answers and seems to have lost track of an instruction from earlier. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Add three more instructions to the same conversation to reinforce the point.</li>
+        <li>Summarize what matters so far and start a fresh conversation, moving stable instructions into a Project if they'll be needed again.</li>
+        <li>Assume the model is broken and wait a few hours.</li>
+        <li>Switch to a less capable model.</li>
+      </ol>
+      <p><b>Answer: B.</b> This is a context-window symptom; the fix is to reset context, not pile on more instructions into an already-full conversation. A worsens the underlying problem. C misdiagnoses the cause. D doesn't address context length at all.</p>
+
+      <h3>9 · Domain 3 — Product Selection</h3>
+      <p>You need Claude's answer to reflect a fast-moving news topic from this week. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Rely on Claude's training knowledge alone.</li>
+        <li>Use a Claude surface with web search/research enabled so it can pull current information.</li>
+        <li>Ask Claude what today's date is and trust its answer.</li>
+        <li>Wait for the next model update.</li>
+      </ol>
+      <p><b>Answer: B.</b> Current events require a live information source; training knowledge has a cutoff. A will likely produce outdated or fabricated specifics. C doesn't solve the underlying knowledge gap. D isn't a practical near-term fix.</p>
+
+      <h3>10 · Domain 6 — Governance</h3>
+      <p>An employee wants to use Claude to draft performance review language for their direct reports and have Claude also assign the final numeric ratings. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Let Claude assign ratings directly to save management time.</li>
+        <li>Use Claude to help draft clear, well-organized review language, but keep the manager as the accountable decision-maker for ratings, watching for bias in the drafted language.</li>
+        <li>Avoid using Claude for anything related to performance reviews.</li>
+        <li>Have Claude assign ratings, then have the manager sign off without reviewing them.</li>
+      </ol>
+      <p><b>Answer: B.</b> This keeps a human accountable for a consequential decision about people while still using Claude productively, and flags the bias risk named in this domain's objectives. A and D hand a high-stakes, bias-sensitive decision to the model. C is an overcorrection that discards a legitimate, lower-risk use (drafting language).</p>
+
+      <h3>11 · Domain 1 — Task Decomposition</h3>
+      <p>A single prompt asks Claude to "redesign our onboarding process, write the new emails, and summarize last quarter's feedback," and the result is shallow on all three. <i>(Select 1.)</i></p>
+      <ol type="A">
+        <li>Ask for the same three things again in one prompt, in a different order.</li>
+        <li>Split the request into separate steps — first the feedback summary, then the redesign, then the emails — reviewing each before moving to the next.</li>
+        <li>Pick just one of the three tasks and drop the other two permanently.</li>
+        <li>Ask Claude to guess which of the three matters most.</li>
+      </ol>
+      <p><b>Answer: B.</b> This is a textbook decomposition case — one broad ask covering three distinct deliverables. A doesn't change the underlying problem. C abandons legitimate work instead of restructuring the request. D offloads a decision you should make yourself.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+  </main>
+</div>
+
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

@@ -15,6 +15,8 @@ body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; }
 body.theme-aws-clf      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; }
 body.theme-aws-scs      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; }
 body.theme-splunk-admin { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; }
+body.theme-nvidia       { --accent:#76B900; --accent-d:#5e9400; --nav:#101410; }
+body.theme-anthropic    { --accent:#D97757; --accent-d:#b85c3f; --nav:#2b1a14; }
 
 *{box-sizing:border-box;}
 body{margin:0;background:var(--bg);color:var(--ink);

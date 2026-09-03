@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Developer – Foundations (CCDV-F) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-anthropic">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">Anthropic · CCDV-F</span>
+      <h1>Claude Certified Developer – Foundations</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What &amp; Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-blueprint">Official Exam Blueprint</a>
+      <a href="#ov-surface">The Developer Surface Area</a>
+      <a href="#ov-services">Core API Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-blueprint">0 · Domain-to-Section Map</a>
+      <a href="#t-exam">1 · Exam Details</a>
+
+      <a href="#t-messages">2 · The Messages API</a>
+      <a href="#m-shape" class="lvl2">2.1 Request Shape &amp; Roles</a>
+      <a href="#m-content" class="lvl2">2.2 Content Blocks</a>
+      <a href="#m-state" class="lvl2">2.3 Multi-Turn State (Stateless API)</a>
+      <a href="#m-system" class="lvl2">2.4 System Prompt</a>
+      <a href="#m-params" class="lvl2">2.5 Sampling Params &amp; Stop Sequences</a>
+      <a href="#m-stop" class="lvl2">2.6 stop_reason Values</a>
+
+      <a href="#t-streaming">3 · Streaming (SSE)</a>
+      <a href="#t-tools">4 · Tool Use / Function Calling</a>
+      <a href="#tools-cycle" class="lvl2">4.1 The Tool Use Cycle</a>
+      <a href="#tools-def" class="lvl2">4.2 Tool Definitions &amp; tool_choice</a>
+      <a href="#tools-multi" class="lvl2">4.3 Parallel &amp; Multi-Step Tool Use</a>
+
+      <a href="#t-structured">5 · Structured Outputs</a>
+      <a href="#t-thinking">6 · Extended Thinking</a>
+      <a href="#t-caching">7 · Prompt Caching</a>
+
+      <a href="#t-batch">8 · Batch, Files, Vision &amp; Citations</a>
+      <a href="#b-batch" class="lvl2">8.1 Batch API</a>
+      <a href="#b-files" class="lvl2">8.2 Files API &amp; Vision</a>
+      <a href="#b-cite" class="lvl2">8.3 Citations</a>
+
+      <a href="#t-reliability">9 · Errors, Rate Limits &amp; Retries</a>
+      <a href="#r-errors" class="lvl2">9.1 Error Types &amp; Status Codes</a>
+      <a href="#r-rates" class="lvl2">9.2 Rate-Limit Headers</a>
+      <a href="#r-retry" class="lvl2">9.3 Retries &amp; Idempotency</a>
+      <a href="#r-tokens" class="lvl2">9.4 Token Counting</a>
+
+      <a href="#t-sdk">10 · Models &amp; SDKs</a>
+      <a href="#s-models" class="lvl2">10.1 Model IDs &amp; Families</a>
+      <a href="#s-python" class="lvl2">10.2 Python SDK</a>
+      <a href="#s-ts" class="lvl2">10.3 TypeScript SDK</a>
+      <a href="#s-agent" class="lvl2">10.4 Claude Agent SDK</a>
+
+      <a href="#t-mcp">11 · MCP for Developers</a>
+      <a href="#t-prod">12 · Production Concerns</a>
+      <a href="#t-decision">13 · Decision Guides</a>
+      <a href="#t-materials">14 · Study Materials</a>
+      <a href="#t-plan">15 · Study Plan</a>
+      <a href="#t-tips">16 · Exam-Day Tips &amp; Traps</a>
+      <a href="#t-glossary">17 · Glossary</a>
+      <a href="#t-samples">18 · Worked Example Questions</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>Claude Certified Developer – Foundations</h1>
+      <p><b>CCDV-F</b>, from Anthropic's partner academy (anthropic-partners.skilljar.com). This page holds a fast <b>high-level overview</b> plus a <b>thorough, code-heavy guide</b> to the Claude developer surface: the Messages API, tool use, streaming, caching, extended thinking, the Batch and Files APIs, the Python/TypeScript SDKs, the Claude Agent SDK, and MCP. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>$125</b> USD</span>
+      <span class="pill"><b>53</b> questions</span>
+      <span class="pill"><b>120</b> minutes</span>
+      <span class="pill"><b>720</b>/1000 to pass</span>
+      <span class="pill">valid <b>12 months</b></span>
+      <span class="pill">8 weighted domains</span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>Claude Certified Developer – Foundations</b> exam is Anthropic's entry-level credential for engineers who build applications on top of Claude: calling the Messages API directly, wiring up tool use, streaming responses to a UI, managing multi-turn conversations, and choosing between the raw API, an official SDK, the Claude Agent SDK, or Claude Code for a given job. It is a new program, run through Anthropic's academy partner Skilljar rather than a page on anthropic.com/careers-style branding — expect it to evolve faster than a mature vendor exam.</p>
+      <p>Unlike a scenario-heavy cloud-architecture exam, this is closer to a <b>working-knowledge quiz for API developers</b>: request/response shapes, parameter names, event sequences, and "what does this code do / what's wrong with it" style items are likely to dominate, based on the recommended background (Python or TypeScript fluency, comfort with REST APIs) that third-party write-ups report.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> Engineers who already write code against REST APIs and want to formalize what they know about the Claude API surface — the Messages API, tool use, streaming, the SDKs, and MCP. It is not a prompt-engineering or AI-safety-policy exam; it is a builder's exam. Full detail in <a href="#t-exam">§1 Exam Details</a>.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Price</td><td>125 USD</td></tr>
+        <tr><td>Pre-exam requirement</td><td>Review the Exam Guide, Certification Terms &amp; Conditions, and Anthropic Certification Exam Policy before your session</td></tr>
+        <tr><td>Items</td><td>53, multiple-choice and multiple-response (each item states how many responses to select)</td></tr>
+        <tr><td>Domains</td><td>8, weighted — see <a class="jump" href="#ov-blueprint">Official Exam Blueprint</a> below</td></tr>
+        <tr><td>Time</td><td>120 minutes</td></tr>
+        <tr><td>Passing score</td><td>Scaled score of 720, on a scale of 100–1,000</td></tr>
+        <tr><td>Validity</td><td>12 months from the date the credential is awarded</td></tr>
+        <tr><td>Delivery</td><td>Proctored: online proctored and/or test center, per program policy. Scheduled through the Anthropic Partner Academy and <b>Pearson VUE</b></td></tr>
+        <tr><td>Result reporting</td><td>Pass/fail with scaled score (100–1,000), plus percent-correct by domain on the score report</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details</a></p>
+    </section>
+
+    <section id="ov-blueprint">
+      <h2>Official Exam Blueprint</h2>
+      <p>These numbers are quoted directly from Anthropic's official <b>CCDV-F Exam Guide</b> — there is a published, weighted blueprint of eight domains, not just a domain count. The guide is subject to change; re-check the current PDF on anthropic-partners.skilljar.com before booking.</p>
+      <table>
+        <tr><th>#</th><th>Domain</th><th>Weight</th></tr>
+        <tr><td>1</td><td>Agents and Workflows</td><td>14.7%</td></tr>
+        <tr><td>2</td><td>Applications and Integration</td><td><b>33.1%</b></td></tr>
+        <tr><td>3</td><td>Claude Code</td><td>3.1%</td></tr>
+        <tr><td>4</td><td>Eval, Testing, and Debugging</td><td>2.6%</td></tr>
+        <tr><td>5</td><td>Model Selection and Optimization</td><td>16.8%</td></tr>
+        <tr><td>6</td><td>Prompt and Context Engineering</td><td>11.0%</td></tr>
+        <tr><td>7</td><td>Security and Safety</td><td>8.1%</td></tr>
+        <tr><td>8</td><td>Tools and MCPs</td><td>10.6%</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">One domain is a third of the exam</span> <b>Applications and Integration alone is 33.1%</b> — roughly a third of all items — covering API mechanics, application design, software-engineering foundations, and configuration management. Weight your study time accordingly; see the domain map in <a class="jump" href="#t-blueprint">§0</a>.</div>
+      <h3>Sub-skill weights (where published)</h3>
+      <table>
+        <tr><th>Domain</th><th>Sub-skill</th><th>Weight</th></tr>
+        <tr><td rowspan="3">1 · Agents and Workflows</td><td>Agent Architecture</td><td>4.5%</td></tr>
+        <tr><td>Agent Construction with Claude</td><td>5.3%</td></tr>
+        <tr><td>Agent Patterns and Frameworks</td><td>4.9%</td></tr>
+        <tr><td rowspan="6">2 · Applications and Integration</td><td>Understanding Requirements</td><td>3.4%</td></tr>
+        <tr><td>Systems Life Cycle</td><td>2.8%</td></tr>
+        <tr><td>Claude API Mechanics</td><td>6.8%</td></tr>
+        <tr><td>Software Engineering Foundations</td><td>7.4%</td></tr>
+        <tr><td>Claude Application Design</td><td>8.6%</td></tr>
+        <tr><td>Configuration Management</td><td>4.1%</td></tr>
+        <tr><td>3 · Claude Code</td><td>Claude Code Operation</td><td>3.1%</td></tr>
+        <tr><td>4 · Eval, Testing, and Debugging</td><td>Debugging and Error Handling</td><td>2.6%</td></tr>
+        <tr><td rowspan="4">5 · Model Selection and Optimization</td><td>LLM Fundamentals</td><td>5.2%</td></tr>
+        <tr><td>Technical Fundamentals</td><td>6.1%</td></tr>
+        <tr><td>Model Selection and Tradeoffs</td><td>2.7%</td></tr>
+        <tr><td>Cost and Token Management</td><td>2.8%</td></tr>
+        <tr><td>6 · Prompt and Context Engineering</td><td>Context Engineering</td><td>3.8%</td></tr>
+      </table>
+      <p>The remaining sub-skills of Domain 6, and all sub-skills of Domains 7 (Security and Safety) and 8 (Tools and MCPs), were not cleanly extractable from the source PDF — only the domain-level weights above are reliable for those.</p>
+    </section>
+
+    <section id="ov-surface">
+      <h2>The Developer Surface Area</h2>
+      <p>This guide is organized around the <b>actual surface area a Claude developer touches</b>, from the raw HTTP request up to full agents, rather than around the eight official domain names — that organization reads better as a study path. The domain map in <a class="jump" href="#t-blueprint">§0</a> ties the two together, so you can also study by blueprint weight. Study the surface area below in this order — each layer depends on the one before it.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">Core</div><div class="nm">Messages API — request/response, roles, content blocks, stop reasons</div></div>
+        <div class="db"><div class="pct">Extend</div><div class="nm">Streaming, tool use, structured output, extended thinking</div></div>
+        <div class="db"><div class="pct">Scale</div><div class="nm">Prompt caching, Batch API, Files API, rate limits &amp; retries</div></div>
+        <div class="db"><div class="pct">Build</div><div class="nm">SDKs, Claude Agent SDK, MCP, production deployment</div></div>
+      </div>
+      <table>
+        <tr><th>Layer</th><th>What it covers</th><th>Deep dive</th></tr>
+        <tr><td><b>Messages API fundamentals</b></td><td>Stateless request/response shape, roles, content block types, system prompt, sampling params, stop_reason.</td><td><a class="jump" href="#t-messages">→ §2</a></td></tr>
+        <tr><td><b>Interaction patterns</b></td><td>Server-sent event streaming; tool use / function calling; structured JSON extraction; extended thinking.</td><td><a class="jump" href="#t-streaming">→ §3–6</a></td></tr>
+        <tr><td><b>Scale &amp; cost</b></td><td>Prompt caching; the asynchronous Batch API; the Files API, vision, and citations; errors, rate limits, retries, token counting.</td><td><a class="jump" href="#t-caching">→ §7–9</a></td></tr>
+        <tr><td><b>Build &amp; ship</b></td><td>Model selection; the Python and TypeScript SDKs; the Claude Agent SDK; MCP servers; production concerns.</td><td><a class="jump" href="#t-sdk">→ §10–12</a></td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Study by domain instead?</span> Use <a class="jump" href="#t-blueprint">§0's domain map</a> to jump straight to the sections that cover a given official domain, weighted by how much of the exam it's worth.</div>
+    </section>
+
+    <section id="ov-services">
+      <h2>Core API Snapshot</h2>
+      <p>If you can read and predict the output of every snippet below, you cover most of what this exam is likely to test.</p>
+      <div class="grid">
+        <div class="card"><h4>Messages</h4><code>POST /v1/messages</code> — model, max_tokens, messages, optional system/tools/stream. <a class="jump" href="#t-messages">→ details</a></div>
+        <div class="card"><h4>Streaming</h4>SSE event types: message_start → content_block_start/delta/stop (×N) → message_delta → message_stop. <a class="jump" href="#t-streaming">→ details</a></div>
+        <div class="card"><h4>Tool Use</h4>tool_use block → you run the function → tool_result block back in a user turn. <a class="jump" href="#t-tools">→ details</a></div>
+        <div class="card"><h4>Caching</h4><code>cache_control: {"type":"ephemeral"}</code> on a content block. <a class="jump" href="#t-caching">→ details</a></div>
+        <div class="card"><h4>Batch</h4><code>POST /v1/messages/batches</code> — async, ~50% cheaper, up to 24h turnaround. <a class="jump" href="#b-batch">→ details</a></div>
+        <div class="card"><h4>MCP</h4>Standard protocol for tools/resources/prompts over stdio or HTTP. <a class="jump" href="#t-mcp">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-sdk">→ Full SDK setup, side by side, in §10</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials</h2>
+      <p>This certification is new (2025-era) and there is not yet a mature third-party practice-exam ecosystem the way there is for AWS. Be conservative: the highest-value study time is spent in Anthropic's own primary documentation and cookbooks, not in unverified "practice exam" listings.</p>
+      <div class="consensus"><b>The reliable stack:</b> docs.claude.com (the Messages API reference, guides, and API changelog) → the <a href="https://github.com/anthropics/anthropic-cookbook">Anthropic Cookbook</a> on GitHub for runnable examples → Anthropic's own courses on anthropic-partners.skilljar.com (the same platform hosting this exam) → modelcontextprotocol.io for MCP. Treat anything else, especially paid "CCDV-F practice question" bundles, with skepticism until you've verified the seller against Anthropic's own materials.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources and cautions (§14)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>This is a hands-on exam subject — reading docs without running code will not build the pattern recognition the exam rewards.</p>
+      <ol>
+        <li><b>Week 1:</b> curl the Messages API directly, no SDK. Learn the raw JSON shapes for requests, responses, streaming events, and errors.</li>
+        <li><b>Week 2:</b> switch to the Python and TypeScript SDKs; add tool use, then prompt caching, then extended thinking. Read every stop_reason your code hits.</li>
+        <li><b>Week 3:</b> build a tiny MCP server, wire it into a client, then run the Batch API on a handful of requests and read the results JSONL. Review the Cram Jam and the worked examples.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed day-by-day plan (§15)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§16)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 0 DOMAIN MAP ---------- -->
+    <section id="t-blueprint">
+      <h2>0 · Domain-to-Section Map</h2>
+      <p>This guide is organized by <a class="jump" href="#ov-surface">developer surface area</a>, not by the eight official domain names — that reads better as a linear study path. Use the table below to study by <b>blueprint weight</b> instead: find your weakest domain, jump to the sections that cover it.</p>
+      <table>
+        <tr><th>Domain (weight)</th><th>Covered in</th></tr>
+        <tr><td>1 · Agents and Workflows (14.7%)</td><td><a class="jump" href="#tools-multi">§4.3 Multi-Step Tool Use</a>, <a class="jump" href="#s-agent">§10.4 Claude Agent SDK</a>, <a class="jump" href="#t-decision">§13 Decision Guides</a></td></tr>
+        <tr><td>2 · Applications and Integration (33.1%)</td><td><a class="jump" href="#t-messages">§2 Messages API</a>, <a class="jump" href="#t-reliability">§9 Errors, Rate Limits &amp; Retries</a>, <a class="jump" href="#t-sdk">§10 Models &amp; SDKs</a>, <a class="jump" href="#t-prod">§12 Production Concerns</a>, <a class="jump" href="#t-decision">§13 Decision Guides</a></td></tr>
+        <tr><td>3 · Claude Code (3.1%)</td><td><a class="jump" href="#s-agent">§10.4 Claude Agent SDK</a> (Claude Code comparison), <a class="jump" href="#t-decision">§13 Decision Guides</a></td></tr>
+        <tr><td>4 · Eval, Testing, and Debugging (2.6%)</td><td><a class="jump" href="#t-prod">§12 Production Concerns</a> (eval &amp; regression testing), <a class="jump" href="#t-reliability">§9 Errors, Rate Limits &amp; Retries</a>, <a class="jump" href="#t-samples">§18 Worked Examples</a> (code-reading / bug-spotting items)</td></tr>
+        <tr><td>5 · Model Selection and Optimization (16.8%)</td><td><a class="jump" href="#s-models">§10.1 Model IDs &amp; Families</a>, <a class="jump" href="#t-decision">§13 Decision Guides</a>, <a class="jump" href="#t-caching">§7 Prompt Caching</a>, <a class="jump" href="#r-tokens">§9.4 Token Counting</a></td></tr>
+        <tr><td>6 · Prompt and Context Engineering (11.0%)</td><td><a class="jump" href="#m-system">§2.4 System Prompt</a>, <a class="jump" href="#t-thinking">§6 Extended Thinking</a>, <a class="jump" href="#t-caching">§7 Prompt Caching</a></td></tr>
+        <tr><td>7 · Security and Safety (8.1%)</td><td><a class="jump" href="#t-prod">§12 Production Concerns</a> (safety &amp; guardrails, secrets handling, PII)</td></tr>
+        <tr><td>8 · Tools and MCPs (10.6%)</td><td><a class="jump" href="#t-tools">§4 Tool Use / Function Calling</a>, <a class="jump" href="#t-mcp">§11 MCP for Developers</a></td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Two facts that should change your study plan</span>
+        <p><b>Domain 2, Applications and Integration, is 33.1% of the exam on its own</b> — by far the heaviest domain, spanning API mechanics, application design, software-engineering foundations, and configuration management. If you only have time to master one area deeply, this is it.</p>
+        <p><b>Domains 3 and 4 are tiny by weight</b> — Claude Code is 3.1% and Eval/Testing/Debugging is 2.6%, under 6% of the exam combined. That is a little surprising given the credential explicitly says it validates "designing and running evals, debugging failure modes through trace analysis, and validating structured output." Don't skip those skills because the domain weight looks small — the tension between what the credential claims to validate and how few items it dedicates to it is worth knowing about going in, not smoothing over.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details</h2>
+      <div class="callout note"><span class="lbl">Source: Anthropic's official CCDV-F Exam Guide</span>
+        <p>The facts in this section are quoted from Anthropic's official <b>CCDV-F Exam Guide PDF</b> (linked from anthropic-partners.skilljar.com): the exam costs <b>$125 USD</b>; candidates must review the Exam Guide, the Certification Terms and Conditions, and the Anthropic Certification Exam Policy before their session; there are <b>53 items</b> (multiple-choice and multiple-response, each stating how many responses to select) across <b>8 weighted domains</b> (see <a class="jump" href="#ov-blueprint">Official Exam Blueprint</a>); a <b>120-minute</b> time limit; delivery is <b>proctored — online proctored and/or test center, per program policy</b>; a passing score is a scaled <b>720</b> on a 100–1,000 scale; the credential is valid <b>12 months</b> from the date it's awarded; and the score report gives pass/fail plus <b>percent-correct by domain</b>.</p>
+        <p>This program is still young and the guide is subject to change. <b>Before you book, re-check the current Exam Guide PDF</b> on anthropic-partners.skilljar.com rather than relying solely on this page.</p>
+      </div>
+
+      <h3>What the exam validates</h3>
+      <p>Per the Exam Guide, CCDV-F validates that a candidate can <b>build with Claude</b> — including designing and running evals, debugging failure modes through trace analysis, and validating structured output — not just recall API syntax.</p>
+
+      <h3>Closed-book rules</h3>
+      <ul>
+        <li>Proctored delivery: online proctored and/or test center, per program policy. Registration and scheduling run through the Anthropic Partner Academy and <b>Pearson VUE</b>: you create a Pearson VUE account from the confirmation email, then choose either online proctoring or a Pearson test center.</li>
+        <li><b>No Claude, no documentation, no browser tabs, no external tools</b> — you cannot look anything up mid-exam. This is the opposite of how you actually work as a Claude developer day to day, so the exam is testing recall, not lookup speed.</li>
+        <li>Standard proctoring hygiene applies: quiet private room, valid photo ID, webcam, no notes, no second monitor, no phone in reach.</li>
+      </ul>
+
+      <h3>Target candidate (reported)</h3>
+      <p>Python or TypeScript fluency and comfort working against REST APIs. This tracks with the weight the blueprint puts on Applications and Integration (§0) — API mechanics and application design rather than pure architecture-scenario reasoning.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 MESSAGES API ---------- -->
+    <section id="t-messages">
+      <h2>2 · The Messages API</h2>
+      <p>Everything else in this guide — streaming, tools, caching, thinking, batches — is a variation on one endpoint: <code>POST https://api.anthropic.com/v1/messages</code>. Master its shape first.</p>
+
+      <h3 id="m-shape">2.1 · Request Shape &amp; Roles</h3>
+      <p>A minimal request needs a <code>model</code>, a <code>max_tokens</code> budget, and a <code>messages</code> array. Every message has a <code>role</code> of either <code>user</code> or <code>assistant</code> — there is <b>no "system" role inside <code>messages</code></b>; the system prompt is a separate top-level field (see <a class="jump" href="#m-system">§2.4</a>).</p>
+      <div class="card">
+        <h4>Minimal request (curl)</h4>
+        <pre>curl https://api.anthropic.com/v1/messages \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "content-type: application/json" \
+  -d '{
+    "model": "claude-sonnet-4-5-20250929",
+    "max_tokens": 1024,
+    "messages": [
+      {"role": "user", "content": "Explain what a stop_reason is, in one sentence."}
+    ]
+  }'</pre>
+      </div>
+      <div class="card">
+        <h4>Response shape</h4>
+        <pre>{
+  "id": "msg_01XyZ...",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-4-5-20250929",
+  "content": [
+    { "type": "text", "text": "A stop_reason tells you why the model stopped generating." }
+  ],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": { "input_tokens": 21, "output_tokens": 14 }
+}</pre>
+        <p>Required request headers are <code>x-api-key</code> (or an OAuth bearer token, depending on how your key was issued), <code>anthropic-version</code> (a date string pinning the API version), and <code>content-type: application/json</code>. The response's <code>content</code> is always an <b>array of content blocks</b>, never a bare string — a common code-reading trap on this exam.</p>
+      </div>
+
+      <h3 id="m-content">2.2 · Content Blocks</h3>
+      <p>Both requests and responses use content blocks instead of plain strings, so a single turn can mix text with images, documents, tool calls, and reasoning.</p>
+      <table>
+        <tr><th>Block type</th><th>Appears in</th><th>Purpose</th></tr>
+        <tr><td><code>text</code></td><td>Request &amp; response</td><td>Plain text. A message's <code>content</code> can also just be a bare string, which the API treats as a single text block — shorthand for the simple case.</td></tr>
+        <tr><td><code>image</code></td><td>Request (user turn)</td><td>Vision input, as base64 bytes or a Files API reference.</td></tr>
+        <tr><td><code>document</code></td><td>Request (user turn)</td><td>PDF input; can enable <code>citations</code>.</td></tr>
+        <tr><td><code>tool_use</code></td><td>Response (assistant turn)</td><td>The model's request to call a function, with an <code>id</code>, <code>name</code>, and parsed <code>input</code>.</td></tr>
+        <tr><td><code>tool_result</code></td><td>Request (user turn)</td><td>Your function's output, keyed back to a <code>tool_use_id</code>.</td></tr>
+        <tr><td><code>thinking</code> / <code>redacted_thinking</code></td><td>Response (assistant turn)</td><td>Extended-thinking reasoning trace, only when the <code>thinking</code> param is enabled.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Code-reading trap</span> <code>message.content[0].text</code> works only if you know the first block is text. A response that used tool use will have a <code>tool_use</code> block (possibly after a leading <code>text</code> block explaining the plan) — indexing blindly into <code>content[0]</code> is a common source of bugs the exam likes to test.</div>
+
+      <h3 id="m-state">2.3 · Multi-Turn State (the API is stateless)</h3>
+      <p>The Messages API has <b>no server-side session or conversation memory</b>. Every call is independent; "multi-turn" simply means <i>you</i> resend the entire growing <code>messages</code> array each time, including the assistant's own prior replies verbatim.</p>
+      <div class="card">
+        <h4>Turn 2 resends turn 1 in full</h4>
+        <pre>{
+  "model": "claude-sonnet-4-5-20250929",
+  "max_tokens": 1024,
+  "messages": [
+    {"role": "user", "content": "What's the capital of France?"},
+    {"role": "assistant", "content": [{"type": "text", "text": "Paris."}]},
+    {"role": "user", "content": "What's its population?"}
+  ]
+}</pre>
+        <p>Drop the earlier turns and Claude has no idea "its" refers to Paris. This is also why <a class="jump" href="#t-caching">prompt caching</a> matters so much in practice — resending a long history on every turn is expensive without it.</p>
+      </div>
+      <div class="callout tip"><span class="lbl">Roles must alternate</span> <code>messages</code> should alternate <code>user</code>/<code>assistant</code> starting with <code>user</code> (consecutive same-role messages are allowed and get concatenated by convention, but a well-formed conversation alternates). The final message does not have to be from the user — ending on an <code>assistant</code> message is the standard way to <b>prefill</b> the start of Claude's next reply.</div>
+
+      <h3 id="m-system">2.4 · System Prompt</h3>
+      <p>The system prompt is a <b>top-level <code>system</code> field</b>, not a message with <code>role: "system"</code>. It sets persona, instructions, and constraints that apply to the whole conversation and is not part of the alternating user/assistant turn structure.</p>
+      <div class="card">
+        <h4>System prompt as a top-level field</h4>
+        <pre>{
+  "model": "claude-sonnet-4-5-20250929",
+  "max_tokens": 1024,
+  "system": "You are a terse API support bot. Answer in one sentence.",
+  "messages": [
+    {"role": "user", "content": "How do I stream a response?"}
+  ]
+}</pre>
+        <p><code>system</code> can also be an array of content blocks (typically <code>text</code> blocks), which is how you attach <code>cache_control</code> to part of a long system prompt — see <a class="jump" href="#t-caching">§7</a>.</p>
+      </div>
+
+      <h3 id="m-params">2.5 · Sampling Params &amp; Stop Sequences</h3>
+      <table>
+        <tr><th>Param</th><th>Required?</th><th>What it does</th></tr>
+        <tr><td><code>max_tokens</code></td><td><b>Required</b></td><td>Hard cap on tokens generated in this response. It is a ceiling, not a target — the model may stop earlier for other reasons.</td></tr>
+        <tr><td><code>temperature</code></td><td>Optional (0–1)</td><td>Sampling randomness. Lower = more deterministic/focused; higher = more varied. Default is moderate; use low values (near 0) for extraction/classification tasks.</td></tr>
+        <tr><td><code>top_p</code> / <code>top_k</code></td><td>Optional</td><td>Alternative/complementary sampling controls (nucleus and top-k sampling). Typically leave at defaults unless you have a specific reason to tune them.</td></tr>
+        <tr><td><code>stop_sequences</code></td><td>Optional</td><td>An array of strings; generation halts the moment one is produced, and the sequence itself is not included in the output.</td></tr>
+      </table>
+
+      <h3 id="m-stop">2.6 · stop_reason Values</h3>
+      <table>
+        <tr><th>stop_reason</th><th>Meaning</th></tr>
+        <tr><td><code>end_turn</code></td><td>Claude finished naturally — the normal, successful case.</td></tr>
+        <tr><td><code>max_tokens</code></td><td>Hit the <code>max_tokens</code> ceiling before finishing. The response is likely truncated mid-thought; increase the budget or handle partial output.</td></tr>
+        <tr><td><code>stop_sequence</code></td><td>One of your <code>stop_sequences</code> strings was generated.</td></tr>
+        <tr><td><code>tool_use</code></td><td>Claude wants to call one or more tools; the response contains <code>tool_use</code> block(s) and you must respond with matching <code>tool_result</code> block(s) to continue.</td></tr>
+        <tr><td><code>pause_turn</code></td><td>Used with certain long-running/agentic flows (e.g. server-side tools) where the turn is paused mid-way and should be continued by sending the conversation back as-is.</td></tr>
+        <tr><td><code>refusal</code></td><td>Claude declined to generate content for policy reasons.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Most common bug</span> Treating every response as final text. If you don't branch on <code>stop_reason == "tool_use"</code>, your tool-use loop silently stops after one turn and never actually executes the function the model asked for.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 3 STREAMING ---------- -->
+    <section id="t-streaming">
+      <h2>3 · Streaming (Server-Sent Events)</h2>
+      <p>Set <code>"stream": true</code> to receive the response incrementally as a Server-Sent Events (SSE) stream instead of one JSON blob. Each SSE frame has an <code>event:</code> name and a <code>data:</code> JSON payload.</p>
+      <div class="card">
+        <h4>Event sequence for a plain-text reply</h4>
+        <pre>event: message_start
+data: {"type":"message_start","message":{"id":"msg_01...","role":"assistant","content":[],"stop_reason":null,"usage":{"input_tokens":21,"output_tokens":1}}}
+
+event: content_block_start
+data: {"type":"content_block_start","index":0,"content_block":{"type":"text","text":""}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"A "}}
+
+event: content_block_delta
+data: {"type":"content_block_delta","index":0,"delta":{"type":"text_delta","text":"stop_reason "}}
+
+event: content_block_stop
+data: {"type":"content_block_stop","index":0}
+
+event: message_delta
+data: {"type":"message_delta","delta":{"stop_reason":"end_turn","stop_sequence":null},"usage":{"output_tokens":14}}
+
+event: message_stop
+data: {"type":"message_stop"}</pre>
+        <p>Occasional <code>ping</code> events keep the connection alive and can be ignored. Errors mid-stream arrive as an <code>error</code> event rather than an HTTP error code, since the HTTP response already started.</p>
+      </div>
+      <ul>
+        <li><b>Deltas are typed.</b> A text block streams <code>text_delta</code> chunks; a tool_use block's input streams as <code>input_json_delta</code> chunks containing <i>partial</i> JSON fragments you must concatenate and parse only once complete; extended-thinking blocks stream <code>thinking_delta</code> (and a final <code>signature_delta</code>).</li>
+        <li><b>Multiple content blocks each get their own index.</b> A response with a leading text block and a following <code>tool_use</code> block streams block 0's events fully, then <code>content_block_start</code> for index 1, and so on.</li>
+        <li>Both SDKs offer a higher-level streaming helper (Python: <code>client.messages.stream(...)</code> as a context manager with a <code>.text_stream</code> iterator; TypeScript: an async iterable / event-emitter interface) so you don't have to hand-parse SSE frames yourself in normal application code.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Trap</span> Don't try to <code>JSON.parse()</code> each <code>input_json_delta</code> fragment on its own — it's a partial string and will not be valid JSON until all fragments for that block are concatenated.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 4 TOOL USE ---------- -->
+    <section id="t-tools">
+      <h2>4 · Tool Use / Function Calling</h2>
+      <p>Tool use lets Claude call functions you define — looking up data, performing calculations, or taking an action — rather than only generating text. Claude never executes anything itself; it only ever asks you to.</p>
+
+      <h3 id="tools-cycle">4.1 · The Tool Use Cycle</h3>
+      <ol>
+        <li>You send a request with a <code>tools</code> array describing available functions.</li>
+        <li>Claude replies with <code>stop_reason: "tool_use"</code> and one or more <code>tool_use</code> content blocks, each with an <code>id</code>, a <code>name</code>, and a parsed <code>input</code> object matching your schema.</li>
+        <li>Your application code actually runs the function with that input.</li>
+        <li>You send a new request with the full history so far, plus a new <code>user</code> message containing a <code>tool_result</code> block for each <code>tool_use_id</code>, holding the function's output.</li>
+        <li>Claude continues — either with a final text answer (<code>end_turn</code>) or by requesting another tool call.</li>
+      </ol>
+      <div class="card">
+        <h4>Tool definition</h4>
+        <pre>{
+  "name": "get_weather",
+  "description": "Get the current weather for a given city.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "location": { "type": "string", "description": "City and state, e.g. San Francisco, CA" },
+      "unit": { "type": "string", "enum": ["celsius", "fahrenheit"] }
+    },
+    "required": ["location"]
+  }
+}</pre>
+        <p>The schema is standard JSON Schema. Claude uses the <code>description</code> fields — on the tool and on each property — to decide both <i>whether</i> to call the tool and <i>what</i> to put in each field, so vague descriptions are a common source of wrong tool calls.</p>
+      </div>
+      <div class="card">
+        <h4>Claude's tool_use response</h4>
+        <pre>{
+  "content": [
+    { "type": "tool_use", "id": "toolu_01A...", "name": "get_weather",
+      "input": { "location": "San Francisco, CA", "unit": "celsius" } }
+  ],
+  "stop_reason": "tool_use"
+}</pre>
+      </div>
+      <div class="card">
+        <h4>Sending the tool_result back</h4>
+        <pre>{
+  "model": "claude-sonnet-4-5-20250929",
+  "max_tokens": 1024,
+  "tools": [ /* same tools array as before */ ],
+  "messages": [
+    {"role": "user", "content": "What's the weather in SF?"},
+    {"role": "assistant", "content": [
+      {"type": "tool_use", "id": "toolu_01A...", "name": "get_weather",
+       "input": {"location": "San Francisco, CA", "unit": "celsius"}}
+    ]},
+    {"role": "user", "content": [
+      {"type": "tool_result", "tool_use_id": "toolu_01A...", "content": "15°C, partly cloudy"}
+    ]}
+  ]
+}</pre>
+        <p>The <code>tools</code> array must be resent on this follow-up call too — remember, the API is stateless (§2.3). A <code>tool_result</code> can also carry <code>"is_error": true</code> when the function itself failed, so Claude can react (retry differently, apologize, ask for clarification) instead of treating a stack trace as real data.</p>
+      </div>
+
+      <h3 id="tools-def">4.2 · Tool Definitions &amp; tool_choice</h3>
+      <table>
+        <tr><th><code>tool_choice</code></th><th>Behavior</th></tr>
+        <tr><td><code>{"type": "auto"}</code></td><td>Default. Claude decides whether to use a tool or answer directly.</td></tr>
+        <tr><td><code>{"type": "any"}</code></td><td>Claude must call <i>some</i> tool, but you don't pick which one.</td></tr>
+        <tr><td><code>{"type": "tool", "name": "get_weather"}</code></td><td>Force this specific tool. The classic technique for reliable structured extraction — see §5.</td></tr>
+        <tr><td><code>{"type": "none"}</code></td><td>Disable tool use for this call even if <code>tools</code> is present.</td></tr>
+      </table>
+
+      <h3 id="tools-multi">4.3 · Parallel &amp; Multi-Step Tool Use</h3>
+      <p>A single response can contain <b>multiple <code>tool_use</code> blocks</b> when Claude decides several independent calls are needed at once (e.g. checking weather in three cities). Run them all, then return all their <code>tool_result</code> blocks together in one follow-up <code>user</code> message, matched by <code>tool_use_id</code> — order inside the array doesn't have to match the call order, since each result is keyed explicitly.</p>
+      <p>Multi-step tool use is simply this cycle repeated: keep looping "send request → get tool_use → run function → send tool_result" until <code>stop_reason</code> comes back <code>end_turn</code>. This loop is exactly what the Claude Agent SDK and Claude Code automate for you (§10.4).</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 5 STRUCTURED OUTPUTS ---------- -->
+    <section id="t-structured">
+      <h2>5 · Structured Outputs</h2>
+      <p>Three ways to get reliably-shaped data out of Claude, roughly in order of how much control they give you:</p>
+      <table>
+        <tr><th>Approach</th><th>How it works</th><th>When to use</th></tr>
+        <tr><td><b>Forced single-tool extraction</b></td><td>Define one tool whose <code>input_schema</code> <i>is</i> your desired output shape, and set <code>tool_choice</code> to force that tool. Claude's <code>tool_use.input</code> is then your structured object, already schema-validated by the model's own JSON generation.</td><td>The most robust, well-established pattern for "give me JSON matching this shape" today — works on every model version, no special beta flags.</td></tr>
+        <tr><td><b>Prompted JSON + parsing</b></td><td>Instruct Claude in the system prompt to reply with only JSON matching a described shape, then <code>json.loads()</code>/<code>JSON.parse()</code> the text block yourself, with a repair/retry step for malformed output.</td><td>Quick prototypes, or models/paths where forced tool choice isn't convenient. Least reliable of the three — budget for parse failures.</td></tr>
+        <tr><td><b>Schema-constrained output modes</b></td><td>Anthropic's docs (docs.claude.com) describe additional structured-output capabilities beyond forced tool choice. Check the current API reference for exact parameter names and availability before relying on one in production or on the exam.</td><td>Whenever available for your model/use case and you want generation itself constrained to a schema, not just requested to follow one.</td></tr>
+      </table>
+      <div class="card">
+        <h4>Forced single-tool extraction, end to end</h4>
+        <pre>tools = [{
+    "name": "extract_invoice",
+    "description": "Extract structured fields from an invoice.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "vendor": {"type": "string"},
+            "total_cents": {"type": "integer"},
+            "due_date": {"type": "string", "description": "ISO 8601 date"}
+        },
+        "required": ["vendor", "total_cents", "due_date"]
+    }
+}]
+
+response = client.messages.create(
+    model="claude-sonnet-4-5-20250929",
+    max_tokens=512,
+    tools=tools,
+    tool_choice={"type": "tool", "name": "extract_invoice"},
+    messages=[{"role": "user", "content": f"Extract fields from:\n\n{invoice_text}"}],
+)
+
+invoice = response.content[0].input  # already a dict matching the schema</pre>
+      </div>
+      <div class="callout tip"><span class="lbl">Why this beats prompted JSON</span> With forced tool choice, Claude's output is generated against the JSON Schema at the API layer, so you skip the fragile "hope it doesn't wrap the JSON in a markdown fence or add a sentence before it" failure mode of plain prompted JSON.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 6 EXTENDED THINKING ---------- -->
+    <section id="t-thinking">
+      <h2>6 · Extended Thinking</h2>
+      <p>Extended thinking gives Claude a visible scratchpad for working through hard problems before answering, on models that support it. Enable it with a <code>thinking</code> parameter carrying a token budget.</p>
+      <div class="card">
+        <h4>Enabling extended thinking</h4>
+        <pre>{
+  "model": "claude-opus-4-1-20250805",
+  "max_tokens": 4096,
+  "thinking": { "type": "enabled", "budget_tokens": 2048 },
+  "messages": [
+    {"role": "user", "content": "A train leaves at 2pm going 60mph, another at 3pm going 75mph on the same route. When does the second catch the first?"}
+  ]
+}</pre>
+      </div>
+      <div class="card">
+        <h4>Response includes a thinking block before the answer</h4>
+        <pre>{
+  "content": [
+    { "type": "thinking", "thinking": "Let d1(t)=60t, d2(t)=75(t-1)...", "signature": "EqQBCgYI..." },
+    { "type": "text", "text": "The second train catches the first at 6pm." }
+  ],
+  "stop_reason": "end_turn"
+}</pre>
+      </div>
+      <ul>
+        <li><code>budget_tokens</code> is a target ceiling for the thinking block and must be less than <code>max_tokens</code>; give it real headroom (low four-figure token budgets, not a token or two) or thinking barely engages.</li>
+        <li>When thinking is enabled, sampling is constrained — you generally cannot freely tune <code>temperature</code>/<code>top_p</code>/<code>top_k</code> the way you can with thinking off. Verify current constraints in the docs before relying on a specific combination.</li>
+        <li>If you continue a multi-turn or tool-use conversation, you must <b>pass the thinking block(s) back unmodified</b> alongside the rest of the assistant turn — Claude uses the preserved reasoning (and its <code>signature</code>, a verification token) to stay consistent across turns.</li>
+        <li>Sometimes a <code>redacted_thinking</code> block appears instead of <code>thinking</code> — the reasoning was flagged internally and its content is encrypted rather than shown, but it must still be passed back on later turns exactly like a normal thinking block.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">When to use it</span> Extended thinking helps most on multi-step reasoning, math, and planning tasks. It costs more output tokens and latency, so leaving it off for straightforward extraction/classification/formatting tasks is usually the right call — see the decision table in <a class="jump" href="#t-decision">§13</a>.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 7 PROMPT CACHING ---------- -->
+    <section id="t-caching">
+      <h2>7 · Prompt Caching</h2>
+      <p>Prompt caching lets you mark a prefix of your request — typically a long system prompt, a big set of few-shot examples, or a large document — so Anthropic can reuse the already-processed version on a later call instead of reprocessing it from scratch.</p>
+      <div class="card">
+        <h4>Marking a block cacheable</h4>
+        <pre>{
+  "model": "claude-sonnet-4-5-20250929",
+  "max_tokens": 1024,
+  "system": [
+    { "type": "text",
+      "text": "<50 pages of product documentation the assistant should always have>",
+      "cache_control": { "type": "ephemeral" } }
+  ],
+  "messages": [
+    {"role": "user", "content": "How do I reset a customer's password?"}
+  ]
+}</pre>
+      </div>
+      <ul>
+        <li><b>Where it goes:</b> <code>cache_control</code> can be attached to blocks in <code>system</code>, <code>messages</code>, and <code>tools</code>. Everything up to and including the last cache-marked block is treated as one cacheable prefix.</li>
+        <li><b>Minimum size:</b> a block must be reasonably long to be worth caching — Anthropic enforces a minimum cacheable prefix length that varies by model tier; check the current docs for the exact token floor before assuming a short prompt will actually cache.</li>
+        <li><b>Cost shape:</b> writing to the cache costs a premium over a normal input token on that call; reading a cache hit on a later call costs a large discount versus a normal input token. Net win whenever the same prefix is reused more than once or twice.</li>
+        <li><b>Usage fields:</b> the response's <code>usage</code> object reports <code>cache_creation_input_tokens</code> and <code>cache_read_input_tokens</code> separately from plain <code>input_tokens</code>, so you can verify hits/misses instead of guessing.</li>
+        <li><b>TTL:</b> a cache entry is short-lived by default (on the order of minutes) and refreshes on reuse; an extended-TTL option exists for longer-lived caches — verify current durations in the docs, they are the kind of number this exam's own sources warn changes.</li>
+      </ul>
+      <div class="callout trap"><span class="lbl">Trap</span> Caching only pays off if the <i>prefix</i> is byte-for-byte identical across calls. Interpolating a timestamp or a user ID into the middle of your cached system prompt busts the cache on every request — put anything that varies <i>after</i> the cached block, not inside it.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 8 BATCH / FILES / VISION / CITATIONS ---------- -->
+    <section id="t-batch">
+      <h2>8 · Batch, Files, Vision &amp; Citations</h2>
+
+      <h3 id="b-batch">8.1 · Batch API</h3>
+      <p>For large, non-urgent workloads (bulk classification, offline evaluation runs), the Batch API accepts many requests at once, processes them asynchronously, and returns results at a substantial cost discount versus calling <code>/v1/messages</code> once per item synchronously.</p>
+      <div class="card">
+        <h4>Submitting a batch</h4>
+        <pre>POST /v1/messages/batches
+{
+  "requests": [
+    { "custom_id": "row-1",
+      "params": { "model": "claude-haiku-4-5-20251001", "max_tokens": 256,
+                  "messages": [{"role": "user", "content": "Classify sentiment: 'Great product!'"}] } },
+    { "custom_id": "row-2",
+      "params": { "model": "claude-haiku-4-5-20251001", "max_tokens": 256,
+                  "messages": [{"role": "user", "content": "Classify sentiment: 'Terrible support.'"}] } }
+  ]
+}</pre>
+        <p>Each entry's <code>params</code> is exactly a normal Messages API request body. The response gives you a batch <code>id</code> and a <code>processing_status</code>; poll <code>GET /v1/messages/batches/{id}</code> until it reports completion, then fetch the JSONL results, one line per <code>custom_id</code>, each holding either a succeeded message or an error for that row.</p>
+      </div>
+      <p>Batches typically complete well within a day, and are the right default whenever your workload can tolerate that latency in exchange for materially lower cost — see the decision table in §13.</p>
+
+      <h3 id="b-files">8.2 · Files API &amp; Vision</h3>
+      <p>The Files API lets you upload an image, PDF, or other document once and reference it by ID across many requests, instead of re-encoding and re-sending the same base64 payload on every call.</p>
+      <div class="card">
+        <h4>Upload, then reference by file_id</h4>
+        <pre># upload once
+curl https://api.anthropic.com/v1/files \
+  -H "x-api-key: $ANTHROPIC_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -F "file=@invoice.pdf"
+# -> {"id": "file_01ABC...", "type": "file", "filename": "invoice.pdf", ...}</pre>
+        <pre>{
+  "model": "claude-sonnet-4-5-20250929",
+  "max_tokens": 1024,
+  "messages": [{
+    "role": "user",
+    "content": [
+      { "type": "document", "source": { "type": "file", "file_id": "file_01ABC..." } },
+      { "type": "text", "text": "Summarize this invoice." }
+    ]
+  }]
+}</pre>
+        <p>For plain vision without reuse, an <code>image</code> block can instead carry inline base64 bytes directly. Use the Files API when the same asset is reused across multiple calls, or when it's large enough that repeated inline base64 is wasteful.</p>
+      </div>
+
+      <h3 id="b-cite">8.3 · Citations</h3>
+      <p>When a <code>document</code> content block sets <code>"citations": {"enabled": true}</code>, Claude's text response can include citation metadata pointing back to the specific passage of the source document that supports each claim, instead of you having to trust an unverifiable summary.</p>
+      <div class="card">
+        <h4>Requesting citations on a document</h4>
+        <pre>{
+  "type": "document",
+  "source": { "type": "file", "file_id": "file_01ABC..." },
+  "citations": { "enabled": true }
+}</pre>
+        <p>The resulting text blocks carry per-sentence citation objects referencing the source document and location, which you can render as footnotes/highlights in a UI — useful anywhere hallucination risk on document Q&amp;A matters.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 9 ERRORS / RATE LIMITS / RETRIES / TOKENS ---------- -->
+    <section id="t-reliability">
+      <h2>9 · Errors, Rate Limits &amp; Retries</h2>
+
+      <h3 id="r-errors">9.1 · Error Types &amp; Status Codes</h3>
+      <div class="card">
+        <h4>Error response shape</h4>
+        <pre>{
+  "type": "error",
+  "error": { "type": "rate_limit_error", "message": "Number of request tokens has exceeded your per-minute rate limit." }
+}</pre>
+      </div>
+      <table>
+        <tr><th>HTTP status</th><th><code>error.type</code></th><th>Meaning</th></tr>
+        <tr><td>400</td><td><code>invalid_request_error</code></td><td>Malformed request — bad JSON, missing required field, invalid parameter value.</td></tr>
+        <tr><td>401</td><td><code>authentication_error</code></td><td>Missing or invalid API key.</td></tr>
+        <tr><td>403</td><td><code>permission_error</code></td><td>Key is valid but lacks permission for this resource/action.</td></tr>
+        <tr><td>404</td><td><code>not_found_error</code></td><td>Referenced resource doesn't exist (e.g. an unknown model ID, an expired file).</td></tr>
+        <tr><td>413</td><td><code>request_too_large</code></td><td>Request body exceeds the maximum allowed size.</td></tr>
+        <tr><td>429</td><td><code>rate_limit_error</code></td><td>You've exceeded a request- or token-based rate limit — see §9.2.</td></tr>
+        <tr><td>500</td><td><code>api_error</code></td><td>An unexpected error on Anthropic's side.</td></tr>
+        <tr><td>529</td><td><code>overloaded_error</code></td><td>The API is temporarily overloaded — safe and expected to retry with backoff.</td></tr>
+      </table>
+
+      <h3 id="r-rates">9.2 · Rate-Limit Headers</h3>
+      <p>Every response carries headers reporting your current standing against both request-count and token-count limits, so a well-behaved client can throttle itself before hitting a 429 rather than only reacting after the fact.</p>
+      <table>
+        <tr><th>Header family</th><th>Meaning</th></tr>
+        <tr><td><code>anthropic-ratelimit-requests-limit</code> / <code>-remaining</code> / <code>-reset</code></td><td>Requests-per-minute budget for your account/key tier.</td></tr>
+        <tr><td><code>anthropic-ratelimit-tokens-limit</code> / <code>-remaining</code> / <code>-reset</code></td><td>Combined input+output token-per-minute budget.</td></tr>
+        <tr><td><code>anthropic-ratelimit-input-tokens-*</code> / <code>anthropic-ratelimit-output-tokens-*</code></td><td>Separate input-token and output-token budgets, where applicable.</td></tr>
+        <tr><td><code>retry-after</code></td><td>Present on 429/529 responses — seconds to wait before retrying.</td></tr>
+      </table>
+
+      <h3 id="r-retry">9.3 · Retries &amp; Idempotency</h3>
+      <ul>
+        <li>Retry <b>429</b> and <b>529</b> (and transient network errors) with <b>exponential backoff and jitter</b>; both official SDKs do this automatically for a configurable number of attempts.</li>
+        <li><b>Do not</b> blindly retry <b>400</b>-class errors — the request itself is wrong and will fail identically every time until you fix it.</li>
+        <li>Respect the <code>retry-after</code> header when present instead of guessing a backoff interval.</li>
+        <li>For operations where an accidental duplicate call would be costly (e.g. triggering a side-effecting tool twice), design your own application-level idempotency around your tool execution layer — the safest place to dedupe is your own function-call handling, since a retried Messages API call around the same conversation state is not automatically deduplicated for you.</li>
+      </ul>
+
+      <h3 id="r-tokens">9.4 · Token Counting</h3>
+      <p>Before you send an expensive request, you can count how many input tokens it will consume without actually generating a response, using the same request body against a dedicated endpoint.</p>
+      <div class="card">
+        <h4>Counting tokens ahead of a call</h4>
+        <pre>POST /v1/messages/count_tokens
+{
+  "model": "claude-sonnet-4-5-20250929",
+  "messages": [{"role": "user", "content": "How many tokens is this?"}]
+}
+# -> {"input_tokens": 10}</pre>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 10 MODELS / SDKs ---------- -->
+    <section id="t-sdk">
+      <h2>10 · Models &amp; SDKs</h2>
+
+      <h3 id="s-models">10.1 · Model IDs &amp; Families</h3>
+      <p>Claude ships in three tiers that trade off capability against cost and latency, and model IDs encode the family, a version, and (usually) a release date.</p>
+      <table>
+        <tr><th>Family</th><th>Positioning</th></tr>
+        <tr><td><b>Opus</b></td><td>Highest capability, highest cost/latency — hardest reasoning, agentic, and coding tasks.</td></tr>
+        <tr><td><b>Sonnet</b></td><td>The default balance of capability, cost, and speed for most production workloads.</td></tr>
+        <tr><td><b>Haiku</b></td><td>Fastest and cheapest — high-volume, latency-sensitive, or simple classification/extraction tasks.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Don't memorize a specific ID as "the" current model</span> Model IDs (e.g. <code>claude-sonnet-4-5-20250929</code>) are versioned and dated, and new ones ship regularly — this guide's examples use plausible, correctly-shaped IDs to illustrate the naming pattern, not a promise of what's current. Always check <a href="https://docs.claude.com">docs.claude.com</a>'s models page for the live list, and prefer pinning to a dated ID (not a rolling alias) in production code you don't want to silently change behavior underneath you.</div>
+
+      <h3 id="s-python">10.2 · Python SDK</h3>
+      <div class="card">
+        <h4>Setup and a basic call</h4>
+        <pre>pip install anthropic</pre>
+        <pre>import anthropic
+
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY from the environment
+
+message = client.messages.create(
+    model="claude-sonnet-4-5-20250929",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Say hello in Haiku form."}],
+)
+print(message.content[0].text)</pre>
+      </div>
+      <div class="card">
+        <h4>Streaming with the context-manager helper</h4>
+        <pre>with client.messages.stream(
+    model="claude-sonnet-4-5-20250929",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Write a short poem about APIs."}],
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="", flush=True)
+    final_message = stream.get_final_message()</pre>
+      </div>
+
+      <h3 id="s-ts">10.3 · TypeScript SDK</h3>
+      <div class="card">
+        <h4>Setup and a basic call</h4>
+        <pre>npm install @anthropic-ai/sdk</pre>
+        <pre>import Anthropic from "@anthropic-ai/sdk";
+
+const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the environment
+
+const message = await client.messages.create({
+  model: "claude-sonnet-4-5-20250929",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Say hello in Haiku form." }],
+});
+console.log(message.content[0].text);</pre>
+      </div>
+      <div class="card">
+        <h4>Streaming with an async iterator</h4>
+        <pre>const stream = client.messages.stream({
+  model: "claude-sonnet-4-5-20250929",
+  max_tokens: 1024,
+  messages: [{ role: "user", content: "Write a short poem about APIs." }],
+});
+
+stream.on("text", (text) => process.stdout.write(text));
+const finalMessage = await stream.finalMessage();</pre>
+      </div>
+
+      <h3 id="s-agent">10.4 · Claude Agent SDK</h3>
+      <p>The Claude Agent SDK packages the same agent loop that powers Claude Code — model call → tool use → execute → repeat — into a library you can embed in your own application, instead of hand-rolling the tool-use cycle from §4 yourself. It manages context/conversation state, exposes built-in tools (reading/writing files, running shell commands), lets you register custom tools, supports connecting MCP servers, and enforces configurable permission modes over what the agent is allowed to do without asking.</p>
+      <div class="card">
+        <h4>Conceptual shape (verify exact API against current docs.claude.com)</h4>
+        <pre># Python
+from claude_agent_sdk import query
+
+async for message in query(prompt="Refactor the auth module to use async/await."):
+    print(message)</pre>
+        <pre>// TypeScript
+import { query } from "@anthropic-ai/claude-agent-sdk";
+
+for await (const message of query({ prompt: "Refactor the auth module to use async/await." })) {
+  console.log(message);
+}</pre>
+      </div>
+      <div class="callout note"><span class="lbl">Raw API vs SDK vs Agent SDK vs Claude Code</span> See the full decision table in <a class="jump" href="#t-decision">§13</a> — in short: raw API/SDK when <i>you</i> own the loop and want full control; Agent SDK when you want Claude Code's agent loop embedded inside <i>your own</i> product; Claude Code itself when you want a ready-made terminal/IDE coding agent, not a library.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 11 MCP ---------- -->
+    <section id="t-mcp">
+      <h2>11 · MCP for Developers</h2>
+      <p>The <b>Model Context Protocol (MCP)</b> is an open, JSON-RPC-based standard (see <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a>) for connecting an AI application to external tools, data, and prompt templates through a common interface, instead of writing bespoke integration code per data source per app.</p>
+
+      <h3>Three primitives</h3>
+      <table>
+        <tr><th>Primitive</th><th>Who invokes it</th><th>Purpose</th></tr>
+        <tr><td><b>Tools</b></td><td>The model</td><td>Executable functions the model can call — the MCP equivalent of the tool-use functions in §4, but defined once in a server and reusable across every MCP-aware client.</td></tr>
+        <tr><td><b>Resources</b></td><td>The application/user</td><td>Read-only, addressable data (a file, a database row, a URL) the app can attach as context — not something the model decides to call mid-conversation.</td></tr>
+        <tr><td><b>Prompts</b></td><td>The user</td><td>Reusable, parameterized prompt templates a user can explicitly invoke (e.g. a slash command), rather than something the model reaches for autonomously.</td></tr>
+      </table>
+
+      <h3>Building a minimal server (Python)</h3>
+      <div class="card">
+        <h4>A one-tool MCP server over stdio</h4>
+        <pre>pip install mcp</pre>
+        <pre>from mcp.server.fastmcp import FastMCP
+
+mcp = FastMCP("weather")
+
+@mcp.tool()
+def get_weather(location: str) -> str:
+    """Get the current weather for a location."""
+    return f"It's sunny in {location}."
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")</pre>
+      </div>
+
+      <h3>Transports</h3>
+      <table>
+        <tr><th>Transport</th><th>When to use</th></tr>
+        <tr><td><b>stdio</b></td><td>The client launches the server as a local subprocess and talks over stdin/stdout. Simplest option; the default for local tools, CLIs, and dev-machine integrations.</td></tr>
+        <tr><td><b>Streamable HTTP</b></td><td>The server runs remotely/independently and the client connects over HTTP; needed whenever the server isn't a process the client can spawn itself, e.g. a shared team server or a hosted third-party integration.</td></tr>
+      </table>
+
+      <h3>Connecting a server to a client</h3>
+      <div class="card">
+        <h4>Registering a stdio MCP server with a client</h4>
+        <pre>{
+  "mcpServers": {
+    "weather": { "command": "python", "args": ["weather_server.py"] }
+  }
+}</pre>
+        <p>The client (Claude Code, Claude Desktop, or your own Claude Agent SDK application) spawns the configured command, performs the MCP handshake, and then exposes that server's tools/resources/prompts to the model just like any natively-registered tool.</p>
+      </div>
+
+      <h3>When to build an MCP server instead of a plain function</h3>
+      <ul>
+        <li><b>Reuse across clients/apps</b> — write the integration once (say, "our internal ticketing system") and every MCP-aware client (Claude Code, your own app, a teammate's app) can use it without re-implementing the tool.</li>
+        <li><b>Third-party/remote data sources</b> — MCP standardizes auth, discovery, and the request/response shape for connecting to systems you don't control end to end.</li>
+        <li><b>You need resources or prompts, not just tools</b> — plain function/tool-use (§4) only covers the "tool" primitive; resources and prompts are MCP-specific concepts with no equivalent in the raw Messages API.</li>
+        <li><b>Skip it</b> for a single, in-process function used by exactly one application — a plain tool definition (§4) is less machinery and ships faster.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 12 PRODUCTION ---------- -->
+    <section id="t-prod">
+      <h2>12 · Production Concerns</h2>
+      <ul>
+        <li><b>Error handling &amp; retries:</b> branch on <code>stop_reason</code> and HTTP status explicitly (§2.6, §9.1); use SDK-provided retry/backoff rather than hand-rolling it; never silently swallow a <code>tool_result</code> error — surface it back to the model with <code>is_error: true</code> so it can react.</li>
+        <li><b>Timeouts:</b> long generations, especially with extended thinking or large tool-use loops, can run well past a naive short HTTP timeout; set client timeouts deliberately, and use streaming so your application gets partial progress instead of one long blocking call.</li>
+        <li><b>Observability &amp; logging:</b> log <code>usage</code> (including cache read/write and thinking-token counts), <code>stop_reason</code>, model ID, and latency per call; this is what lets you catch cost regressions, truncated responses, and unexpected refusals before users report them.</li>
+        <li><b>Evaluation &amp; regression testing of prompts:</b> treat prompts and tool definitions like code — keep a labeled eval set, re-run it whenever you change a prompt/model/schema, and diff outputs before shipping. A model or prompt upgrade that "feels fine" in manual spot checks can silently regress a specific case an eval set would have caught.</li>
+        <li><b>Safety &amp; guardrails:</b> validate tool inputs before executing them (never trust <code>tool_use.input</code> as pre-sanitized, especially for anything touching the filesystem, a shell, or a database); constrain what tools an agent can call based on the user's actual permissions, not just what's technically wired up.</li>
+        <li><b>Secrets handling:</b> never put an API key in client-side code; proxy Claude API calls through your own backend for any browser or mobile app so the key never leaves your server.</li>
+        <li><b>PII:</b> be deliberate about what enters prompts, especially anything logged or cached — a cached system prompt or logged request body containing PII persists exactly as long as your caching/logging policy says it does.</li>
+        <li><b>Deployment patterns:</b> synchronous request/response for interactive UX; streaming for anything user-facing where perceived latency matters; the Batch API for large offline workloads; queue-and-worker architectures around tool execution when tools themselves are slow or rate-limited independently of Claude.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 13 DECISION GUIDES ---------- -->
+    <section id="t-decision">
+      <h2>13 · Decision Guides</h2>
+
+      <h3>Raw API vs SDK vs Agent SDK vs Claude Code</h3>
+      <table>
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Full control, no dependency, another language's HTTP client</td><td>Raw Messages API over HTTP</td></tr>
+        <tr><td>Idiomatic Python/TypeScript, built-in retries/streaming helpers</td><td>Official SDK</td></tr>
+        <tr><td>Embed a full agent loop (tools + context management) inside your own product</td><td>Claude Agent SDK</td></tr>
+        <tr><td>A ready-made terminal/IDE coding agent, not a library you integrate</td><td>Claude Code</td></tr>
+      </table>
+
+      <h3>Sync vs streaming vs batch</h3>
+      <table>
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Short, simple, latency doesn't matter much</td><td>Synchronous <code>/v1/messages</code></td></tr>
+        <tr><td>User-facing, perceived responsiveness matters</td><td>Streaming</td></tr>
+        <tr><td>Large volume, latency tolerant (minutes–hours OK), cost-sensitive</td><td>Batch API</td></tr>
+      </table>
+
+      <h3>Tool use vs structured output vs plain text parsing</h3>
+      <table>
+        <tr><th>Need</th><th>Use</th></tr>
+        <tr><td>Take a real action (call an external system, run code)</td><td>Tool use</td></tr>
+        <tr><td>Extract a reliably-shaped object, no external action</td><td>Forced single-tool extraction (§5)</td></tr>
+        <tr><td>One-off, low-stakes, can tolerate occasional parse failures</td><td>Prompted JSON + manual parsing</td></tr>
+      </table>
+
+      <h3>Caching vs shortening the prompt vs retrieval</h3>
+      <table>
+        <tr><th>Situation</th><th>Use</th></tr>
+        <tr><td>Same large context reused across many calls</td><td>Prompt caching</td></tr>
+        <tr><td>Context is large but mostly irrelevant per-query</td><td>Retrieval (fetch only the relevant slice) instead of sending it all</td></tr>
+        <tr><td>Context is large, one-off, never reused</td><td>Shorten/summarize it — caching won't pay off on a single use</td></tr>
+      </table>
+
+      <h3>Model selection by cost/latency/capability</h3>
+      <table>
+        <tr><th>Situation</th><th>Use</th></tr>
+        <tr><td>High-volume classification/extraction, latency-sensitive</td><td>Haiku family</td></tr>
+        <tr><td>General production workload, balanced needs</td><td>Sonnet family</td></tr>
+        <tr><td>Hardest reasoning/agentic/coding tasks, cost secondary</td><td>Opus family</td></tr>
+      </table>
+
+      <h3>Extended thinking on vs off</h3>
+      <table>
+        <tr><th>Situation</th><th>Choice</th></tr>
+        <tr><td>Multi-step math, planning, ambiguous/hard reasoning</td><td>On, with a meaningful token budget</td></tr>
+        <tr><td>Simple extraction, formatting, classification, latency-sensitive</td><td>Off — the extra tokens and latency buy nothing</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 14 STUDY MATERIALS ---------- -->
+    <section id="t-materials">
+      <h2>14 · Study Materials</h2>
+      <p>This is a new exam. Be skeptical of anything claiming to be an official-equivalent "CCDV-F practice test" bundle unless it's clearly sourced from Anthropic itself — the ecosystem hasn't matured the way AWS's has.</p>
+      <table>
+        <tr><th>Resource</th><th>What it's good for</th></tr>
+        <tr><td><b>docs.claude.com</b></td><td>The authoritative API reference, guides, and changelog — the single most exam-relevant source for this content.</td></tr>
+        <tr><td><b>Anthropic Cookbook</b> (GitHub, anthropics/anthropic-cookbook)</td><td>Runnable, real example code for tool use, caching, vision, and more — read the code, don't just skim the prose.</td></tr>
+        <tr><td><b>Anthropic Academy</b> (anthropic-partners.skilljar.com)</td><td>The platform this certification itself runs on — its own courses are the most directly aligned prep material available.</td></tr>
+        <tr><td><b>modelcontextprotocol.io</b></td><td>Primary MCP documentation — the spec, SDK guides, and example servers.</td></tr>
+        <tr><td>Community blog posts / videos</td><td>Useful for a second explanation of a concept, but verify any code sample or parameter name against docs.claude.com before trusting it — third-party content ages quickly against a fast-moving API.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Be conservative</span> Do not pay for a "practice exam" bundle for this certification without first verifying, from the seller's own sample questions, that its facts (question count, format, passing score) match Anthropic's official Exam Guide — a bad practice-exam vendor can simply be repeating another bad source, and this guide's own numbers should be re-checked against the current PDF too.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 15 STUDY PLAN ---------- -->
+    <section id="t-plan">
+      <h2>15 · Study Plan</h2>
+      <p>About three weeks, hands-on heavy. Active recall beats passive reading here more than usual, because a large share of the exam's likely content is exact-shape recall (parameter names, event sequences, stop_reason values) that only sticks if you've typed it yourself.</p>
+      <ol>
+        <li><b>Days 1–3:</b> curl the Messages API directly. No SDK yet. Send a request, read the response shape, deliberately trigger a <code>max_tokens</code> truncation and a <code>stop_sequence</code> stop so you've seen both stop_reason values with your own eyes, not just read about them.</li>
+        <li><b>Days 4–7:</b> switch to the Python SDK, then the TypeScript SDK. Rebuild the same three or four requests in both languages. Add streaming; watch the raw SSE frames once with curl's <code>-N</code> flag before relying on the SDK's streaming helper.</li>
+        <li><b>Days 8–11:</b> add tool use. Build a two-tool agent loop by hand (no Agent SDK yet) so you feel the tool_use → tool_result cycle directly. Then try forced single-tool extraction (§5) on a real document.</li>
+        <li><b>Days 12–15:</b> add prompt caching to a long system prompt and verify the <code>cache_read_input_tokens</code> field actually shows a hit on the second call. Try extended thinking on a genuinely hard reasoning prompt and a trivial one, and notice when it does and doesn't help.</li>
+        <li><b>Days 16–18:</b> build a minimal MCP server (the weather example in §11 is enough) and connect it to a client. Submit a small Batch API job and read the JSONL results file yourself.</li>
+        <li><b>Days 19–21:</b> deliberately trigger a 429 (or read Anthropic's docs on how rate limits behave) so the header names in §9.2 aren't abstract; review the Cram Jam and every worked example in §18; sleep well the night before.</li>
+      </ol>
+      <p><a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§16)</a></p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 16 EXAM DAY ---------- -->
+    <section id="t-tips">
+      <h2>16 · Exam-Day Tips and Traps</h2>
+      <ul>
+        <li><b>Closed book, for real.</b> Proctored delivery (online proctored and/or test center, per program policy) means no Claude, no docs.claude.com, no browser tabs, no external tools during the exam — the opposite of daily developer workflow. If your knowledge of a parameter name is "I'd look it up," that's a gap to close before exam day, not during it.</li>
+        <li><b>Standard proctoring hygiene:</b> quiet private room, valid photo ID ready, webcam positioned per instructions, clear desk, no phone in reach, no second monitor.</li>
+        <li><b>No penalty structure has been publicly confirmed either way</b> — treat every question as scored and answer all of them rather than leaving any blank, which is safe under essentially every scoring model.</li>
+        <li><b>Read code-reading questions for the exact bug</b>: an off-by-one content-block index, a missing <code>stop_reason</code> branch, a <code>tools</code> array dropped on the tool_result follow-up call, a cache_control block placed after something that varies per request. These "spot the bug" items reward having actually written this code yourself.</li>
+        <li><b>Study by domain weight, not just by section order</b>: Applications and Integration is a third of the exam (§0) — make sure API mechanics, application design, and configuration management are rock solid before polishing lighter-weight areas.</li>
+        <li><b>Re-verify the logistics before booking</b>: these figures come from Anthropic's official Exam Guide, but the program is young enough that the guide itself can change. Check the current Exam Guide PDF on anthropic-partners.skilljar.com immediately before you book.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 17 GLOSSARY ---------- -->
+    <section id="t-glossary">
+      <h2>17 · Glossary</h2>
+      <div class="two-col">
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td>Content block</td><td>A typed unit inside a message's <code>content</code> array — text, image, document, tool_use, tool_result, thinking.</td></tr>
+          <tr><td>Extended thinking</td><td>A visible reasoning scratchpad the model produces before answering, enabled via the <code>thinking</code> param.</td></tr>
+          <tr><td>Idempotency</td><td>The property that repeating an operation has the same effect as doing it once — a design goal for retryable tool execution.</td></tr>
+          <tr><td>MCP</td><td>Model Context Protocol — an open standard for exposing tools, resources, and prompts to AI clients.</td></tr>
+          <tr><td>Prefill</td><td>Ending a request's <code>messages</code> array on an <code>assistant</code> turn to constrain how Claude's next reply begins.</td></tr>
+          <tr><td>Prompt caching</td><td>Marking a request prefix so a later, identical prefix reuses prior processing at a discount.</td></tr>
+          <tr><td>Redacted thinking</td><td>A thinking block whose content is encrypted rather than shown, still required on later turns.</td></tr>
+        </table>
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td>SSE</td><td>Server-Sent Events — the streaming transport used by <code>stream: true</code> responses.</td></tr>
+          <tr><td>Stop reason</td><td>Field explaining why generation ended: end_turn, max_tokens, stop_sequence, tool_use, pause_turn, refusal.</td></tr>
+          <tr><td>Tool choice</td><td>The <code>tool_choice</code> param controlling whether/which tool Claude must call.</td></tr>
+          <tr><td>Tool result</td><td>A <code>tool_result</code> content block returning a function's output, keyed by <code>tool_use_id</code>.</td></tr>
+          <tr><td>Tool use</td><td>A <code>tool_use</code> content block: the model's request to call a named function with parsed input.</td></tr>
+          <tr><td>Transport (MCP)</td><td>How an MCP client and server communicate: stdio (local subprocess) or Streamable HTTP (remote).</td></tr>
+          <tr><td>Usage</td><td>Response field reporting input/output/cache-read/cache-creation token counts for billing and observability.</td></tr>
+        </table>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 18 WORKED EXAMPLES ---------- -->
+    <section id="t-samples">
+      <h2>18 · Worked Example Questions</h2>
+      <p>Standalone-item style, matching the reported exam format. Several are code-reading questions, since real code matters for this exam.</p>
+
+      <div class="card">
+        <h4>Example 1 — Roles</h4>
+        <p><i>"Which of the following is a valid <code>role</code> value inside the <code>messages</code> array of a Messages API request?"</i></p>
+        <p>A) <code>system</code> &nbsp; B) <code>developer</code> &nbsp; C) <code>assistant</code> &nbsp; D) <code>function</code></p>
+        <p><b>Correct: C.</b> Only <code>user</code> and <code>assistant</code> are valid message roles. A) is wrong because the system prompt is a separate top-level <code>system</code> field, never a message role. B) and D) don't exist in this API at all — they resemble roles from other vendors' chat APIs, a classic distractor pattern.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 2 — Multi-turn state</h4>
+        <p><i>"A developer's chatbot forgets earlier context after the third user turn, even though each request succeeds with a 200 response. What is the most likely cause?"</i></p>
+        <p>A) The API has a hidden 2-turn context limit &nbsp; B) The application is not resending the full message history on each call &nbsp; C) <code>max_tokens</code> is too low &nbsp; D) The system prompt was not cached</p>
+        <p><b>Correct: B.</b> The Messages API is stateless; the application is responsible for resending the growing conversation every time. A) is false — there's no such fixed hidden limit. C) affects response length, not memory of earlier turns. D) affects cost/latency, not correctness of conversation memory.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 3 — Code reading, tool use</h4>
+        <p><i>Given this handler, what is the bug?</i></p>
+        <pre>response = client.messages.create(model=MODEL, max_tokens=1024, tools=tools, messages=messages)
+messages.append({"role": "assistant", "content": response.content})
+result = run_tool(response.content[0])
+messages.append({"role": "user", "content": [
+    {"type": "tool_result", "tool_use_id": response.content[0].id, "content": result}
+]})</pre>
+        <p>A) <code>tool_result</code> must be in an <code>assistant</code> message, not <code>user</code> &nbsp; B) It assumes <code>content[0]</code> is the tool_use block and ignores any other <code>tool_use</code> blocks in the response &nbsp; C) <code>tools</code> should not be resent on the follow-up call &nbsp; D) <code>tool_use_id</code> should be <code>response.id</code>, not the block's <code>id</code></p>
+        <p><b>Correct: B.</b> If Claude's response contains a leading <code>text</code> block or more than one <code>tool_use</code> block, indexing <code>content[0]</code> blindly and running only that one tool silently drops the others. A) is false — tool_result blocks belong in a <code>user</code> message. C) is false — the stateless API needs <code>tools</code> resent every call. D) is false — <code>tool_use_id</code> must match the specific block's own <code>id</code>, not the message's top-level <code>id</code>.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 4 — stop_reason</h4>
+        <p><i>"A request sets <code>max_tokens: 100</code> and Claude's answer would naturally need about 400 tokens. What <code>stop_reason</code> is returned, and what should the developer do?"</i></p>
+        <p>A) <code>end_turn</code>; nothing, this is normal &nbsp; B) <code>max_tokens</code>; treat the output as truncated and consider raising the budget or continuing the generation &nbsp; C) <code>refusal</code>; rephrase the prompt &nbsp; D) <code>stop_sequence</code>; add a stop sequence</p>
+        <p><b>Correct: B.</b> Hitting the token ceiling before finishing naturally always returns <code>max_tokens</code>, and the content is very likely cut off mid-thought. A), C), D) describe unrelated stopping conditions that don't match "ran out of budget before finishing."</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 5 — Prompt caching</h4>
+        <p><i>"A developer adds <code>cache_control: {"type": "ephemeral"}</code> to a system prompt block that includes an interpolated <code>request_id</code> string unique to every call. Cache hits never occur. Why?"</i></p>
+        <p>A) <code>cache_control</code> only works on <code>messages</code>, never <code>system</code> &nbsp; B) The cached prefix must be byte-for-byte identical across calls, and the varying request_id breaks that on every call &nbsp; C) Ephemeral caches only last one call by design &nbsp; D) Caching requires the Batch API</p>
+        <p><b>Correct: B.</b> Caching keys on an exact-match prefix; any per-call variation inside the cached block busts it every time. A) is false — system blocks are a normal, common place to cache. C) misdescribes ephemeral caching, which is meant to be reused across subsequent calls within its TTL. D) is unrelated — caching works on ordinary synchronous calls.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 6 — Streaming</h4>
+        <p><i>"While streaming a response that includes a <code>tool_use</code> block, a developer tries to <code>JSON.parse()</code> every individual <code>input_json_delta</code> chunk as it arrives. What happens?"</i></p>
+        <p>A) It works, each delta is always valid JSON &nbsp; B) It throws on most chunks, because each delta is only a partial fragment of the full JSON string until the block completes &nbsp; C) The API rejects malformed partial parses server-side &nbsp; D) <code>input_json_delta</code> is only emitted after the full input is ready</p>
+        <p><b>Correct: B.</b> Deltas are streamed as fragments meant to be concatenated; only the fully-assembled string is guaranteed valid JSON. A), C), D) all mischaracterize how the delta stream is chunked.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 7 — Structured outputs</h4>
+        <p><i>"A team wants the most reliable way to get Claude to return an object matching a specific JSON shape, using only capabilities documented and stable today. What should they do?"</i></p>
+        <p>A) Ask nicely in the prompt and hope for valid JSON &nbsp; B) Define a single tool whose <code>input_schema</code> matches the desired shape and force it via <code>tool_choice</code> &nbsp; C) Set <code>temperature: 0</code> only &nbsp; D) Use extended thinking to "reason its way" to valid JSON</p>
+        <p><b>Correct: B.</b> Forced single-tool extraction generates against a JSON Schema at the API layer, the most robust widely-available pattern. A) is the least reliable option, prone to wrapping/prose contamination. C) reduces randomness but doesn't constrain shape. D) adds reasoning, not schema enforcement.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 8 — Extended thinking continuity</h4>
+        <p><i>"In a multi-turn tool-use conversation with extended thinking enabled, a developer strips the <code>thinking</code> block out of the assistant turn before resending history, keeping only the final <code>text</code>/<code>tool_use</code> blocks. What is the likely consequence?"</i></p>
+        <p>A) None — thinking blocks are purely cosmetic and can be discarded &nbsp; B) The next call may error or lose reasoning continuity, since preserved thinking (with its signature) must be passed back unmodified on later turns &nbsp; C) The cache is invalidated but nothing else changes &nbsp; D) Extended thinking automatically re-enables itself using the stripped content</p>
+        <p><b>Correct: B.</b> Thinking blocks (and their signatures) are meant to be round-tripped unmodified in ongoing conversations; stripping them breaks the intended continuity/verification the signature provides. A), C), D) all understate or misdescribe the requirement.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 9 — Errors &amp; retries</h4>
+        <p><i>"A client receives repeated 400 <code>invalid_request_error</code> responses and retries each one three times with exponential backoff before giving up. Is this a sound retry strategy?"</i></p>
+        <p>A) Yes — all errors should be retried with backoff &nbsp; B) No — a 400 indicates a malformed request that will fail identically every time; only 429/529/transient network errors are worth retrying &nbsp; C) No — 400 errors should be retried without backoff, immediately &nbsp; D) Yes, but only if <code>retry-after</code> is present</p>
+        <p><b>Correct: B.</b> A 400 means the request itself is invalid; retrying an unchanged invalid request just repeats the failure and wastes time/quota. A), C), D) all recommend retrying a class of error that isn't transient.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 10 — Batch vs synchronous</h4>
+        <p><i>"A company needs to classify 200,000 archived support tickets overnight, with no user waiting on any individual result. Which approach best fits?"</i></p>
+        <p>A) 200,000 synchronous <code>/v1/messages</code> calls in a tight loop &nbsp; B) The Batch API, submitted as one job and polled for completion &nbsp; C) Streaming each request for lower perceived latency &nbsp; D) Extended thinking on every request to maximize accuracy</p>
+        <p><b>Correct: B.</b> Large volume, latency-tolerant, cost-sensitive, no interactive user — exactly the Batch API's use case, at a substantial cost discount versus per-call synchronous calls. A) works but is slower and more expensive. C) streaming optimizes perceived latency, irrelevant with no user waiting. D) adds cost/latency without addressing the actual constraint (volume/cost).</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 11 — MCP primitives</h4>
+        <p><i>"A developer wants users to be able to explicitly invoke a saved, parameterized 'summarize this ticket' template from a client's UI, rather than have the model decide on its own when to use it. Which MCP primitive fits?"</i></p>
+        <p>A) Tool &nbsp; B) Resource &nbsp; C) Prompt &nbsp; D) Sampling</p>
+        <p><b>Correct: C.</b> Prompts are user-invoked, reusable templates — exactly this "explicitly triggered by the user" pattern. A) Tools are model-invoked, not user-triggered. B) Resources are read-only context data, not an invocable action. D) is not one of MCP's three core primitives in this context.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 12 — Code reading, streaming vs sync</h4>
+        <p><i>Given this snippet, what will <code>response</code> be?</i></p>
+        <pre>response = client.messages.create(
+    model=MODEL, max_tokens=1024, stream=True,
+    messages=[{"role": "user", "content": "hi"}],
+)
+print(response.content[0].text)</pre>
+        <p>A) The final text of the reply, same as a non-streaming call &nbsp; B) An iterator/stream object of SSE events, not a completed Message — <code>response.content</code> will raise or behave unexpectedly &nbsp; C) A list of every delta already concatenated &nbsp; D) The first SSE frame's raw JSON string</p>
+        <p><b>Correct: B.</b> With <code>stream=True</code>, the call returns a stream you must iterate (or use the dedicated <code>.stream()</code> helper) — it is not a completed <code>Message</code> object with a ready <code>content</code> array, so treating it like one is a bug. A) and C) describe the non-streaming case. D) misdescribes what the SDK hands back.</p>
+      </div>
+
+      <div class="card">
+        <h4>Example 13 — Model selection</h4>
+        <p><i>"A product needs to classify 50,000 short product reviews per hour by sentiment, as cheaply and quickly as possible, with straightforward single-label output. Which model family is the best fit?"</i></p>
+        <p>A) Opus &nbsp; B) Sonnet &nbsp; C) Haiku &nbsp; D) Whichever model supports the longest context window</p>
+        <p><b>Correct: C.</b> High volume, simple classification, cost/latency-sensitive — exactly Haiku's positioning. A) is needlessly expensive/slow for this task. B) is a reasonable middle ground but not the best fit when cost/speed dominate and the task is simple. D) context window length is irrelevant to this requirement.</p>
+      </div>
+
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <div class="footer">
+      <p><b>Sources:</b> Anthropic's official CCDV-F Exam Guide PDF for exam logistics, the eight-domain blueprint, and sub-skill weights; Anthropic's certification page for the closed-book pre-exam requirements; Anthropic's public developer documentation at docs.claude.com and the Anthropic Cookbook for all technical API content; modelcontextprotocol.io for MCP. Always re-verify parameter names, model IDs, limits, and exam logistics against current primary sources before relying on them — this guide is a study aid, not a guarantee, especially for a certification this new, and the official guide is subject to change.</p>
+      <p>Built as a personal study aid for the Claude Certified Developer – Foundations (CCDV-F) exam. Not affiliated with or endorsed by Anthropic.</p>
+    </div>
+    <p class="backtop"><a href="#top">↑ back to top</a></p>
+
+  </main>
+</div>
+
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

@@ -2,7 +2,8 @@
    Shared study-guide stylesheet
    Per-cert theming via body class: theme-aws (default),
    theme-splunk, theme-splunk-admin, theme-security, theme-azure,
-   theme-terraform, theme-redhat, theme-aws-clf, theme-aws-scs
+   theme-terraform, theme-redhat, theme-aws-clf, theme-aws-scs,
+   theme-nvidia, theme-anthropic
    ============================================================ */
 :root{
   --accent:#FF9900;      /* primary brand accent */
@@ -35,6 +36,8 @@ body.theme-redhat   { --accent:#EE0000; --accent-d:#b30000; --nav:#1c1414; --nav
 body.theme-aws-clf      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; --nav-2:#31465f; }
 body.theme-aws-scs      { --accent:#FF9900; --accent-d:#EC7211; --nav:#232F3E; --nav-2:#31465f; }
 body.theme-splunk-admin { --accent:#65A637; --accent-d:#4F8C2B; --nav:#14181b; --nav-2:#28382c; }
+body.theme-nvidia       { --accent:#76B900; --accent-d:#5e9400; --nav:#101410; --nav-2:#1f2b16; }
+body.theme-anthropic    { --accent:#D97757; --accent-d:#b85c3f; --nav:#2b1a14; --nav-2:#4a2c20; }
 
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}

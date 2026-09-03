@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCDV-F — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-anthropic">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ Claude Certified Developer (CCDV-F) — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>$125</b> · 53 items · 120 min · pass 720/1000 (scale 100–1,000)<br>
+      12-mo valid · 8 weighted domains · closed book, proctored<br>
+      Source: official CCDV-F Exam Guide
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Exam Facts — Official CCDV-F Exam Guide</h2>
+      <ul>
+        <li><b>$125</b> price; must review Exam Guide, Cert Terms &amp; Conditions, and Exam Policy before your session.</li>
+        <li><b>53 items</b> (MC / multi-response, each states how many to select) · <b>120 min</b> · scaled 100–1,000, pass <b>720</b> · valid <b>12 mo</b> from award date.</li>
+        <li>Delivery: proctored, online and/or test center, per program policy.</li>
+        <li>Score report: pass/fail + <b>percent-correct by domain</b>.</li>
+        <li>These figures are quoted from the official guide but the program is young — re-check the current PDF before booking.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Official Blueprint — 8 Domains</h2>
+      <table class="mini">
+        <tr><th>Domain</th><th>Wt</th></tr>
+        <tr><td>1 Agents and Workflows</td><td>14.7%</td></tr>
+        <tr><td>2 Applications and Integration</td><td><b>33.1%</b></td></tr>
+        <tr><td>3 Claude Code</td><td>3.1%</td></tr>
+        <tr><td>4 Eval, Testing, Debugging</td><td>2.6%</td></tr>
+        <tr><td>5 Model Selection and Optimization</td><td>16.8%</td></tr>
+        <tr><td>6 Prompt and Context Engineering</td><td>11.0%</td></tr>
+        <tr><td>7 Security and Safety</td><td>8.1%</td></tr>
+        <tr><td>8 Tools and MCPs</td><td>10.6%</td></tr>
+      </table>
+      <p><span class="bad">Domain 2 alone is a third of the exam.</span> Domains 3+4 (Claude Code, Eval/Debugging) are ~6% combined despite the credential explicitly validating eval design and trace-based debugging — don't skip them because the weight looks small.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Messages API Skeleton</h2>
+      <p class="mono">POST /v1/messages<br>{model, max_tokens,<br>&nbsp;system, messages:[<br>&nbsp;&nbsp;{role:"user", content}]}</p>
+      <ul>
+        <li><code>system</code> = top-level field, <b>not</b> a message role.</li>
+        <li>Only roles: <code>user</code>, <code>assistant</code>. No "system" message.</li>
+        <li>API is <b>stateless</b> — resend full history every call.</li>
+        <li><code>max_tokens</code> required; <code>temperature</code>/<code>top_p</code>/<code>top_k</code> optional.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Content Block Types</h2>
+      <table class="mini">
+        <tr><th>Block</th><th>Where</th></tr>
+        <tr><td>text</td><td>req + resp</td></tr>
+        <tr><td>image / document</td><td>request</td></tr>
+        <tr><td>tool_use</td><td>response</td></tr>
+        <tr><td>tool_result</td><td>request</td></tr>
+        <tr><td>thinking / redacted_thinking</td><td>response</td></tr>
+      </table>
+      <p><code>content</code> is always an <b>array</b>, never a bare string in responses.</p>
+    </div>
+
+    <div class="box">
+      <h2>stop_reason Values</h2>
+      <table class="mini">
+        <tr><th>Value</th><th>Meaning</th></tr>
+        <tr><td>end_turn</td><td>finished normally</td></tr>
+        <tr><td>max_tokens</td><td><b>truncated</b>, hit ceiling</td></tr>
+        <tr><td>stop_sequence</td><td>hit a stop string</td></tr>
+        <tr><td>tool_use</td><td>must send tool_result back</td></tr>
+        <tr><td>pause_turn</td><td>long/agentic turn paused</td></tr>
+        <tr><td>refusal</td><td>declined for policy</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Tool Use Cycle (in order)</h2>
+      <ol>
+        <li>Send request + <code>tools</code> array</li>
+        <li>Get <code>stop_reason:"tool_use"</code> + tool_use block(s)</li>
+        <li>You run the function</li>
+        <li>Resend full history + <code>tool_result</code> block(s), keyed by <code>tool_use_id</code></li>
+        <li>Repeat until <code>end_turn</code></li>
+      </ol>
+      <p><span class="bad">Trap:</span> forgetting to resend <code>tools</code> on the follow-up call (stateless API).</p>
+    </div>
+
+    <div class="box">
+      <h2>Tool Definition Shape</h2>
+      <p class="mono">{name, description,<br>&nbsp;input_schema:{type:"object",<br>&nbsp;&nbsp;properties:{...}, required:[...]}}</p>
+      <table class="mini">
+        <tr><th>tool_choice</th><th>Effect</th></tr>
+        <tr><td>auto</td><td>model decides (default)</td></tr>
+        <tr><td>any</td><td>must call some tool</td></tr>
+        <tr><td>tool + name</td><td>force this one — best for structured output</td></tr>
+        <tr><td>none</td><td>disable tools this call</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Streaming Event Sequence</h2>
+      <p class="mono">message_start → content_block_start → content_block_delta ×N → content_block_stop → (repeat per block) → message_delta → message_stop</p>
+      <ul>
+        <li>Deltas typed: <code>text_delta</code>, <code>input_json_delta</code> (partial JSON — concat before parsing!), <code>thinking_delta</code>, <code>signature_delta</code>.</li>
+        <li><code>ping</code> = keepalive, ignore. Mid-stream failure → <code>error</code> event.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Prompt Caching</h2>
+      <ul>
+        <li>Mark with <code>"cache_control":{"type":"ephemeral"}</code> on a block in <code>system</code>/<code>messages</code>/<code>tools</code>.</li>
+        <li>Prefix must be <b>byte-for-byte identical</b> to hit — put varying data <i>after</i> the cached block.</li>
+        <li>Write = premium cost; read hit = large discount.</li>
+        <li>Check <code>usage.cache_creation_input_tokens</code> / <code>cache_read_input_tokens</code> to verify hits.</li>
+        <li>Min cacheable length + TTL vary by model — verify current docs.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Extended Thinking</h2>
+      <ul>
+        <li>Enable: <code>"thinking":{"type":"enabled","budget_tokens":N}</code>, N &lt; <code>max_tokens</code>.</li>
+        <li>Response gets a <code>thinking</code> block (with <code>signature</code>) before the answer.</li>
+        <li><b>Must pass thinking block back unmodified</b> on later turns (tool use / multi-turn).</li>
+        <li><code>redacted_thinking</code> = encrypted reasoning, still round-trip it.</li>
+        <li>Sampling params constrained while thinking is on — verify current limits.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Token / Cost Levers</h2>
+      <ul>
+        <li>Prompt caching (repeated prefix) · Batch API (~50% off, async) · shorter prompts / retrieval instead of stuffing context.</li>
+        <li>Cheaper model tier (Haiku) for high-volume simple tasks.</li>
+        <li>Extended thinking off when not needed — costs extra output tokens.</li>
+        <li><code>POST /v1/messages/count_tokens</code> to check cost before sending.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Rate Limits &amp; Retry</h2>
+      <table class="mini">
+        <tr><th>Header</th><th>Meaning</th></tr>
+        <tr><td>anthropic-ratelimit-requests-*</td><td>req/min budget</td></tr>
+        <tr><td>anthropic-ratelimit-tokens-*</td><td>token/min budget</td></tr>
+        <tr><td>retry-after</td><td>on 429/529, seconds to wait</td></tr>
+      </table>
+      <p>Retry <b>429/529</b> + backoff/jitter. <span class="bad">Never</span> retry 400 unchanged — it'll fail identically.</p>
+    </div>
+
+    <div class="box">
+      <h2>Error Types</h2>
+      <table class="mini">
+        <tr><th>Status</th><th>error.type</th></tr>
+        <tr><td>400</td><td>invalid_request_error</td></tr>
+        <tr><td>401</td><td>authentication_error</td></tr>
+        <tr><td>403</td><td>permission_error</td></tr>
+        <tr><td>404</td><td>not_found_error</td></tr>
+        <tr><td>413</td><td>request_too_large</td></tr>
+        <tr><td>429</td><td>rate_limit_error</td></tr>
+        <tr><td>500</td><td>api_error</td></tr>
+        <tr><td>529</td><td>overloaded_error</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Batch API</h2>
+      <ul>
+        <li><code>POST /v1/messages/batches</code> — array of <code>{custom_id, params}</code>, each <code>params</code> = a normal Messages request.</li>
+        <li>Poll <code>GET /v1/messages/batches/{id}</code> for status.</li>
+        <li>Results = JSONL, one line per <code>custom_id</code>.</li>
+        <li>Use for: high volume, latency-tolerant, cost-sensitive, no user waiting.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Files, Vision &amp; Citations</h2>
+      <ul>
+        <li>Upload once (<code>POST /v1/files</code>) → reference by <code>file_id</code> in <code>image</code>/<code>document</code> blocks — avoids re-sending base64 every call.</li>
+        <li>Small one-off images: inline base64 in an <code>image</code> block is fine.</li>
+        <li><code>document</code> block + <code>"citations":{"enabled":true}</code> → response text carries citation metadata back to the source passage.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">SDK Setup — Python / TypeScript</h2>
+      <p class="mono">pip install anthropic<br>client = Anthropic()<br>client.messages.create(...)</p>
+      <p class="mono">npm install @anthropic-ai/sdk<br>const client = new Anthropic();<br>await client.messages.create({...});</p>
+      <p>Both read the API key from <code>ANTHROPIC_API_KEY</code> by default. Both offer a <code>.stream()</code> helper.</p>
+    </div>
+
+    <div class="box">
+      <h2>Model Families</h2>
+      <table class="mini">
+        <tr><th>Family</th><th>Fit</th></tr>
+        <tr><td><b>Opus</b></td><td>hardest reasoning/agentic, $$$</td></tr>
+        <tr><td><b>Sonnet</b></td><td>default balanced production choice</td></tr>
+        <tr><td><b>Haiku</b></td><td>high-volume, cheap, fast, simple tasks</td></tr>
+      </table>
+      <p>Pin a <b>dated</b> model ID in production; don't rely on a rolling alias.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">MCP Primitives &amp; Transports</h2>
+      <table class="mini">
+        <tr><th>Primitive</th><th>Invoked by</th></tr>
+        <tr><td>Tools</td><td>the model</td></tr>
+        <tr><td>Resources</td><td>the app/user (read-only data)</td></tr>
+        <tr><td>Prompts</td><td>the user (explicit template)</td></tr>
+      </table>
+      <p><b>stdio</b> = local subprocess, simplest. <b>Streamable HTTP</b> = remote server.</p>
+    </div>
+
+    <div class="box">
+      <h2>Agent SDK vs Raw API vs Claude Code</h2>
+      <ul>
+        <li><b>Raw API/SDK</b> — you own the loop, full control.</li>
+        <li><b>Claude Agent SDK</b> — embed Claude Code's agent loop (tools+context+MCP) inside your own app.</li>
+        <li><b>Claude Code</b> — ready-made terminal/IDE agent, not a library.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Evaluation &amp; Testing</h2>
+      <ul>
+        <li>Treat prompts/tool schemas like code: keep a labeled eval set, re-run on every prompt/model/schema change, diff outputs before shipping.</li>
+        <li>Log <code>usage</code>, <code>stop_reason</code>, model ID, latency per call for regression detection.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Security &amp; Secrets</h2>
+      <ul>
+        <li>Never ship an API key in client-side code — proxy through your backend.</li>
+        <li>Never trust <code>tool_use.input</code> as pre-sanitized; validate before executing (esp. filesystem/shell/DB tools).</li>
+        <li>Mind PII in anything logged or cached — it persists as long as that policy says.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Keyword → Answer</h2>
+      <ul>
+        <li>"resend full history" → <b>stateless API</b></li>
+        <li>"truncated output" → <code>stop_reason: max_tokens</code></li>
+        <li>"model wants to call a function" → <code>stop_reason: tool_use</code></li>
+        <li>"reliable JSON shape" → forced single-tool extraction</li>
+        <li>"reuse this document/prefix" → prompt caching or Files API</li>
+        <li>"huge volume, no rush" → Batch API</li>
+        <li>"user-triggered template" → MCP <b>Prompt</b></li>
+        <li>"read-only context data" → MCP <b>Resource</b></li>
+        <li>"partial JSON fragment" → <code>input_json_delta</code>, concat first</li>
+        <li>"don't retry this" → 400 <code>invalid_request_error</code></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Top Traps</h2>
+      <div class="warn">
+        system role in <code>messages</code> doesn't exist (it's top-level) · content is always an array · forgetting to resend <code>tools</code> on the tool_result call · parsing partial <code>input_json_delta</code> as JSON · stripping thinking blocks before a later turn · caching a block with a varying value inside it · retrying 400 errors · assuming Domain 2 (33.1%) is like the other seven domains — it isn't
+      </div>
+      <div class="tip">Figures on this sheet come from Anthropic's official CCDV-F Exam Guide — but the program is young and the guide is subject to change. Re-check the current Exam Guide PDF before booking.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · Claude Certified Developer – Foundations (CCDV-F) · pairs with the full study guide · verify parameters/limits against docs.claude.com · not affiliated with Anthropic.</div>
+</div>
+</body>
+</html>

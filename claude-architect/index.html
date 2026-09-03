@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Certified Architect – Foundations (CCAR-F) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-anthropic">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">Anthropic · CCAR-F</span>
+      <h1>Claude Certified Architect – Foundations</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What & Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 5 Domains</a>
+      <a href="#ov-scenarios">The Scenario Bank</a>
+      <a href="#ov-tradeoffs">What an Architect Decides</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details &amp; Logistics</a>
+      <a href="#t-scenarios">1a · Scenario Bank (4 of 6)</a>
+      <a href="#t-tradeoffs">2 · The Architect's Tradeoff Framing</a>
+
+      <a href="#t-d1">3 · Domain — Agentic Architecture &amp; Orchestration (27%)</a>
+      <a href="#d1-loop" class="lvl2">3.1 The Agent Loop</a>
+      <a href="#d1-plan" class="lvl2">3.2 Planning</a>
+      <a href="#d1-orch" class="lvl2">3.3 Subagents &amp; Orchestration</a>
+      <a href="#d1-mem" class="lvl2">3.4 Memory &amp; State</a>
+      <a href="#d1-err" class="lvl2">3.5 Error Handling &amp; Retries</a>
+      <a href="#d1-hitl" class="lvl2">3.6 Human-in-the-Loop</a>
+      <a href="#d1-eval" class="lvl2">3.7 Evaluation &amp; Guardrails</a>
+      <a href="#d1-fail" class="lvl2">3.8 Failure Modes</a>
+
+      <a href="#t-d2">4 · Domain — Tool Design &amp; MCP Integration (18%)</a>
+      <a href="#d2-what" class="lvl2">4.1 What MCP Is &amp; Why</a>
+      <a href="#d2-roles" class="lvl2">4.2 Hosts, Clients, Servers</a>
+      <a href="#d2-prim" class="lvl2">4.3 Tools, Resources, Prompts</a>
+      <a href="#d2-transport" class="lvl2">4.4 Transports</a>
+      <a href="#d2-schema" class="lvl2">4.5 Writing Good Tools</a>
+      <a href="#d2-perm" class="lvl2">4.6 Permissions &amp; Side Effects</a>
+
+      <a href="#t-d3">5 · Domain — Claude Code Configuration &amp; Workflows (20%)</a>
+      <a href="#d3-cli" class="lvl2">5.1 CLI &amp; Core Workflow</a>
+      <a href="#d3-sub" class="lvl2">5.2 Subagents</a>
+      <a href="#d3-hooks" class="lvl2">5.3 Hooks</a>
+      <a href="#d3-skills" class="lvl2">5.4 Skills</a>
+      <a href="#d3-settings" class="lvl2">5.5 Settings &amp; Permissions</a>
+      <a href="#d3-mcp" class="lvl2">5.6 MCP Integration</a>
+
+      <a href="#t-d4">6 · Domain — Prompt Engineering &amp; Structured Output (20%)</a>
+      <a href="#t-d5">7 · Domain — Context Management &amp; Reliability (15%)</a>
+      <a href="#d5-budget" class="lvl2">7.1 Context Budget</a>
+      <a href="#d5-cache" class="lvl2">7.2 Prompt Caching</a>
+      <a href="#d5-retrieval" class="lvl2">7.3 Retrieval vs Long Context</a>
+      <a href="#d5-editing" class="lvl2">7.4 Context Editing &amp; Compaction</a>
+
+      <a href="#t-api">8 · The Claude API Reference</a>
+      <a href="#t-decision">9 · Decision Guides</a>
+      <a href="#t-ops">10 · Safety, Governance &amp; Operations</a>
+      <a href="#t-materials">11 · Study Materials</a>
+      <a href="#t-plan">12 · Study Plan</a>
+      <a href="#t-tips">13 · Exam-Day Tips &amp; Traps</a>
+      <a href="#t-glossary">14 · Glossary</a>
+      <a href="#t-questions">15 · Worked Example Questions</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>Claude Certified Architect – Foundations</h1>
+      <p><b>Commonly abbreviated CCAR-F.</b> This single page holds a fast <b>high-level overview</b> to orient you, and a <b>thorough study guide</b> covering the four core areas Anthropic names for this exam — Claude Code, the Claude Agent SDK, the Claude API, and the Model Context Protocol — organized against the five weighted domains and six-scenario bank defined in Anthropic's official CCAR-F Exam Guide. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>$125</b> USD</span>
+      <span class="pill">4 core areas: <b>Code · SDK · API · MCP</b></span>
+      <span class="pill">60 items · 120 min · 4 of 6 scenarios · pass 720/1000</span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>Claude Certified Architect – Foundations</b> exam, delivered through Anthropic's partner academy at <code>anthropic-partners.skilljar.com</code>, validates that a practitioner can make <b>informed decisions about tradeoffs</b> when implementing real-world solutions with Claude. It is not a coding test and not a trivia quiz about API parameters in isolation — it is a "given this business scenario, which architecture is the right fit?" exam, in the same spirit as cloud-vendor architect certifications, but scoped to agentic AI built on Claude.</p>
+      <p>Anthropic states the exam tests foundational knowledge across four core areas: <b>Claude Code</b>, the <b>Claude Agent SDK</b>, the <b>Claude API</b>, and the <b>Model Context Protocol (MCP)</b>. You are expected to know when to reach for a single prompt versus a tool-using agent versus a multi-agent system, when to build a custom integration versus adopt Claude Code or an MCP server, and how to reason about cost, latency, accuracy, and autonomy tradeoffs — the framing carried through this whole guide, see <a href="#t-tradeoffs">§2</a>.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> This is a new certification (2025/2026 era) aimed at practitioners who have actually built agentic systems with Claude, not people who have only read about them. Community write-ups suggest roughly 6 months of hands-on building as a rough baseline — see the exam-facts callout in <a href="#t-exam">§1</a> for what Anthropic's own Exam Guide confirms.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th><th>Source</th></tr>
+        <tr><td>Cost</td><td>125 USD</td><td class="rank">Official (Anthropic)</td></tr>
+        <tr><td>Core areas tested</td><td>Claude Code, Claude Agent SDK, Claude API, MCP</td><td class="rank">Official (Anthropic)</td></tr>
+        <tr><td>Pre-exam requirement</td><td>Review the Exam Guide, Certification Terms &amp; Conditions, and Certification Exam Policy</td><td class="rank">Official (Anthropic)</td></tr>
+        <tr><td>Number of items</td><td>60 questions / 120 minutes</td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Item format</td><td>Multiple-choice and multiple-response — each item states how many responses to select</td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Scoring</td><td>Scaled 100–1,000, pass at 720</td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Validity</td><td>12 months from the date the credential is awarded</td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Format</td><td>4 scenarios drawn from a bank of 6</td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Delivery</td><td>Proctored: online proctored and/or test center, per program policy. Scheduled through the Anthropic Partner Academy and <b>Pearson VUE</b></td><td class="rank">Official (Exam Guide)</td></tr>
+        <tr><td>Result reporting</td><td>Pass/fail with scaled score, plus percent-correct by domain on the score report</td><td class="rank">Official (Exam Guide)</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details &amp; Logistics</a> &nbsp;·&nbsp; <a class="jump" href="#ov-scenarios">→ The scenario bank</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 5 Domains <span class="kbd">(official CCAR-F Exam Guide blueprint)</span></h2>
+      <p>Anthropic's official CCAR-F Exam Guide defines five weighted domains that sum to 100% of the exam. They cut across the four core content areas (Claude Code, Agent SDK, API, MCP) named on the certification page.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">27%</div><div class="nm">Agentic Architecture &amp; Orchestration</div></div>
+        <div class="db"><div class="pct">18%</div><div class="nm">Tool Design &amp; MCP Integration</div></div>
+        <div class="db"><div class="pct">20%</div><div class="nm">Claude Code Configuration &amp; Workflows</div></div>
+        <div class="db"><div class="pct">20%</div><div class="nm">Prompt Engineering &amp; Structured Output</div></div>
+        <div class="db"><div class="pct">15%</div><div class="nm">Context Management &amp; Reliability</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>Weight</th><th>What it tests</th><th>Deep dive</th></tr>
+        <tr><td><b>Agentic Architecture &amp; Orchestration</b> <span class="tag d1">D1</span></td><td>27%</td><td>Agent loops, planning, subagents/orchestration, memory, error handling, human-in-the-loop, evaluation, failure modes.</td><td><a class="jump" href="#t-d1">→ §3</a></td></tr>
+        <tr><td><b>Tool Design &amp; MCP Integration</b> <span class="tag d2">D2</span></td><td>18%</td><td>What MCP solves, server/client/host roles, tools/resources/prompts, transports, schema design, permissions.</td><td><a class="jump" href="#t-d2">→ §4</a></td></tr>
+        <tr><td><b>Claude Code Configuration &amp; Workflows</b> <span class="tag d3">D3</span></td><td>20%</td><td>CLI workflow, subagents, hooks, skills, settings &amp; permission modes, MCP integration.</td><td><a class="jump" href="#t-d3">→ §5</a></td></tr>
+        <tr><td><b>Prompt Engineering &amp; Structured Output</b> <span class="tag d4">D4</span></td><td>20%</td><td>System prompts, structuring instructions, examples, chain-of-thought, structured/constrained output, prompt vs fine-tune vs RAG.</td><td><a class="jump" href="#t-d4">→ §6</a></td></tr>
+        <tr><td><b>Context Management &amp; Reliability</b> <span class="tag d5">D5</span></td><td>15%</td><td>Context window budget, prompt caching, retrieval vs long context, context editing/compaction, reliability under failure.</td><td><a class="jump" href="#t-d5">→ §7</a></td></tr>
+      </table>
+    </section>
+
+    <section id="ov-scenarios">
+      <h2>The Scenario Bank <span class="kbd">(4 of 6, official)</span></h2>
+      <p>Anthropic's Exam Guide names all six production scenarios the exam is built from, and confirms only 4 of the 6 appear on any given attempt. Knowing the bank in advance means you can rehearse each context specifically rather than studying blind.</p>
+      <table>
+        <tr><th>#</th><th>Scenario</th><th>Be ready to reason about</th></tr>
+        <tr><td>1</td><td><b>Customer Support Resolution Agent</b></td><td>Building a customer support resolution agent with the Claude Agent SDK, handling high-ambiguity requests (returns, billing disputes, account issues), backend access through custom MCP tools (<code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>), targeting 80%+ first-contact resolution while knowing when to escalate.</td></tr>
+        <tr><td>2</td><td><b>Code Generation with Claude Code</b></td><td>Configuring Claude Code for a real repo — <code>CLAUDE.md</code> project instructions, hooks and permission modes for a coding workflow, when to hand off to a subagent, and how a generated change gets reviewed and verified before it ships.</td></tr>
+        <tr><td>3</td><td><b>Multi-Agent Research System</b></td><td>Orchestration patterns (lead agent + subagents, fan-out/parallel workers), why each subagent gets its own context window, and how findings get synthesized without stepping on each other or blowing the cost budget.</td></tr>
+        <tr><td>4</td><td><b>Developer Productivity with Claude</b></td><td>Where Claude/Claude Code genuinely speeds up a developer (review, docs, refactors, test generation) versus where keeping a human fully in control matters more than raw automation.</td></tr>
+        <tr><td>5</td><td><b>Claude Code for Continuous Integration</b></td><td>Running Claude Code non-interactively in a pipeline — permission modes safe for unattended/CI use, hooks as deterministic policy gates, and rate-limit/cost discipline when a pipeline can trigger many runs.</td></tr>
+        <tr><td>6</td><td><b>Structured Data Extraction</b></td><td>Forcing guaranteed-parseable output (typically via a tool schema) for downstream systems, validating extracted fields before they're trusted, and when prompting alone is enough versus when the task needs retrieval or a verification pass.</td></tr>
+      </table>
+      <p><a class="jump" href="#t-scenarios">→ Full scenario-bank deep dive (§1a)</a></p>
+    </section>
+
+    <section id="ov-tradeoffs">
+      <h2>What an Architect Decides</h2>
+      <p>The exam is built around a small set of recurring tradeoff decisions. Internalize these before memorizing any API detail — most scenario questions are really asking you to apply one of these five judgment calls to a specific business situation.</p>
+      <div class="grid">
+        <div class="card"><h4>Prompt vs Tool-Use vs Agent vs Multi-Agent</h4>Escalate autonomy only as far as the task needs. A single well-crafted prompt beats a tool-using loop for a bounded, one-shot task. <a class="jump" href="#t-decision">→ details</a></div>
+        <div class="card"><h4>Build vs Buy</h4>Claude Code / off-the-shelf MCP servers vs a custom Agent SDK or raw-API integration — weigh time-to-value against control and differentiation. <a class="jump" href="#d3-mcp">→ details</a></div>
+        <div class="card"><h4>Cost vs Latency vs Accuracy</h4>Model family choice, single-pass vs multi-step verification, streaming vs batch, caching vs re-sending context. <a class="jump" href="#t-api">→ details</a></div>
+        <div class="card"><h4>How Much Autonomy to Grant</h4>Read-only vs write access, auto-approve vs human checkpoint, sandboxed vs production credentials. <a class="jump" href="#d1-hitl">→ details</a></div>
+        <div class="card"><h4>Long Context vs Retrieval</h4>Stuff everything in context (simple, costly at scale) vs retrieve-on-demand (scales, adds a moving part). <a class="jump" href="#d5-retrieval">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-tradeoffs">→ Full tradeoff framing (§2)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials <span class="kbd">(be conservative — this exam is new)</span></h2>
+      <p>This certification launched recently, and the internet already has low-quality "practice exam" listings for it that predate any real test-taker feedback. The only materials worth trusting right now are Anthropic's own documentation and academy courses, plus the primary MCP specification.</p>
+      <div class="consensus"><b>The trustworthy stack:</b> Anthropic's public docs at <code>docs.claude.com</code> (API, Agent SDK, Claude Code) → the Anthropic Academy courses on the partner academy site → the official <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> specification for MCP → hands-on building (a small tool-using agent, a real MCP server, a real repo worked with Claude Code). Skip third-party "dump" question banks for a exam this new — there is no track record to trust them by.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources (§11)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>Built on <b>active recall + spaced repetition</b> plus real building — this exam rewards hands-on experience more than reading. About 3 weeks for someone already comfortable writing code against LLM APIs.</p>
+      <ol>
+        <li><b>Week 1:</b> Read the Claude API and Agent SDK docs end to end; build a small tool-using agent from scratch (no framework) so the agent loop is muscle memory.</li>
+        <li><b>Week 2:</b> Read the MCP spec; write a real MCP server (stdio transport) with at least one tool and one resource; wire it into Claude Code. Learn Claude Code's subagents, hooks, and skills by using them on a real repo.</li>
+        <li><b>Week 3:</b> Drill the decision tables (§9), study prompt caching and context management, do the worked scenario questions (§15), review the glossary, and re-read the Exam Guide PDF once more if you can access it.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed study plan (§12)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§13)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details &amp; Logistics</h2>
+      <p>The Claude Certified Architect – Foundations exam is delivered through Anthropic's partner academy at <code>anthropic-partners.skilljar.com</code>. The facts below are taken verbatim from Anthropic's own <b>official CCAR-F Exam Guide PDF</b>, not from third-party write-ups.</p>
+
+      <div class="callout trap"><span class="lbl">From the official CCAR-F Exam Guide</span>
+      <ul>
+        <li>Exam code <b>CCAR-F</b>; price <b>125 USD</b>.</li>
+        <li><b>60 items</b> total — multiple-choice and multiple-response, each item states how many responses to select.</li>
+        <li><b>120-minute</b> time limit.</li>
+        <li>Structure: <b>4 scenarios drawn from a bank of 6</b> (see <a href="#t-scenarios">§1a</a>).</li>
+        <li>Delivery: <b>proctored — online proctored and/or test center, per program policy</b>. Registration and scheduling run through the Anthropic Partner Academy and <b>Pearson VUE</b>: you create a Pearson VUE account from the confirmation email, then choose either online proctoring or a Pearson test center.</li>
+        <li>Passing score: scaled score of <b>720</b> on a 100–1,000 scale.</li>
+        <li>Validity: <b>12 months</b> from the date the credential is awarded.</li>
+        <li>Result reporting: <b>pass/fail with scaled score</b>, plus <b>percent-correct by domain</b> on the score report — so your post-exam feedback tells you which of the five domains (§ov-domains) to shore up if you don't pass.</li>
+        <li>The exam tests foundational knowledge across four core areas: <b>Claude Code</b>, the <b>Claude Agent SDK</b>, the <b>Claude API</b>, and <b>MCP</b>, organized into the five weighted domains in <a href="#ov-domains">the domain table</a>.</li>
+        <li>Candidates must review the <b>Exam Guide</b>, <b>Certification Terms and Conditions</b>, and <b>Anthropic Certification Exam Policy</b> before the exam session.</li>
+      </ul>
+      <p>This program is new and Anthropic's guide is itself subject to change — re-check the current PDF before you book, but treat everything above as official, not a third-party estimate.</p>
+      </div>
+
+      <h3>Percent-correct by domain: why it changes how you study</h3>
+      <p>Because the score report breaks results out by domain, a near-miss failure tells you exactly where to focus a retake — there's no need to re-drill a domain you already cleared. It also means a study plan that neglects the smaller-weight domains (Context Management &amp; Reliability at 15%, Tool Design &amp; MCP Integration at 18%) still shows up as a visible weak spot on the report even if your overall score would have passed on the strength of the two 20%-weight domains alone.</p>
+
+      <h3>Closed-book rule</h3>
+      <p>Treat the exam as closed book: assume you cannot open Claude, cannot search the docs, and cannot switch browser tabs during the session. That means the memorization in this guide's <a href="#t-glossary">Glossary</a> and <a href="#t-decision">Decision Guides</a> is not optional background reading — it is what you have available in the room.</p>
+
+      <h3>Target candidate</h3>
+      <p>Anthropic frames this as validating the ability to make informed tradeoff decisions in real-world Claude implementations — that implies hands-on building, not just reading documentation. If you have never written code that calls the Claude API, built a tool-using agent, or used Claude Code on a real project, do that first; no amount of guide-reading substitutes for having actually hit a tool-use retry loop or a context-window overflow yourself.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 1a SCENARIO BANK ---------- -->
+    <section id="t-scenarios">
+      <h2>1a · The Scenario Bank (4 of 6)</h2>
+      <p>Every attempt draws 4 of these 6 official scenarios. Each is a production context the multiple-choice/multiple-response items are framed around — study each one specifically, not just the domains abstractly.</p>
+
+      <h3>1. Customer Support Resolution Agent</h3>
+      <p>Building a customer support resolution agent with the <b>Claude Agent SDK</b>, handling high-ambiguity requests — returns, billing disputes, account issues — with backend access through custom MCP tools (<code>get_customer</code>, <code>lookup_order</code>, <code>process_refund</code>, <code>escalate_to_human</code>), targeting <b>80%+ first-contact resolution</b> while knowing when to escalate. Be ready to reason about tool scoping and permissions on a <code>process_refund</code>-style tool (§4.6), the human-in-the-loop checkpoint before an irreversible refund or account change (§3.6), and what separates a resolvable request from one that should hit <code>escalate_to_human</code>.</p>
+
+      <h3>2. Code Generation with Claude Code</h3>
+      <p>Configuring <b>Claude Code</b> for real code-generation work in a repo: a project instructions file (§5.1), permission modes appropriate to how much the generated diff should be trusted before a human looks at it (§5.5), and when to hand a sub-task to a subagent rather than have one long session do everything (§5.2). Expect questions on what belongs in <code>CLAUDE.md</code> versus a one-off prompt, and how a generated change gets verified before it merges.</p>
+
+      <h3>3. Multi-Agent Research System</h3>
+      <p>Designing an orchestration layer — a lead agent decomposing a research task and dispatching subagents, or parallel workers whose findings get merged (§3.3). Be ready to justify when multiple agents are worth the coordination overhead and cost multiplication versus a single agent with a bigger tool set, and how a research subagent's findings should be condensed before they re-enter the orchestrator's context (§7.4).</p>
+
+      <h3>4. Developer Productivity with Claude</h3>
+      <p>Applying Claude and Claude Code to everyday developer workflows — code review, documentation, refactoring, test generation — and knowing which of those should stay fully automated versus keep a human decision in the loop. Expect the "cheapest fix first" framing (§6): often the right answer is a clearer prompt or a project instructions file, not a bigger model or a new tool.</p>
+
+      <h3>5. Claude Code for Continuous Integration</h3>
+      <p>Running Claude Code <b>non-interactively</b> in a CI/CD pipeline: which permission mode is safe for unattended execution (§5.5), using hooks as deterministic policy gates around an otherwise probabilistic agent (§5.3), and keeping an eye on rate limits and cost when a pipeline can trigger many runs per day (§3.5, §10).</p>
+
+      <h3>6. Structured Data Extraction</h3>
+      <p>Extracting structured data a downstream system can trust — forcing guaranteed-parseable output, typically via a tool schema (§6, §8), and validating extracted fields before they're consumed. Expect questions on when prompting alone is enough for an extraction task versus when it needs retrieval for source grounding or a verification pass for accuracy.</p>
+
+      <h4>Scenario → domain → ready answers</h4>
+      <table>
+        <tr><th>#</th><th>Scenario</th><th>Domains it exercises</th><th>Have a ready answer for</th></tr>
+        <tr><td>1</td><td>Customer Support Resolution Agent</td><td>D1 (agent loop, escalation), D2 (MCP tool scoping)</td><td>When to escalate vs resolve; how a <code>process_refund</code>-style tool should be gated (§3.6, §4.6)</td></tr>
+        <tr><td>2</td><td>Code Generation with Claude Code</td><td>D3 (Claude Code config), D1 (subagent handoff)</td><td>What belongs in <code>CLAUDE.md</code> vs a one-off prompt; which permission mode fits the risk of the generated diff (§5.1, §5.5)</td></tr>
+        <tr><td>3</td><td>Multi-Agent Research System</td><td>D1 (orchestration)</td><td>When multiple agents are worth the coordination cost; how subagent findings get condensed before synthesis (§3.3, §7.4)</td></tr>
+        <tr><td>4</td><td>Developer Productivity with Claude</td><td>D4 (prompt engineering), D1 (autonomy)</td><td>The cheapest-fix-first framing; which developer tasks stay human-reviewed (§6, §3.6)</td></tr>
+        <tr><td>5</td><td>Claude Code for Continuous Integration</td><td>D3 (Claude Code config), D1 (reliability)</td><td>Which permission mode is safe unattended; hooks as deterministic gates (§5.5, §5.3)</td></tr>
+        <tr><td>6</td><td>Structured Data Extraction</td><td>D4 (structured output), D5 (grounding)</td><td>Tool-use-as-schema vs prompting alone; when a verification pass is needed (§6, §3.7)</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 TRADEOFFS ---------- -->
+    <section id="t-tradeoffs">
+      <h2>2 · The Architect's Tradeoff Framing</h2>
+      <p>Anthropic's own description of this exam is explicit: it validates the ability to make <b>informed decisions about tradeoffs</b>. Every domain below is really an application of the same handful of judgment calls to a different layer of the stack.</p>
+
+      <h3>Prompt vs tool-using agent vs multi-agent system</h3>
+      <ul>
+        <li><b>Single prompt</b> — the task is bounded, the model has (or you can give it) everything it needs in the input, and there's one shot at the answer. Cheapest, fastest, most predictable. Use for classification, extraction, summarization, rewriting.</li>
+        <li><b>Tool-using agent</b> — the task requires information or actions the model doesn't have in its context: querying a live system, running code, searching the web, calling an internal API. Adds latency and cost (multiple model turns) and a new failure surface (tool errors, malformed calls) in exchange for capability the prompt alone can't provide.</li>
+        <li><b>Multi-agent system</b> — the task decomposes into genuinely independent subtasks that benefit from separate context windows, separate tool access, or parallel execution (e.g., one subagent researches while another writes). Adds coordination overhead, cost multiplication, and new failure modes (subagents stepping on each other, inconsistent shared state). Only reach for this when a single agent's context or tool set would get overloaded or when subtasks are truly parallelizable.</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Default rule</span> Start with the simplest option that could work — a prompt. Add tool use only when the model needs data or actions outside its own knowledge/context. Add multiple agents only when a single agent's scope has become unmanageable. Every step up costs more, adds latency, and adds new ways to fail.</div>
+
+      <h4>The full topology ladder</h4>
+      <p>The scenario bank tends to hide one of five topologies inside a business situation. Recognizing which rung the scenario is describing — and whether it needs the <i>next</i> rung — is most of the work.</p>
+      <table>
+        <tr><th>Topology</th><th>What it buys</th><th>Cost (latency / tokens)</th><th>Typical failure modes</th><th>Right answer when…</th></tr>
+        <tr><td><b>Single prompt</b></td><td>One clean pass, fully predictable, easiest to test</td><td>Lowest — one model turn</td><td>Fails silently on inputs it wasn't designed for; no recovery path</td><td>Task is bounded and everything needed is already in the input</td></tr>
+        <tr><td><b>Prompt chain</b></td><td>Decomposes a multi-step task into fixed, inspectable stages (e.g. draft → critique → revise)</td><td>Low-medium — a few fixed turns, no branching</td><td>A bad early stage poisons every stage after it; rigid if the task doesn't decompose that way</td><td>The steps are known in advance and always run in the same order</td></tr>
+        <tr><td><b>Single agent with tools</b></td><td>Access to live data/actions outside the model's own knowledge</td><td>Medium — variable turns, one tool call per round trip</td><td>Tool misuse, looping/thrashing, context fills with tool output over a long session</td><td>The task needs live information or an action, but is one bounded job</td></tr>
+        <tr><td><b>Orchestrator with subagents</b></td><td>Keeps the parent's context clean; each subtask gets a scoped tool set and its own window</td><td>Medium-high — orchestrator turn plus each subagent's own turns</td><td>Synthesis step drops or garbles subagent findings; orchestrator itself becomes a bottleneck</td><td>One agent's exploration would otherwise flood its own context, but the task is still basically one thread</td></tr>
+        <tr><td><b>Multi-agent (parallel/fan-out)</b></td><td>Genuine parallelism across independent subtasks; can cut wall-clock time on decomposable work</td><td>Highest — cost multiplies by agent count, coordination overhead on top</td><td>Agents step on shared state, duplicate work, or produce inconsistent results that don't reconcile</td><td>Subtasks are truly independent and the coordination cost is worth the parallel speedup</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Common trap</span> A scenario describing sequential, always-the-same-order steps is a <b>prompt chain</b>, not a reason to reach for subagents or a multi-agent system — the "decomposes" signal in the earlier table means <i>independent</i> decomposition, not merely multi-step.</div>
+
+      <h3>Build vs buy</h3>
+      <p>Claude Code and existing MCP servers are pre-built solutions to common problems (an agentic coding CLI, an integration to a common SaaS tool). A custom Agent SDK application or raw API integration is more work but gives you control over the exact loop, UI, and constraints. Buy/adopt when the problem is generic and well-served; build custom when you need a bespoke user experience, non-standard permission model, or tight integration with proprietary systems.</p>
+
+      <h3>Cost vs latency vs accuracy</h3>
+      <p>These three pull against each other. A larger, more capable model is typically slower and pricier per token but more accurate on hard tasks; a smaller model is fast and cheap but may need more scaffolding (verification passes, retries, narrower tasks) to hit the same accuracy. Streaming improves perceived latency without changing total cost; batch processing cuts cost by trading away latency guarantees; prompt caching cuts both cost and latency on repeated context at the price of some cache-management complexity. See the full comparisons in <a href="#t-api">§8</a> and <a href="#t-decision">§9</a>.</p>
+
+      <h3>How much autonomy to grant</h3>
+      <p>Autonomy is a dial, not a switch: read-only tools vs tools that write/delete; auto-approved tool calls vs a human-in-the-loop checkpoint before anything irreversible; a sandboxed environment vs direct production credentials. The right setting depends on the blast radius of a mistake and how verifiable the agent's output is before it takes effect. See <a href="#d1-hitl">§3.6</a>.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 1 ================= -->
+    <section id="t-d1">
+      <h2>3 · Domain — Agentic Architecture &amp; Orchestration <span class="tag d1">D1 · 27%</span></h2>
+      <p>This domain tests whether you can design the loop that turns a goal into actions: how the agent plans, calls tools, keeps state, recovers from errors, and knows when to stop or ask for help.</p>
+
+      <h3 id="d1-loop">3.1 · The Agent Loop</h3>
+      <p>The canonical agent loop, whether hand-rolled against the raw API or driven by the Claude Agent SDK / Claude Code, is: <b>gather context → take action → verify work → repeat</b>. Concretely against the Claude API this looks like: send messages (with tool definitions) → the model responds with either a final answer or one or more <code>tool_use</code> content blocks → your code executes the requested tool(s) → you send the results back as <code>tool_result</code> content blocks in a new user turn → repeat until the model returns a final answer (<code>stop_reason: end_turn</code>) or you hit a limit.</p>
+      <ul>
+        <li>The loop terminates on a natural stop, a turn/step budget, a token budget, or an explicit human interrupt — an architect must always define at least one of these, or an agent can loop indefinitely on a stuck task.</li>
+        <li><b>Extended thinking</b> lets the model reason step by step before acting, useful for tasks that benefit from deliberate planning; it trades latency and tokens for better decisions on hard problems, so reserve it for cases that actually need it.</li>
+      </ul>
+
+      <h3 id="d1-plan">3.2 · Planning</h3>
+      <ul>
+        <li><b>Implicit planning</b> — the model plans inline as part of its response (or its thinking), then acts. Simplest, works well for moderate-complexity tasks.</li>
+        <li><b>Explicit plan-then-execute</b> — have the model produce a plan artifact first (a task list, a set of steps) that a human or a checkpoint can review before any tool executes. Claude Code's <b>plan mode</b> is a concrete instance of this pattern: it lets the agent research and propose a plan without making any edits until approved.</li>
+        <li>Longer or riskier tasks favor explicit plans with checkpoints; short, low-risk tasks favor letting the model plan and act in the same pass.</li>
+      </ul>
+
+      <h3 id="d1-orch">3.3 · Subagents &amp; Orchestration</h3>
+      <ul>
+        <li><b>Subagents</b> are separate agent instances, each with their own context window, system prompt, and (often) a restricted tool set, invoked by an orchestrating agent for a bounded piece of work. Claude Code and the Agent SDK both support this pattern natively.</li>
+        <li><b>Why use them:</b> keep the parent agent's context clean (a subagent's internal exploration doesn't pollute the main context), enforce narrower tool/permission scope per subtask, and parallelize independent work.</li>
+        <li><b>Orchestration patterns:</b> a <i>lead agent</i> that decomposes a task and dispatches subagents (fan-out), a <i>pipeline</i> where each agent's output feeds the next, and <i>parallel workers</i> whose results are merged by an orchestrator. More agents means more coordination logic and more chances for inconsistent or conflicting results — only add agents when the task genuinely decomposes.</li>
+      </ul>
+
+      <h3 id="d1-mem">3.4 · Memory &amp; State</h3>
+      <ul>
+        <li><b>In-context memory</b> — the running conversation/context window itself; free but bounded and it decays in relevance as it fills (see <a href="#t-d5">§7</a>).</li>
+        <li><b>Persistent memory</b> — state written outside the context window (files, a memory tool, a database) that the agent reads back in later sessions or turns. Necessary for anything that must survive a context reset or span multiple sessions.</li>
+        <li><b>File-based state</b> — the simplest durable memory: have the agent write progress/notes/plans to files it can re-read. This is how Claude Code persists project conventions (e.g. a project instructions file read at session start) and how long-running agent tasks checkpoint progress.</li>
+        <li>An architect must decide what needs to persist (facts, decisions, progress) versus what can be safely discarded when context is trimmed.</li>
+      </ul>
+
+      <h3 id="d1-err">3.5 · Error Handling &amp; Retries</h3>
+      <ul>
+        <li><b>Tool errors</b> should be returned to the model as a <code>tool_result</code> marked as an error, with a clear message — the model can often self-correct (retry with different arguments, pick a different tool) if given a legible error rather than a raw stack trace.</li>
+        <li><b>Retries with backoff</b> apply at the infrastructure level too: rate limits (HTTP 429) and transient server errors (5xx) should be retried with exponential backoff; the API surfaces rate-limit and retry-relevant response headers for this purpose.</li>
+        <li><b>Bounded retries</b> — always cap retry attempts per tool call and per overall task; an agent that retries forever on a persistently failing tool burns cost without making progress. A common pattern is to fail closed after N attempts and either ask a human or degrade gracefully.</li>
+      </ul>
+
+      <h4>Reliability failure modes beyond the single bad tool call</h4>
+      <p>§3.8 covers agent-level failure modes (looping, context rot, tool misuse). The table below covers failure modes at the level of a whole task or run — the ones an architect designs infrastructure around, not just a prompt.</p>
+      <table>
+        <tr><th>Failure</th><th>Symptom</th><th>Root cause</th><th>Mitigation</th></tr>
+        <tr><td><b>Tool thrash</b></td><td>Agent alternates between two or more tools repeatedly without settling on one</td><td>Overlapping tool descriptions, or a task the model can't disambiguate from the tools it's been given</td><td>Narrow/clarify tool descriptions, reduce overlapping tools, cap alternation before escalating</td></tr>
+        <tr><td><b>Context exhaustion</b></td><td>Agent truncates output, drops earlier constraints, or the request fails outright near the token limit</td><td>Long-running session accumulates tool output/history faster than it's trimmed</td><td>Proactive compaction (§7.4), scoped tool sets, subagents for exploration (§3.3)</td></tr>
+        <tr><td><b>Silent wrong answer</b></td><td>Response looks confident and well-formed but is factually wrong, with no error signal</td><td>No grounding/verification mechanism; the model isn't required to cite or check its claim</td><td>Require tool-grounded evidence or citations for factual claims, add a verification pass (§3.7)</td></tr>
+        <tr><td><b>Partial failure mid-task</b></td><td>Some steps of a multi-step task completed, others didn't, and the system doesn't know which</td><td>No per-step state tracking; a crash or timeout mid-sequence leaves an inconsistent result</td><td>Idempotent steps, persisted per-step state (§3.4), resume-from-last-known-good rather than restart-from-scratch</td></tr>
+        <tr><td><b>Non-determinism across runs</b></td><td>Same input produces materially different outputs or different tool-call sequences on repeat runs</td><td>Model sampling variance, plus any tool/environment state that itself isn't fixed between runs</td><td>Evals that tolerate reasonable variance rather than exact-match, lower temperature for tasks that need consistency, treat exact reproducibility as untestable by design</td></tr>
+      </table>
+
+      <h3 id="d1-hitl">3.6 · Human-in-the-Loop Checkpoints</h3>
+      <ul>
+        <li>Place a human checkpoint before <b>irreversible or high-blast-radius actions</b>: deleting data, sending external communications, spending money, deploying to production, modifying access controls.</li>
+        <li>Claude Code's <b>permission modes</b> are a direct implementation of this: interactive approval by default, a plan mode that blocks all edits until a plan is approved, an auto-accept-edits mode for low-risk local iteration, and a fully autonomous mode intended only for sandboxed/trusted environments. See <a href="#d3-settings">§5.5</a>.</li>
+        <li>Checkpoints can be per-action (approve this specific tool call) or per-plan (approve the whole plan up front, then let execution run unattended) — the tradeoff is oversight granularity versus operator throughput.</li>
+      </ul>
+
+      <h4>Autonomy spectrum</h4>
+      <table>
+        <tr><th>Level</th><th>Risk profile</th><th>Reversibility of actions</th><th>Required when…</th></tr>
+        <tr><td><b>Fully autonomous</b></td><td>Highest — no human sees an action before it takes effect</td><td>Assumes actions are reversible or low-consequence; a mistake ships immediately</td><td>Sandboxed/trusted/CI environments, low-blast-radius tools, or a track record proving the failure rate is acceptable</td></tr>
+        <tr><td><b>Checkpointed (per-plan)</b></td><td>Medium — one review gate before a batch of actions runs unattended</td><td>Everything after the checkpoint executes without further review, so reversibility of the whole plan matters, not just one step</td><td>The plan is coherent and inspectable as a whole, and per-action approval would be pure overhead</td></tr>
+        <tr><td><b>Approval-gated (per-action)</b></td><td>Low — nothing high-risk executes without a specific yes</td><td>Only relevant to gated actions; ungated (e.g. read-only) actions still run freely</td><td>Actions are irreversible, expensive, or externally visible (deletes, sends, spend, prod deploys)</td></tr>
+        <tr><td><b>Suggestion-only</b></td><td>Lowest — the agent never acts, only proposes</td><td>N/A — nothing executes without a human separately performing the action</td><td>The domain is too high-stakes, too novel, or too under-evaluated to trust any automated execution yet</td></tr>
+      </table>
+
+      <h3 id="d1-eval">3.7 · Evaluation &amp; Guardrails</h3>
+      <ul>
+        <li><b>Evals</b> — a held-out set of representative tasks with known-good outcomes, run whenever the prompt, tools, or model change, so regressions are caught before production rather than by users.</li>
+        <li><b>Guardrails</b> operate at multiple layers: input validation/classification before the agent sees a request, tool-level constraints (schema validation, allow-lists, scoped credentials), and output validation before an action takes effect or a response reaches a user.</li>
+        <li>Guardrails and evals are complementary, not substitutes: evals catch systemic quality regressions during development; guardrails catch bad individual outcomes at runtime.</li>
+      </ul>
+
+      <h3 id="d1-fail">3.8 · Failure Modes of Agents</h3>
+      <table>
+        <tr><th>Failure mode</th><th>What it looks like</th><th>Mitigation</th></tr>
+        <tr><td><b>Looping / thrashing</b></td><td>Agent repeats the same failing action, or oscillates between two states without progress.</td><td>Turn/step budgets, detect repeated identical tool calls, escalate to a human after N attempts.</td></tr>
+        <tr><td><b>Context rot</b></td><td>Long-running agent's context fills with stale tool output; quality degrades as the window fills.</td><td>Context editing/compaction, subagents for exploration, summarize-and-discard old tool results.</td></tr>
+        <tr><td><b>Tool misuse</b></td><td>Wrong tool chosen, or right tool called with malformed/hallucinated arguments.</td><td>Clear tool descriptions and strict schemas, narrower tool set per task, validate arguments before execution.</td></tr>
+        <tr><td><b>Overconfident/ungrounded output</b></td><td>Agent states something as fact it did not actually verify with a tool.</td><td>Require tool-grounded evidence for factual claims, citations, verification steps.</td></tr>
+        <tr><td><b>Runaway cost/scope</b></td><td>Agent keeps calling tools or spawning subagents well past the useful point.</td><td>Explicit budgets (tokens, turns, dollars, subagent count), human checkpoints at scope boundaries.</td></tr>
+        <tr><td><b>Unsafe autonomous action</b></td><td>Agent takes an irreversible action without approval it should have required.</td><td>Human-in-the-loop checkpoints on high-blast-radius tools; least-privilege tool/credential scoping.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Common trap</span> "Agent is stuck in a loop calling the same tool" → the fix is a <b>bounded retry/step budget</b>, not a bigger model. "Agent's answers get worse the longer the session runs" → that's <b>context rot</b>; the fix is context management (§7), not more instructions.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 2 ================= -->
+    <section id="t-d2">
+      <h2>4 · Domain — Tool Design &amp; MCP Integration <span class="tag d2">D2 · 18%</span></h2>
+
+      <h3 id="d2-what">4.1 · What MCP Is &amp; the Problem It Solves</h3>
+      <p>The <b>Model Context Protocol (MCP)</b> is an open, standardized protocol (JSON-RPC based) for connecting AI applications to external systems — tools, data sources, and prompts — without writing a bespoke integration for every combination of model and system. Before MCP, connecting N applications to M tools/data sources meant up to N×M custom integrations; MCP turns that into N clients and M servers that all speak the same protocol, the same problem language server protocol (LSP) solved for editors and languages.</p>
+
+      <h3 id="d2-roles">4.2 · Hosts, Clients, Servers</h3>
+      <ul>
+        <li><b>Host</b> — the AI application the user interacts with (Claude Code, Claude Desktop, a custom Agent SDK app). It manages the overall session and security policy.</li>
+        <li><b>Client</b> — lives inside the host, maintains a 1:1 connection to a single MCP server, and handles the protocol-level exchange.</li>
+        <li><b>Server</b> — an external program that exposes tools, resources, and/or prompts over MCP. It can be a thin wrapper over an existing API, a local script, or a full standalone service.</li>
+      </ul>
+      <table>
+        <tr><th>Role</th><th>Responsibility</th><th>Concrete example</th></tr>
+        <tr><td><b>Host</b></td><td>Owns the user-facing session, security policy, and which servers are even allowed to connect</td><td>Claude Code, Claude Desktop, a custom Agent SDK application</td></tr>
+        <tr><td><b>Client</b></td><td>Maintains one 1:1 protocol connection to a single server and handles the message exchange</td><td>The connector object living inside the host, one per configured server</td></tr>
+        <tr><td><b>Server</b></td><td>Implements the actual tools/resources/prompts and enforces authorization for whatever it exposes</td><td>A wrapper over an internal ticketing API, a database-query server, a filesystem server</td></tr>
+      </table>
+
+      <h3 id="d2-prim">4.3 · Tools, Resources, Prompts (and Sampling)</h3>
+      <table>
+        <tr><th>Primitive</th><th>Controlled by</th><th>Purpose</th></tr>
+        <tr><td><b>Tools</b></td><td>Model-controlled</td><td>Executable functions the model can invoke (call an API, run a query, take an action) — this is what most people mean when they say "MCP server."</td></tr>
+        <tr><td><b>Resources</b></td><td>Application-controlled</td><td>Read-only, addressable data the host can attach to context (a file, a database record, a document) without the model needing to call a tool for it.</td></tr>
+        <tr><td><b>Prompts</b></td><td>User-controlled</td><td>Reusable, parameterized prompt templates the server exposes, typically surfaced to the user as a menu of actions (e.g. a slash command).</td></tr>
+        <tr><td><b>Sampling</b></td><td>Server-initiated</td><td>Lets a server request a completion <i>from the client's model</i> — inverts the usual direction, useful when a server needs LLM reasoning as part of its own logic without holding its own API key.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Don't mix these up</span> <b>Tools</b> = the model decides to call them. <b>Resources</b> = the application decides to attach them. <b>Prompts</b> = the user decides to invoke them. This "who's driving" distinction is a favorite exam angle.</div>
+
+      <h4>Which primitive to choose, given the situation</h4>
+      <table>
+        <tr><th>Situation</th><th>Who initiates</th><th>Pick</th></tr>
+        <tr><td>The model needs to take an action or fetch data based on its own in-context reasoning</td><td>Model</td><td><b>Tool</b></td></tr>
+        <tr><td>The host wants to attach known, relevant data up front without a model round trip to fetch it</td><td>Application/host</td><td><b>Resource</b></td></tr>
+        <tr><td>The user wants a one-click/one-command way to kick off a standard, parameterized workflow</td><td>User</td><td><b>Prompt</b></td></tr>
+        <tr><td>The server itself needs LLM reasoning as part of its own internal logic, without holding a model API key</td><td>Server</td><td><b>Sampling</b></td></tr>
+      </table>
+
+      <h3 id="d2-transport">4.4 · Transports</h3>
+      <table>
+        <tr><th>Transport</th><th>Use when</th></tr>
+        <tr><td><b>stdio</b></td><td>The server runs as a local subprocess on the same machine as the host — simplest setup, no network exposure, common for local dev tools and CLI integrations like Claude Code.</td></tr>
+        <tr><td><b>Streamable HTTP</b></td><td>The server runs remotely / as a standalone service that multiple clients or users connect to over the network; supports streaming responses back to the client.</td></tr>
+      </table>
+      <p>Choose stdio for local, single-user, trusted tooling; choose HTTP when the server needs to be shared, remotely hosted, or independently scaled.</p>
+      <table>
+        <tr><th></th><th>stdio</th><th>Streamable HTTP</th></tr>
+        <tr><td>Deployment shape</td><td>Local subprocess launched by the host itself</td><td>Standalone service, deployed and run independently of any one host</td></tr>
+        <tr><td>Auth model</td><td>Implicit — trusts whatever local process/user context launched it</td><td>Explicit — the server must authenticate/authorize each remote client itself</td></tr>
+        <tr><td>Multi-client support</td><td>Effectively single-client — one subprocess per host session</td><td>Designed for many concurrent clients/users against one running server</td></tr>
+        <tr><td>When to pick</td><td>Local dev tools, CLI integrations, trusted single-user tooling</td><td>Shared/team tooling, anything remotely hosted or independently scaled</td></tr>
+      </table>
+
+      <h3 id="d2-schema">4.5 · Writing Good Tool Descriptions, Schemas &amp; Granularity</h3>
+      <ul>
+        <li><b>Descriptions are prompts.</b> The model chooses and fills in tools based on the tool's name, description, and parameter schema — vague descriptions cause wrong-tool selection and malformed arguments just as surely as a vague instruction would.</li>
+        <li><b>Be explicit about types, constraints, and defaults</b> in the JSON schema; enumerate allowed values where possible rather than relying on free text.</li>
+        <li><b>Granularity:</b> too many narrow tools burdens the model with tool-selection overhead and eats context (every tool definition costs tokens); too few overly broad tools push complexity into ambiguous free-form arguments. Aim for tools that map to a single, clear action a user would recognize.</li>
+        <li><b>Idempotency and side effects</b> should be documented in the description itself: is calling this tool twice safe? Does it write, or only read? An architect should mark and treat destructive/non-idempotent tools differently (e.g. require confirmation) than safe, idempotent read tools.</li>
+      </ul>
+      <table>
+        <tr><th>Rule</th><th>Why it matters to tool selection</th><th>Failure it prevents</th></tr>
+        <tr><td>Granularity — one clear action per tool</td><td>The model matches intent to a tool by name/description; a tool doing three things forces it to guess which one applies</td><td>Wrong tool chosen, or a right tool called for the wrong sub-purpose</td></tr>
+        <tr><td>Naming — specific, action-oriented names</td><td>Name is the first, cheapest signal the model uses to shortlist candidate tools</td><td>Tool confused with a similarly-scoped tool of a different name</td></tr>
+        <tr><td>Description quality — states what it does, inputs, and constraints</td><td>The description is effectively a mini system prompt for that one action</td><td>Malformed or hallucinated arguments; wrong-tool selection</td></tr>
+        <tr><td>Schema strictness — explicit types, enums, required fields</td><td>Removes ambiguity about what a valid call looks like before the model even reasons about it</td><td>Type errors, missing required fields, invalid enum values</td></tr>
+        <tr><td>Idempotency — documented and honest</td><td>Tells the model (and any retry logic) whether calling twice is safe</td><td>Duplicate side effects from a naive retry after a timeout</td></tr>
+        <tr><td>Side effects — clearly marked read vs write/delete</td><td>Lets permission layers and the model itself treat destructive calls with more caution</td><td>An auto-approved read-only policy accidentally covering a write tool</td></tr>
+        <tr><td>Error return shape — structured, legible, consistent</td><td>The model can only self-correct a failed call if the error tells it what was wrong</td><td>Blind retries with the same bad arguments, or the model giving up prematurely</td></tr>
+      </table>
+
+      <h3 id="d2-perm">4.6 · Permissions &amp; Side Effects</h3>
+      <ul>
+        <li>Scope credentials behind an MCP server to the minimum the tools need — the server, not the model, should enforce the actual authorization boundary.</li>
+        <li>Distinguish read-only tools (safe to auto-approve) from write/delete tools (candidates for a human-in-the-loop checkpoint, see <a href="#d1-hitl">§3.6</a>).</li>
+        <li>Hosts like Claude Code apply their own permission layer on top of whatever the server allows — a tool being exposed by a server does not mean it is automatically approved for use; see <a href="#d3-settings">§5.5</a>.</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 3 ================= -->
+    <section id="t-d3">
+      <h2>5 · Domain — Claude Code Configuration &amp; Workflows <span class="tag d3">D3 · 20%</span></h2>
+      <p>Claude Code is Anthropic's agentic coding CLI: an agent loop wired directly into a developer's terminal and codebase, with tools for reading/editing files, running shell commands, searching, and calling out to MCP servers.</p>
+
+      <table>
+        <tr><th>Surface</th><th>What it is</th><th>When to reach for it</th><th>Tradeoff</th></tr>
+        <tr><td><b>CLI / core loop</b></td><td>The interactive (or non-interactive) terminal session itself, scoped to the working directory</td><td>Default entry point for any task in a real repo</td><td>Simplicity vs. no durable configuration unless paired with the surfaces below</td></tr>
+        <tr><td><b>Settings &amp; permission modes</b></td><td>Project/user config controlling allowed tools, hooks, and how much autonomy the agent has</td><td>Whenever the default interactive-approval posture doesn't match the task's risk</td><td>Looser modes buy throughput, at the cost of oversight (§3.6)</td></tr>
+        <tr><td><b>Subagents</b></td><td>Separate agent instances with their own context/tools for a bounded subtask</td><td>A subtask (broad search, isolated exploration) would otherwise flood the main session's context</td><td>Cleaner main context vs. coordination/synthesis overhead</td></tr>
+        <tr><td><b>Hooks</b></td><td>Shell commands run automatically at defined agent-loop points</td><td>A policy must be enforced deterministically, not left to the model's judgment</td><td>Reliable enforcement vs. added configuration surface to maintain</td></tr>
+        <tr><td><b>Skills</b></td><td>Packaged instructions/scripts loaded on demand for a matching task</td><td>A specialized, recurring procedure should be codified once and reused, not re-explained</td><td>Keeps default context lean vs. another artifact to keep in sync with reality</td></tr>
+        <tr><td><b>MCP servers</b></td><td>External tools/resources connected in as Claude Code acts as an MCP host</td><td>The task needs capability beyond the built-in file/shell/search tools</td><td>Extends reach vs. an added trust/permission boundary to manage (§4.6)</td></tr>
+        <tr><td><b>Headless / CI use</b></td><td>Non-interactive invocation for scripted or pipeline use</td><td>The workflow should run unattended on a trigger (a PR, a schedule)</td><td>Automation at scale vs. no human in the loop unless hooks/gates are designed in (§1a scenario 5)</td></tr>
+      </table>
+
+      <h3 id="d3-cli">5.1 · CLI &amp; Core Workflow</h3>
+      <ul>
+        <li>Runs interactively in a terminal (or non-interactively for scripting/CI), operating on the current working directory as its project scope.</li>
+        <li>A project-level instructions file (conventionally <code>CLAUDE.md</code>) gives Claude Code durable, repo-specific context — conventions, commands, architecture notes — read automatically at session start rather than repeated in every prompt.</li>
+        <li>Supports custom, reusable <b>slash commands</b> for repeatable workflows the team wants to standardize.</li>
+      </ul>
+
+      <h3 id="d3-sub">5.2 · Subagents</h3>
+      <p>Claude Code can dispatch work to <b>subagents</b>: separate agent instances with their own context window and, optionally, a restricted tool set and system prompt, invoked for a bounded piece of work (e.g. a broad codebase search) so the exploration doesn't consume the main session's context. This is the concrete Claude Code instance of the orchestration pattern in <a href="#d1-orch">§3.3</a>.</p>
+
+      <h3 id="d3-hooks">5.3 · Hooks</h3>
+      <p><b>Hooks</b> are user-defined shell commands that run automatically at defined points in the agent loop — for example before a tool executes, after a tool executes, or when a session starts/ends — configured in settings. They let an architect enforce deterministic policy (block a dangerous command, auto-format edited files, log every tool call) around the model's otherwise probabilistic behavior, which the model itself cannot be relied on to always self-enforce.</p>
+
+      <h3 id="d3-skills">5.4 · Skills</h3>
+      <p><b>Skills</b> are packaged, reusable sets of instructions (and optionally scripts/resources) that Claude Code loads on demand when a task matches what the skill covers, rather than keeping every possible instruction in context all the time. This keeps the default context lean while still letting an organization codify specialized procedures (a deploy runbook, a house code-review checklist) that Claude Code can invoke by name or by task match.</p>
+
+      <h3 id="d3-settings">5.5 · Settings &amp; Permission Modes</h3>
+      <ul>
+        <li>Behavior is configured via settings files (project-level and user-level), covering allowed/denied tools, hook definitions, and other operating parameters.</li>
+        <li><b>Permission modes</b> control how much autonomy the agent has before it must stop and ask: interactive approval of each sensitive action by default, a <b>plan mode</b> that only researches and proposes without editing anything, a mode that auto-accepts file edits while still gating other sensitive actions, and a fully autonomous mode that skips prompts entirely — intended only for sandboxed/trusted/CI environments, not a default for unattended production use. This maps directly onto the "how much autonomy to grant" tradeoff in <a href="#t-tradeoffs">§2</a>.</li>
+      </ul>
+
+      <h3 id="d3-mcp">5.6 · MCP Integration</h3>
+      <p>Claude Code acts as an <b>MCP host</b>: it can connect to external MCP servers (project-scoped or user-scoped configuration) to give the agent tools and resources beyond the built-in file/shell/search tools — the same MCP concepts from <a href="#t-d2">§4</a> apply directly, with Claude Code's own permission layer sitting on top of whatever the server exposes.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 4 ================= -->
+    <section id="t-d4">
+      <h2>6 · Domain — Prompt Engineering &amp; Structured Output <span class="tag d4">D4 · 20%</span></h2>
+      <p>An architect doesn't need to memorize every prompting trick, but needs to recognize which technique fits which problem and when prompting stops being the right lever at all.</p>
+      <h4>The technique ladder</h4>
+      <ol>
+        <li><b>Clear, direct instructions</b> — state the task, the desired format, and the constraints explicitly rather than implying them; this alone fixes most prompt failures.</li>
+        <li><b>System prompt for role &amp; standing context</b> — put stable context (persona, house rules, output format) in the system prompt rather than repeating it every turn.</li>
+        <li><b>Examples (few-shot)</b> — show the model 1–3 examples of input→output when the desired format or judgment is hard to describe in words alone.</li>
+        <li><b>Chain-of-thought / extended thinking</b> — ask the model to reason step by step, or enable extended thinking, for tasks with real reasoning difficulty; costs latency and tokens, so reserve it for tasks that need it.</li>
+        <li><b>XML tags / structured prompt sections</b> — separate instructions, context, and examples with clear delimiters so the model doesn't conflate them, especially in long prompts.</li>
+        <li><b>Prefilling / constrained output</b> — steer the exact start of the response, or use tool schemas to force structured output, when downstream code needs a guaranteed format.</li>
+      </ol>
+      <h4>Prompt vs fine-tune vs retrieval</h4>
+      <p>Prompting (with good instructions/examples) is the cheapest, fastest lever and should be exhausted first. Retrieval (see <a href="#d5-retrieval">§7.3</a>) is the answer when the model needs facts it doesn't have and can't fit in context. Fine-tuning is the heaviest lever — reach for it only when prompting and retrieval both plateau and you have enough high-quality task-specific data to justify the cost and maintenance burden.</p>
+      <div class="callout note"><span class="lbl">Exam signal</span> If a scenario's problem can be fixed by clearer instructions or an example, the "right" answer is rarely "switch models" or "add a tool" — architects are expected to try the cheapest fix first.</div>
+
+      <h4>Technique-by-technique tradeoffs</h4>
+      <table>
+        <tr><th>Technique</th><th>What it improves</th><th>Token cost</th><th>When it stops helping</th></tr>
+        <tr><td><b>System prompt</b></td><td>Stable persona/rules applied consistently without repeating them per turn</td><td>Fixed, once per request (cacheable, §7.2)</td><td>Once the persona/rules are already clear — stuffing more into it doesn't fix a task-specific ambiguity</td></tr>
+        <tr><td><b>Clear, direct instructions</b></td><td>Fixes the most common failure: the model doing a plausible but not-quite-asked-for thing</td><td>Low — a few sentences</td><td>Once the task and format are already unambiguous; more instructions add noise, not signal</td></tr>
+        <tr><td><b>Multishot examples</b></td><td>Communicates a format or judgment call that's hard to state in words</td><td>Medium — each example costs real tokens, every turn (unless cached)</td><td>Beyond 2–3 well-chosen examples, extra examples usually add cost without adding new signal</td></tr>
+        <tr><td><b>Chain of thought / extended thinking</b></td><td>Deliberate step-by-step reasoning on genuinely hard problems</td><td>High — thinking tokens plus longer responses</td><td>On tasks that don't need multi-step reasoning; it adds latency/cost with no accuracy gain there</td></tr>
+        <tr><td><b>XML structuring</b></td><td>Keeps instructions, context, and examples from bleeding into each other in a long prompt</td><td>Low — a handful of tags</td><td>Short, simple prompts with nothing to disambiguate don't need it</td></tr>
+        <tr><td><b>Prefilling</b></td><td>Forces the response to start in a specific format (e.g. skip a preamble, start valid JSON)</td><td>Negligible</td><td>Doesn't help when the problem is the content of the response, not its starting shape</td></tr>
+        <tr><td><b>Role prompting</b></td><td>Frames the lens the model reasons from (e.g. "as a security reviewer")</td><td>Negligible</td><td>Doesn't substitute for actually giving the model the domain facts it needs</td></tr>
+        <tr><td><b>Chaining (prompt chain)</b></td><td>Breaks a complex task into fixed stages, each independently checkable</td><td>Medium-high — multiple full turns instead of one</td><td>Overkill for a task that a single well-instructed prompt already handles reliably</td></tr>
+      </table>
+
+      <h4>Forcing structured, parseable output</h4>
+      <table>
+        <tr><th>Method</th><th>Reliability</th><th>Token cost</th><th>Typical failure mode</th></tr>
+        <tr><td><b>Prefilling the response start</b></td><td>Moderate — steers the opening but not the whole body</td><td>Negligible</td><td>Model drifts out of the intended shape later in a long response</td></tr>
+        <tr><td><b>XML-tag wrapping</b></td><td>Moderate — easy for a human/parser to locate, but the model can still emit malformed content inside the tags</td><td>Low</td><td>Unescaped special characters, or the model breaking out of the tag structure under pressure</td></tr>
+        <tr><td><b>Tool-use as schema</b></td><td>Highest — the response is (or is guided toward) a structured tool call validated against a JSON schema</td><td>Medium — full tool definition plus schema counted every call unless cached</td><td>Schema itself is too loose (missing required/enum constraints), so "valid" output is still wrong</td></tr>
+        <tr><td><b>Post-hoc validation</b></td><td>Backstop, not a guarantee — depends entirely on how good the validator is</td><td>Extra call/step cost for the validation pass itself</td><td>Validator catches malformed output but the pipeline still needs a retry/repair path for failures</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Exam signal</span> When a scenario says a downstream system must trust the output, "tool-use as schema" is almost always the strongest single answer — prefilling and XML tags are cheaper but weaker guarantees, and post-hoc validation is a useful addition, not a replacement.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 5 ================= -->
+    <section id="t-d5">
+      <h2>7 · Domain — Context Management &amp; Reliability <span class="tag d5">D5 · 15%</span></h2>
+
+      <h3 id="d5-budget">7.1 · Context Window Budget</h3>
+      <p>Everything sent to the model on a turn shares one finite context window: the system prompt, tool definitions (every tool's name/description/schema costs tokens whether or not it's called), the conversation history, any retrieved documents, and prior tool results. As history and tool output accumulate, older or less relevant content crowds out useful signal — even well before hitting the hard token limit, quality can degrade as the window fills (see "context rot", <a href="#d1-fail">§3.8</a>). Budget the window deliberately: trim stale tool output, summarize long histories, and keep the tool set scoped to what the current task actually needs.</p>
+      <table>
+        <tr><th>What consumes context</th><th>Lever to control it</th></tr>
+        <tr><td>System prompt</td><td>Keep it stable and lean; put it first so it's cacheable (§7.2) since it repeats every request</td></tr>
+        <tr><td>Tool definitions</td><td>Scope the tool set to what the current task needs — every defined tool costs tokens whether or not it's called (§4.5)</td></tr>
+        <tr><td>Conversation history</td><td>Compact/summarize long-running sessions (§7.4); cap turns where the task allows it</td></tr>
+        <tr><td>Retrieved chunks</td><td>Tighten retrieval so only genuinely relevant chunks are attached (§7.3)</td></tr>
+        <tr><td>Tool results</td><td>Trim or discard stale results once superseded; route large exploratory output through a subagent instead of the main context (§3.3)</td></tr>
+        <tr><td>Extended thinking</td><td>Reserve for tasks that need deliberate reasoning — it adds thinking tokens on top of the response (§3.1)</td></tr>
+      </table>
+
+      <h4>Context strategies at a glance</h4>
+      <table>
+        <tr><th>Strategy</th><th>Cost</th><th>Latency</th><th>Fidelity loss</th><th>When to pick</th></tr>
+        <tr><td><b>Stuff the window</b></td><td>Grows with content size, on every request</td><td>Higher — more input tokens to process each time</td><td>None directly, but quality can still degrade as the window fills (context rot)</td><td>Content is small/bounded and reused often (pairs well with caching)</td></tr>
+        <tr><td><b>Retrieve</b></td><td>Pay for retrieval infrastructure plus only the tokens actually fetched</td><td>An extra retrieval round trip, but a smaller final prompt</td><td>The retriever can miss or mis-rank relevant content</td><td>Corpus is large, changes often, or won't fit any context window</td></tr>
+        <tr><td><b>Summarize / compact</b></td><td>One extra summarization pass, then a smaller ongoing prompt</td><td>Adds a summarization step but shrinks every request after it</td><td>Drops raw detail — anything not captured in the summary is gone</td><td>Long-running sessions that exceed any single window (§7.4)</td></tr>
+        <tr><td><b>Offload to files</b></td><td>Cheap to write/read; no extra model call needed</td><td>Minimal — a file read/write, not a model round trip</td><td>None, as long as the agent reliably re-reads what it wrote</td><td>State needs to survive a context reset or span multiple sessions (§3.4)</td></tr>
+        <tr><td><b>Cache</b></td><td>Full price once, discounted on cache hits</td><td>Lower on cache hits — skips reprocessing the cached prefix</td><td>None — the cached content is unchanged, just not reprocessed</td><td>The same stable prefix is reused across requests faster than the cache expires (§7.2)</td></tr>
+      </table>
+
+      <h3 id="d5-cache">7.2 · Prompt Caching</h3>
+      <ul>
+        <li><b>Prompt caching</b> lets you mark a prefix of the request (system prompt, tool definitions, a large document) as reusable, so subsequent requests that share that exact prefix skip reprocessing it — cutting both latency and cost on the cached portion.</li>
+        <li>Best fit: long, stable content reused across many requests in a short window — a large system prompt, a fixed tool set, a document the user asks multiple questions about, an agent's accumulating-but-shared conversation prefix.</li>
+        <li>Cache entries expire after a period of inactivity (on the order of minutes by default, with longer-TTL options available) — caching only pays off when requests against the same prefix happen faster than the cache expires.</li>
+        <li>Put the stable, shared content <b>first</b> and the variable, per-request content <b>last</b>, since caching works on a matching prefix — reordering a prompt so volatile content comes early defeats the cache.</li>
+      </ul>
+      <table>
+        <tr><th>Cacheable content</th><th>Ordering rule</th><th>Pays off when…</th></tr>
+        <tr><td>System prompt</td><td>Placed first, ahead of any per-request content</td><td>The same system prompt is sent on every request in a session or workflow</td></tr>
+        <tr><td>Tool definitions</td><td>Placed with/after the system prompt, still ahead of variable content</td><td>The tool set doesn't change between requests</td></tr>
+        <tr><td>Large reference documents</td><td>Placed after tools/system prompt, before the per-turn question</td><td>Many questions get asked against the same document in a short window</td></tr>
+        <tr><td>Growing conversation prefix</td><td>Earlier turns stay in their original order as new turns are appended</td><td>A multi-turn agent session reuses its own accumulated history turn after turn</td></tr>
+      </table>
+      <p>Caching does <b>not</b> pay off when the shared prefix is small, when requests against it are infrequent enough to fall outside the cache's inactivity window, or when the "stable" content actually changes almost every request — in those cases, shortening the prompt outright beats trying to cache it (§9).</p>
+
+      <h3 id="d5-retrieval">7.3 · Retrieval vs Long Context</h3>
+      <table>
+        <tr><th></th><th>Long context (stuff it all in)</th><th>Retrieval (fetch on demand)</th></tr>
+        <tr><td>Simplicity</td><td>Simple — no separate index/pipeline</td><td>More moving parts — an index, a retriever, ranking</td></tr>
+        <tr><td>Cost at scale</td><td>Grows with corpus size; pay to re-send unused content every turn (mitigated by caching)</td><td>Pay only for what's fetched, but pay for the retrieval infrastructure</td></tr>
+        <tr><td>Freshness</td><td>Requires re-sending the corpus to update it</td><td>Index can be updated independently of any given request</td></tr>
+        <tr><td>Precision</td><td>Model must find the needle in a large haystack itself</td><td>Retriever pre-filters to relevant content, but can miss or mis-rank</td></tr>
+        <tr><td>Good fit</td><td>Small-to-medium, bounded corpora reused often (pairs well with caching)</td><td>Large or frequently changing corpora, or corpora too big to fit any context window</td></tr>
+      </table>
+
+      <h3 id="d5-editing">7.4 · Context Editing &amp; Compaction</h3>
+      <ul>
+        <li><b>Context editing</b> is the practice of programmatically trimming or clearing stale content from a long-running agent's context as it works — for example, clearing old tool results once they're no longer needed, so the window stays usable across a long session instead of silently degrading.</li>
+        <li><b>Compaction / summarization</b> replaces a long history with a condensed summary that preserves the decisions and facts that matter while dropping the raw back-and-forth that led there — necessary for agent sessions that run far longer than any single context window.</li>
+        <li>An architect should decide, per agent, what must survive verbatim (key decisions, unresolved questions, user-provided constraints) versus what can be safely summarized or dropped (superseded tool output, exploratory dead ends).</li>
+      </ul>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 8 API REFERENCE ---------- -->
+    <section id="t-api">
+      <h2>8 · The Claude API Reference</h2>
+      <p>A surface an architect must be able to recognize and choose between, not necessarily implement from memory.</p>
+      <table>
+        <tr><th>Surface</th><th>What it's for</th></tr>
+        <tr><td><b>Messages</b></td><td>The core request/response endpoint — an array of user/assistant turns, each made of content blocks (text, images, tool_use, tool_result, documents).</td></tr>
+        <tr><td><b>System prompt</b></td><td>Top-level, standing instructions/persona/context separate from the message turns — the right place for anything true across the whole conversation.</td></tr>
+        <tr><td><b>Tool use</b></td><td>Define tools (name, description, JSON schema); the model emits <code>tool_use</code> blocks to request calls, you return <code>tool_result</code> blocks with outcomes.</td></tr>
+        <tr><td><b>Streaming</b></td><td>Server-sent events deliver the response incrementally as it's generated — improves perceived latency for user-facing surfaces; doesn't change total cost or total generation time.</td></tr>
+        <tr><td><b>Structured output</b></td><td>Constrain the response to a schema — typically via a tool definition the model is forced/guided to "call" with structured arguments — when downstream code needs guaranteed-parseable output.</td></tr>
+        <tr><td><b>Prompt caching</b></td><td>Mark a stable prefix as cacheable to cut cost/latency on repeated large context (§7.2).</td></tr>
+        <tr><td><b>Batch processing</b></td><td>Submit many requests for asynchronous, non-urgent processing at a discount versus synchronous calls — trades latency guarantees for cost.</td></tr>
+        <tr><td><b>Files</b></td><td>Upload files once and reference them by ID across multiple requests, instead of re-sending large content inline every call.</td></tr>
+        <tr><td><b>Citations</b></td><td>Ground responses in supplied source documents, returning references back to the specific passages used — reduces ungrounded claims, aids verification.</td></tr>
+        <tr><td><b>Token counting</b></td><td>Count tokens for a given request before sending it, to budget context and cost ahead of time.</td></tr>
+        <tr><td><b>Stop reasons</b></td><td>Why generation ended — natural completion, hitting a max-token limit, hitting a stop sequence, or requesting a tool call — the caller must branch on this to drive the agent loop correctly.</td></tr>
+      </table>
+      <h3>Model families — choosing on cost, latency, capability</h3>
+      <p>Claude is offered in a small number of model tiers that trade off capability against cost and latency, refreshed periodically as new generations ship:</p>
+      <table>
+        <tr><th>Tier</th><th>Typical fit</th></tr>
+        <tr><td><b>Opus</b></td><td>Highest capability, highest cost/latency — reserve for the hardest reasoning, planning, and orchestration tasks (e.g. a lead agent coordinating subagents).</td></tr>
+        <tr><td><b>Sonnet</b></td><td>Balanced capability/cost/latency — the default workhorse for most agentic and API tasks, including most subagents.</td></tr>
+        <tr><td><b>Haiku</b></td><td>Fastest and cheapest — high-volume, low-complexity tasks (classification, extraction, simple tool calls) where speed and cost dominate.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Exam signal</span> A common pattern: use a cheaper/faster model for the bulk of an agent's simple subtasks and reserve the most capable model for the step that actually needs deep reasoning — mixing tiers within one architecture is a legitimate, expected answer, not a shortcut.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 9 DECISION GUIDES ---------- -->
+    <section id="t-decision">
+      <h2>9 · Decision Guides</h2>
+
+      <h3>Prompt vs tool use vs agent vs multi-agent</h3>
+      <table>
+        <tr><th>Signal in the scenario</th><th>Choose</th></tr>
+        <tr><td>Everything needed is already in the input; one clean pass suffices</td><td><b>Single prompt</b></td></tr>
+        <tr><td>Needs live data or an action outside the model's knowledge, but it's a bounded, single-purpose task</td><td><b>Tool-using agent (single agent, loop)</b></td></tr>
+        <tr><td>Task decomposes into independent subtasks needing separate context/tools, or benefits from parallelism</td><td><b>Multi-agent system</b></td></tr>
+        <tr><td>Task is high-volume, simple, and cost-sensitive</td><td><b>Prompt (or agent) on a cheaper model tier</b></td></tr>
+      </table>
+
+      <h3>Claude Code vs Agent SDK vs raw API</h3>
+      <table>
+        <tr><th>Signal</th><th>Choose</th></tr>
+        <tr><td>Developer wants an interactive coding assistant in their terminal against a real repo, today, with minimal setup</td><td><b>Claude Code</b></td></tr>
+        <tr><td>Team is building a custom product/UI around an agent and needs full control of the loop, but doesn't want to hand-roll it</td><td><b>Claude Agent SDK</b></td></tr>
+        <tr><td>Need is a single simple call, or requirements are so custom that even the SDK's opinions get in the way</td><td><b>Raw API</b></td></tr>
+      </table>
+
+      <h3>MCP server vs direct API integration</h3>
+      <table>
+        <tr><th>Signal</th><th>Choose</th></tr>
+        <tr><td>Multiple hosts/clients need the same tool/data access, or a ready-made server for the target system already exists</td><td><b>MCP server</b></td></tr>
+        <tr><td>One-off, single-application integration with no reuse need</td><td><b>Direct API integration</b> (define the tool inline)</td></tr>
+      </table>
+
+      <h4>Three-way: MCP server vs direct API tool definition vs built-in tool</h4>
+      <table>
+        <tr><th></th><th>MCP server</th><th>Direct API tool definition</th><th>Built-in tool (e.g. Claude Code's file/shell tools)</th></tr>
+        <tr><td>Setup cost</td><td>Write/host a server once; every client reuses it</td><td>Define the tool inline per application; no separate service to run</td><td>Zero — already provided by the host</td></tr>
+        <tr><td>Reuse across hosts/clients</td><td>High — any MCP-speaking host can connect</td><td>None — tied to the one integration that defined it</td><td>N/A — tied to that specific host</td></tr>
+        <tr><td>Auth / authorization boundary</td><td>Server enforces its own scoped authorization, independent of the calling model</td><td>Whatever the calling application implements itself</td><td>The host's own built-in permission layer</td></tr>
+        <tr><td>When to pick</td><td>Multiple hosts/apps need the same capability, or a ready-made server exists</td><td>A one-off, single-application need with no reuse requirement</td><td>The capability is already covered natively — no need to reinvent it</td></tr>
+      </table>
+
+      <h3>Caching vs shorter prompts vs retrieval</h3>
+      <table>
+        <tr><th>Signal</th><th>Choose</th></tr>
+        <tr><td>Same large context reused across many requests in a short window</td><td><b>Prompt caching</b></td></tr>
+        <tr><td>Context is mostly unnecessary padding</td><td><b>Shorten the prompt</b> (fix before reaching for infrastructure)</td></tr>
+        <tr><td>Corpus is large, changes often, or won't fit any context window</td><td><b>Retrieval</b></td></tr>
+      </table>
+
+      <h3>Sync vs streaming vs batch</h3>
+      <table>
+        <tr><th>Signal</th><th>Choose</th></tr>
+        <tr><td>Interactive user waiting on a response</td><td><b>Streaming</b> (best perceived latency)</td></tr>
+        <tr><td>Programmatic call, single short-lived request, no user watching it stream</td><td><b>Synchronous (non-streaming)</b></td></tr>
+        <tr><td>Large volume of non-urgent requests, cost-sensitive</td><td><b>Batch</b></td></tr>
+      </table>
+
+      <h3>Single long context vs retrieval</h3>
+      <p>See the full comparison table in <a href="#d5-retrieval">§7.3</a>.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 10 SAFETY/OPS ---------- -->
+    <section id="t-ops">
+      <h2>10 · Safety, Governance &amp; Operations</h2>
+      <ul>
+        <li><b>Guardrails</b> — input classification, tool-level constraints (schema validation, allow-lists), and output validation, layered rather than relied on singly (§3.7).</li>
+        <li><b>Evaluation &amp; testing</b> — held-out eval sets run on every prompt/tool/model change; staged rollouts before full production traffic.</li>
+        <li><b>Observability</b> — log every tool call, its arguments, and its result; trace multi-step/multi-agent runs end to end so failures are diagnosable after the fact, not just in the moment.</li>
+        <li><b>Cost control</b> — per-task token/turn budgets, model-tier mixing (§8), caching (§7.2), batch for non-urgent volume (§8), and alerting on anomalous spend.</li>
+        <li><b>Rate limits &amp; retries</b> — respect rate-limit signals from the API, back off exponentially on 429/5xx, and cap total retries per request (§3.5).</li>
+        <li><b>PII handling</b> — minimize what's sent to the model in the first place, redact or tokenize sensitive fields where the task doesn't need them in the clear, and treat prompts/logs containing PII with the same handling rigor as any other system touching that data.</li>
+        <li><b>Human oversight</b> — checkpoints on high-blast-radius actions (§3.6), least-privilege tool/credential scoping (§4.6), and a clear escalation path when an agent gets stuck or produces low-confidence output.</li>
+      </ul>
+
+      <h3>Reliability, end to end</h3>
+      <table>
+        <tr><th>Concern</th><th>Technique</th><th>Cost</th></tr>
+        <tr><td>Transient failures</td><td>Retry with exponential backoff on rate limits and server errors (§3.5)</td><td>Added latency on the failing path, bounded by a retry cap</td></tr>
+        <tr><td>Duplicate side effects on retry</td><td>Idempotent tool design, so a safe retry can't double-execute an action (§4.5)</td><td>Extra design/implementation effort per tool</td></tr>
+        <tr><td>Hung calls</td><td>Timeouts on every tool call and on the overall task</td><td>Risk of cutting off a call that would have eventually succeeded</td></tr>
+        <tr><td>Partial task failure</td><td>Persist per-step state and resume from the last known-good step rather than restarting (§3.4)</td><td>State-tracking infrastructure to build and keep consistent</td></tr>
+        <tr><td>Silent quality regressions</td><td>Evaluation and regression testing on every prompt/tool/model change (§3.7)</td><td>Maintaining a representative eval set over time</td></tr>
+        <tr><td>Diagnosing failures after the fact</td><td>Observability — log every tool call, argument, and result; trace multi-step runs end to end</td><td>Logging/storage overhead, plus the discipline to actually review it</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 11 MATERIALS ---------- -->
+    <section id="t-materials">
+      <h2>11 · Study Materials</h2>
+      <p>This exam is new enough that there is no established third-party ecosystem of trustworthy prep courses or question banks yet — be skeptical of anything claiming to be a comprehensive "dump" for it.</p>
+      <div class="consensus">
+        <b>What actually exists and is worth using:</b>
+        <ul>
+          <li><b>Anthropic's public documentation</b> (<code>docs.claude.com</code>) — the API reference, Agent SDK guide, and Claude Code documentation are the primary, authoritative technical source for everything in <a href="#t-d1">Domains 1–3, 5</a> and <a href="#t-api">§8</a>.</li>
+          <li><b>The Anthropic Academy</b> courses on the partner academy platform (<code>anthropic-partners.skilljar.com</code>) — the source of the exam itself; check there first for an official study track or practice questions once you have access.</li>
+          <li><b>The official MCP specification</b> (<code>modelcontextprotocol.io</code>) — primary source for <a href="#t-d2">Domain 2</a>; read the spec directly rather than secondhand summaries, since MCP is still evolving.</li>
+          <li><b>Hands-on building</b> — genuinely the highest-value "material" for this exam given its explicit focus on real-world tradeoff decisions: build a small tool-using agent against the raw API, write a real MCP server, and use Claude Code on a real repository (subagents, hooks, skills, permission modes).</li>
+        </ul>
+      </div>
+      <div class="callout trap"><span class="lbl">Be skeptical</span> Because this certification is new, third-party "practice exam" listings for it should be treated with real suspicion until they have a track record — there has not been time for a genuine community consensus to form the way it has for older, established certifications like AWS's. Prefer primary sources over any single blog post or paid dump.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 12 STUDY PLAN ---------- -->
+    <section id="t-plan">
+      <h2>12 · Study Plan</h2>
+      <p class="legend">About 3 weeks for someone comfortable writing code who has not yet built agentic systems specifically; compress if you already have production Claude experience. Each week ends by <b>doing</b>, not by finishing reading.</p>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions (learn → retrieve → apply)</th></tr>
+        <tr><td><b>Week 1</b><br>API &amp; agent loop</td><td>Messages, tool use, streaming, model tiers</td><td><b>Learn:</b> read the Messages API, tool-use, and streaming docs. <b>Apply:</b> build a minimal tool-using agent loop by hand (no framework) with one real tool and explicit retry/step limits. <b>Retrieve:</b> explain the loop out loud without notes.</td></tr>
+        <tr><td><b>Week 2</b><br>MCP &amp; Claude Code</td><td>MCP primitives/transports, Claude Code features</td><td><b>Learn:</b> read the MCP spec and Claude Code docs. <b>Apply:</b> write a real MCP server (stdio) with a tool and a resource; connect it to Claude Code; try plan mode, a subagent, and a hook on a real repo. <b>Retrieve:</b> write the tools/resources/prompts distinction from memory.</td></tr>
+        <tr><td><b>Week 3</b><br>Context, tradeoffs, drill</td><td>Caching, retrieval, decision tables, scenarios</td><td><b>Learn:</b> prompt caching and context management docs. <b>Retrieve:</b> redo the decision tables (§9) from a blank page. <b>Apply:</b> work through the worked scenario questions (§15), review the glossary, and re-check every number in §1 against the official Exam Guide if you can reach it.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can, from a blank page, sketch the agent loop, name the MCP primitives and transports, explain when to add a tool vs an agent vs a second agent, and justify a model-tier choice on cost/latency/capability grounds — recognition of the right term isn't the same as being able to produce the reasoning yourself, and the scenario format tests the latter.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 13 TIPS ---------- -->
+    <section id="t-tips">
+      <h2>13 · Exam-Day Tips &amp; Common Traps</h2>
+      <h4>Closed-book &amp; proctoring</h4>
+      <ul>
+        <li>Delivery per the official Exam Guide is <b>proctored — online proctored and/or test center, per program policy</b>, and is expected to be <b>closed book</b>: no Claude, no documentation, no browser tabs, no external tools during the session.</li>
+        <li>Set up your test space in advance per whatever the proctoring option you're assigned requires: quiet room, ID ready, nothing else on screen.</li>
+      </ul>
+      <h4>Technique</h4>
+      <ul>
+        <li><b>Identify what the scenario is optimizing for</b> — cost, latency, accuracy, autonomy/safety, or simplicity. Most "best answer" scenario questions turn on which of these the last sentence is actually asking you to prioritize.</li>
+        <li><b>Default to the simplest architecture that satisfies the requirement</b> — the exam's tradeoff framing punishes over-engineering (multi-agent when one agent would do) just as much as under-engineering.</li>
+        <li>60 items across 4 scenarios averages to about 15 items per scenario — the guide doesn't state a fixed per-scenario count, but budget your time per scenario rather than per question so one hard scenario doesn't eat time from the other three.</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>Tools vs resources vs prompts</b> — mixing up which primitive is model-controlled vs application-controlled vs user-controlled (§4.3).</li>
+        <li><b>Long context vs retrieval</b> — picking long context for a large/changing corpus, or retrieval for a small stable one reused often (which caching already handles better, §7.3).</li>
+        <li><b>Multi-agent as a default</b> — reaching for multiple agents when a single agent with better tools/prompting would do (§2, §3.3).</li>
+        <li><b>Ungated autonomy</b> — an agent scenario that omits a human checkpoint before an irreversible action is usually the wrong answer, not an oversight (§3.6).</li>
+        <li><b>Caching vs shortening</b> — reaching for prompt caching when the actual problem is just a bloated prompt that should be shortened first (§7.2, §9).</li>
+      </ul>
+      <div class="footer">
+        <p><b>Sources:</b> Anthropic's own Claude Certified Architect – Foundations certification page (price, four core areas, pre-exam review requirement); Anthropic's official CCAR-F Exam Guide PDF (item count, item format, time limit, scenario structure, delivery, passing score, validity, and result-reporting facts throughout this guide); Anthropic's public product documentation (docs.claude.com) for the Claude API, Agent SDK, and Claude Code content; the official Model Context Protocol specification (modelcontextprotocol.io) for MCP content. This program is new and Anthropic's own guide is subject to change — re-check the current Exam Guide PDF before you book.</p>
+        <p>Built as a personal study aid for the Claude Certified Architect – Foundations exam. Not affiliated with or endorsed by Anthropic.</p>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 14 GLOSSARY ---------- -->
+    <section id="t-glossary">
+      <h2>14 · Glossary</h2>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td><b>Agent</b></td><td>A model that plans, calls tools, and acts iteratively toward a goal, rather than answering in a single pass.</td></tr>
+        <tr><td><b>Agent loop</b></td><td>Gather context → take action → verify → repeat, until a stop condition is met.</td></tr>
+        <tr><td><b>Agent SDK</b></td><td>Anthropic's SDK for building custom agent applications on top of the agent loop, tool use, and (optionally) subagents/permissions.</td></tr>
+        <tr><td><b>Claude Code</b></td><td>Anthropic's agentic coding CLI, an MCP host with built-in file/shell/search tools, subagents, hooks, and skills.</td></tr>
+        <tr><td><b>Compaction</b></td><td>Summarizing/condensing a long agent history to fit within context while preserving what matters.</td></tr>
+        <tr><td><b>Context editing</b></td><td>Programmatically trimming or clearing stale context (e.g. old tool results) during a long-running agent session.</td></tr>
+        <tr><td><b>Context window</b></td><td>The finite token budget shared by system prompt, tools, history, and retrieved/attached content on a given request.</td></tr>
+        <tr><td><b>Extended thinking</b></td><td>A mode where the model reasons step by step before producing its final response, trading latency/tokens for better performance on hard tasks.</td></tr>
+        <tr><td><b>Guardrail</b></td><td>A runtime constraint (input, tool-level, or output) that prevents a specific bad outcome, distinct from evaluation.</td></tr>
+        <tr><td><b>Hook</b></td><td>A Claude Code (or Agent SDK) mechanism for running deterministic code at defined points in the agent loop.</td></tr>
+        <tr><td><b>Host</b></td><td>The MCP-terminology AI application (e.g. Claude Code) that manages the session and connects to MCP servers via clients.</td></tr>
+        <tr><td><b>MCP</b></td><td>Model Context Protocol — the open protocol standardizing how AI applications connect to tools, data, and prompts.</td></tr>
+        <tr><td><b>Multi-agent system</b></td><td>An architecture with two or more cooperating agent instances, typically an orchestrator plus subagents.</td></tr>
+        <tr><td><b>Permission mode</b></td><td>The setting controlling how much autonomy an agent (e.g. Claude Code) has before it must stop and request approval.</td></tr>
+        <tr><td><b>Prompt caching</b></td><td>Marking a stable request prefix as reusable so repeat requests against it skip reprocessing, cutting cost and latency.</td></tr>
+        <tr><td><b>Resource (MCP)</b></td><td>Application-controlled, addressable, typically read-only data an MCP server exposes.</td></tr>
+        <tr><td><b>Sampling (MCP)</b></td><td>A server-initiated request for a completion from the client's model.</td></tr>
+        <tr><td><b>Skill</b></td><td>A packaged, reusable set of instructions/resources Claude Code loads on demand for a matching task.</td></tr>
+        <tr><td><b>Stop reason</b></td><td>The API field indicating why generation ended (natural completion, max tokens, stop sequence, tool call).</td></tr>
+        <tr><td><b>Structured output</b></td><td>Constraining a response to a defined schema, typically via a forced/guided tool call.</td></tr>
+        <tr><td><b>Subagent</b></td><td>A separate agent instance with its own context window, dispatched by an orchestrating agent for a bounded subtask.</td></tr>
+        <tr><td><b>System prompt</b></td><td>Top-level standing instructions/context distinct from the per-turn message history.</td></tr>
+        <tr><td><b>Tool (MCP / API)</b></td><td>A model-invocable, executable function with a name, description, and input schema.</td></tr>
+        <tr><td><b>Transport (MCP)</b></td><td>The mechanism carrying MCP protocol messages between client and server — stdio (local subprocess) or Streamable HTTP (remote).</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 15 WORKED QUESTIONS ---------- -->
+    <section id="t-questions">
+      <h2>15 · Worked Example Questions</h2>
+      <p>Scenario-style, matching the reported format: a short business situation, four options, one best answer, and a reason every distractor is wrong. These are original practice items written for this guide, not real or leaked exam content.</p>
+
+      <div class="callout"><span class="lbl">Scenario 1</span>
+      <p>A support team wants Claude to answer customer questions using their 40-page product manual. The manual changes monthly. Questions are simple lookups; the manual fits comfortably in a single request's context window.</p>
+      <p><b>Best answer:</b> Send the manual as part of the prompt with a prompt-caching breakpoint, refreshed after each monthly update.</p>
+      <p><b>Why the others are wrong:</b> A full retrieval pipeline is unnecessary machinery for a small, bounded, infrequently-changing document — it adds cost and complexity retrieval doesn't pay for here. A tool-using agent that fetches the manual per question adds a needless round trip for content that's already small enough to keep resident. Fine-tuning on the manual is the heaviest, least appropriate lever for content that changes monthly and can just be re-sent.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 2</span>
+      <p>An internal agent is being built to triage and close low-priority IT tickets automatically, including deleting stale tickets older than 90 days.</p>
+      <p><b>Best answer:</b> Auto-approve read/triage actions, but require a human-in-the-loop checkpoint before any delete action executes.</p>
+      <p><b>Why the others are wrong:</b> Full autonomy on deletes risks irreversible data loss from a misjudgment the agent can't undo. Requiring approval on every single action (including read-only triage) defeats the automation goal the project exists for. Disabling the delete capability entirely under-delivers on a legitimate, bounded requirement instead of gating it appropriately.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 3</span>
+      <p>A team is building an internal tool that lets any of five different in-house apps query a shared inventory database through Claude. They expect to add more consuming apps later.</p>
+      <p><b>Best answer:</b> Build one MCP server exposing the inventory tools, and connect each app to it as an MCP client.</p>
+      <p><b>Why the others are wrong:</b> Writing a separate direct API integration per app duplicates the same tool logic five times and again for every future app — exactly the N×M integration problem MCP exists to avoid. Giving each app raw database credentials skips any shared authorization/audit layer and multiplies the attack surface. A single monolithic agent that all five apps share removes each app's ability to scope its own context and permissions independently.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 4</span>
+      <p>A coding agent has been running unattended on a large refactor for two hours. Its recent responses have started making inconsistent decisions that contradict choices it made an hour earlier.</p>
+      <p><b>Best answer:</b> The context window has filled with accumulated tool output; compact/summarize the history and re-ground the agent on its key prior decisions.</p>
+      <p><b>Why the others are wrong:</b> Switching to a larger/more capable model doesn't fix a context that has decayed in relevance — it delays the same problem. Restarting the agent from scratch discards the two hours of legitimate progress along with the noise. Adding more detailed instructions doesn't address a context-capacity problem; the model isn't confused about what to do, it has lost track of what it already decided.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 5</span>
+      <p>A batch job needs to classify 2 million support tickets by category overnight, with no user waiting on any individual result.</p>
+      <p><b>Best answer:</b> Use the batch processing API on a fast, low-cost model tier.</p>
+      <p><b>Why the others are wrong:</b> Streaming optimizes perceived latency for a live viewer, which doesn't exist in this scenario — it adds complexity with no benefit. Synchronous calls at this volume needlessly pay full real-time pricing and hold open connections for no reason. Using the most capable (highest-cost) model tier for a simple classification task ignores the cost/capability tradeoff for no accuracy the task requires.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 6</span>
+      <p>An architect is designing a tool that lets an agent send a marketing email to a customer list. Some team members want it fully automatic; others are nervous about mistakes.</p>
+      <p><b>Best answer:</b> Give the agent a "draft email" tool the model can call freely, but require explicit human approval before the "send email" tool executes.</p>
+      <p><b>Why the others are wrong:</b> One combined "draft and send" tool removes any checkpoint before an irreversible, externally visible action. Making the whole workflow manual (no drafting tool at all) throws away the legitimate value of automating the low-risk drafting step. Approving sends in a weekly batch review introduces unacceptable delay for what should be a near-real-time send, without changing that some individual send should still need explicit sign-off.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 7</span>
+      <p>Developers keep re-explaining the same repo conventions (test commands, folder layout, style rules) to Claude Code at the start of every session.</p>
+      <p><b>Best answer:</b> Add a project instructions file (e.g. <code>CLAUDE.md</code>) to the repo root so those conventions load automatically every session.</p>
+      <p><b>Why the others are wrong:</b> Pasting the same conventions into every prompt is exactly the repeated manual work the team wants to eliminate. Writing a custom MCP server to serve the conventions as a resource is far more machinery than the problem needs when a simple project file solves it directly. Relying on developers to remember and retype the conventions consistently is the status quo that's already failing.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 8</span>
+      <p>A single agent is responsible for both researching a topic across dozens of web pages and writing a polished final report. The research phase is consuming most of the context window before writing even starts.</p>
+      <p><b>Best answer:</b> Dispatch a research subagent to gather and condense findings, and have the orchestrating agent write the report from that condensed output.</p>
+      <p><b>Why the others are wrong:</b> Increasing the context window limit (where possible) treats the symptom, not the cause — unfiltered research content would still crowd out the writing task's own reasoning. Running research and writing as one continuous pass is the current failing approach, not a fix. Splitting into two entirely separate, uncoordinated sessions loses the handoff of findings the report actually depends on.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 9</span>
+      <p>A new MCP tool description reads: <code>"handles orders"</code>. Since deployment, the model has been calling it with malformed or missing arguments.</p>
+      <p><b>Best answer:</b> Rewrite the tool's description and parameter schema to be explicit about what the tool does, its required arguments, types, and constraints.</p>
+      <p><b>Why the others are wrong:</b> Switching to a more capable model may reduce, but doesn't fix, an underlying schema problem — it's treating a documentation defect as a capability defect. Removing the tool eliminates the malfunction by eliminating the needed functionality. Adding a retry loop around bad calls papers over root cause and still burns turns on calls that were never going to succeed with vague inputs to work from.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 10</span>
+      <p>A company wants to add Claude-powered search over a rapidly growing, multi-terabyte document archive that changes throughout the day.</p>
+      <p><b>Best answer:</b> Build a retrieval pipeline (index the archive, retrieve relevant chunks per query) rather than passing the archive into context.</p>
+      <p><b>Why the others are wrong:</b> The archive is far larger than any context window and changes too often for prompt caching to help meaningfully. Long-context stuffing doesn't scale to multi-terabyte, frequently-changing corpora regardless of a given model's maximum window. Fine-tuning the model on the archive would need constant retraining to track a corpus that changes throughout the day, and still wouldn't let the model cite or verify specific current documents the way retrieval can.</p>
+      </div>
+
+      <div class="callout"><span class="lbl">Scenario 11</span>
+      <p>An agent occasionally states a specific dollar figure from a financial report as fact, but the figure turns out to be fabricated rather than pulled from the actual document provided.</p>
+      <p><b>Best answer:</b> Require citations grounding factual claims in the supplied source document, and treat ungrounded claims as failures the agent should flag rather than assert.</p>
+      <p><b>Why the others are wrong:</b> A longer, more emphatic instruction to "be accurate" doesn't give the model a mechanism to verify a specific number against source text. Increasing extended-thinking budget improves reasoning depth but doesn't by itself ground a factual claim in a specific document passage. Switching to a larger model reduces but does not eliminate the risk of an ungrounded claim when no grounding/verification mechanism exists at all.</p>
+      </div>
+
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+  </main>
+</div>
+
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
