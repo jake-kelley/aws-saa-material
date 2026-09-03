@@ -9,6 +9,7 @@ A personal, research-backed hub of exam study guides — each with a high-level 
 | Cert | Code | Guide | Cram |
 |------|------|-------|------|
 | AWS Cloud Practitioner | CLF-C02 | [guide](clf/index.html) | [cram](clf/cram.html) |
+| AWS AI Practitioner | AIF-C01 | [guide](aif/index.html) | [cram](aif/cram.html) |
 | AWS Solutions Architect – Associate | SAA-C03 | [guide](saa/index.html) | [cram](saa/cram.html) |
 | AWS Security – Specialty | SCS-C03 | [guide](scs/index.html) | [cram](scs/cram.html) |
 | Splunk Core Certified Power User | SPLK-1002 | [guide](splunk-power-user/index.html) | [cram](splunk-power-user/cram.html) |
@@ -39,6 +40,7 @@ study-materials/
 │   ├── cram.css            # dense cram-sheet styles (print-friendly)
 │   └── scrollspy.js        # shared TOC scrollspy
 ├── clf/                    # each cert: index.html (guide) + cram.html
+├── aif/
 ├── saa/
 ├── scs/
 ├── splunk-power-user/
@@ -56,6 +58,7 @@ Guides are compiled from official exam guides/objectives and community consensus
 - **Verify service limits, pricing, and the current exam version** against official vendor documentation before your exam — figures are study aids, not guarantees.
 - **Terraform Associate 004** is built against Terraform 1.12.
 - **Security+ SY0-701** domain weightings and objectives were verified verbatim against the official CompTIA objectives PDF.
+- **AWS AI Practitioner (AIF-C01)** domain titles and weightings were verified verbatim against the official AWS exam guide (`docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/`): Fundamentals of AI and ML 20%, Fundamentals of GenAI 24%, Applications of Foundation Models 28%, Guidelines for Responsible AI 14%, Security/Compliance/Governance for AI Solutions 14%. 65 questions (50 scored + 15 unscored), 90 minutes, 700/1000 to pass, $100, valid 3 years, cross-checked against the AWS certification product page. The generative-AI service surface moves faster than any other area in this repo, so treat the Bedrock and SageMaker AI feature lists as a snapshot and re-check them against AWS docs before the exam.
 - **AWS Security – Specialty (SCS-C03)** domain titles and weightings were verified verbatim against the official AWS exam guide (`docs.aws.amazon.com/aws-certification/latest/security-specialty-03/`): Detection 16%, Incident Response 14%, Infrastructure Security 18%, Identity and Access Management 20%, Data Protection 18%, Security Foundations and Governance 14%. Question count, time, passing score and price were cross-checked against the AWS certification product page.
 - **Splunk Enterprise Certified Admin (SPLK-1003)** is 56 questions in a 60-minute seat time, $130, and **Splunk Core Certified Power User is a hard prerequisite**, confirmed on splunk.com. Splunk does not publish a passing score. Topic weights come from Splunk's own test blueprint PDF; that PDF is the one figure here not independently reproducible from a plain web page, so re-check it before you rely on the weightings.
 - **RHCSA EX200** moved to RHEL 10 in 2026 (containers dropped; Flatpak/systemd timers added) — the guide covers both RHEL 9 and 10; check which version you're booking.

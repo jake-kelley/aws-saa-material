@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS Certified AI Practitioner (AIF-C01) — Study Guide</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="theme-aws">
+<div class="layout">
+
+  <!-- ============ SIDEBAR / TOC ============ -->
+  <nav class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="logo">AWS · AIF-C01</span>
+      <h1>AI Practitioner</h1>
+      <div class="sub">Overview + Thorough Study Guide</div>
+      <a class="home" href="../index.html">← All certifications</a> &nbsp;·&nbsp; <a class="home" href="cram.html">⚡ Cram Jam</a>
+    </div>
+    <div class="toc" id="toc">
+      <div class="group-label">High-Level Overview</div>
+      <a href="#ov-intro">What &amp; Why</a>
+      <a href="#ov-glance">Exam at a Glance</a>
+      <a href="#ov-domains">The 5 Domains</a>
+      <a href="#ov-services">Core Services Snapshot</a>
+      <a href="#ov-materials">Recommended Materials</a>
+      <a href="#ov-plan">Study Plan (Quick)</a>
+
+      <div class="group-label">Thorough Study Guide</div>
+      <a href="#t-exam">1 · Exam Details &amp; Logistics</a>
+      <a href="#t-vocab">2 · AI/ML Vocabulary Primer</a>
+      <a href="#t-scope">3 · In-Scope &amp; Out-of-Scope Services</a>
+
+      <a href="#t-d1">4 · Domain 1 — Fundamentals of AI and ML</a>
+      <a href="#d1-concepts" class="lvl2">4.1 Basic AI Concepts &amp; Terminology</a>
+      <a href="#d1-usecases" class="lvl2">4.2 Practical Use Cases for AI</a>
+      <a href="#d1-lifecycle" class="lvl2">4.3 AI/ML Development Lifecycle</a>
+
+      <a href="#t-d2">5 · Domain 2 — Fundamentals of GenAI</a>
+      <a href="#d2-concepts" class="lvl2">5.1 Basic GenAI Concepts</a>
+      <a href="#d2-capabilities" class="lvl2">5.2 Capabilities &amp; Limitations</a>
+      <a href="#d2-infra" class="lvl2">5.3 AWS Infrastructure for GenAI</a>
+
+      <a href="#t-d3">6 · Domain 3 — Applications of Foundation Models</a>
+      <a href="#d3-design" class="lvl2">6.1 FM Application Design</a>
+      <a href="#d3-prompt" class="lvl2">6.2 Prompt Engineering</a>
+      <a href="#d3-training" class="lvl2">6.3 Training &amp; Fine-Tuning</a>
+      <a href="#d3-eval" class="lvl2">6.4 Evaluating FM Performance</a>
+
+      <a href="#t-d4">7 · Domain 4 — Guidelines for Responsible AI</a>
+      <a href="#d4-develop" class="lvl2">7.1 Developing Responsible AI Systems</a>
+      <a href="#d4-transparent" class="lvl2">7.2 Transparent &amp; Explainable Models</a>
+
+      <a href="#t-d5">8 · Domain 5 — Security, Compliance &amp; Governance</a>
+      <a href="#d5-secure" class="lvl2">8.1 Securing AI Systems</a>
+      <a href="#d5-governance" class="lvl2">8.2 Governance &amp; Compliance</a>
+
+      <a href="#t-ref">9 · AWS AI/ML Service Reference</a>
+      <a href="#t-eval">10 · Responsible AI Tooling &amp; Evaluation Metrics</a>
+      <a href="#t-security">11 · Security, Compliance &amp; Governance Deep Dive</a>
+      <a href="#t-materials">12 · Study Materials (Community)</a>
+      <a href="#t-plan">13 · Study Plan</a>
+      <a href="#t-tips">14 · Exam-Day Tips &amp; Traps</a>
+      <a href="#t-glossary">15 · Glossary</a>
+      <a href="#t-samples">16 · Worked Example Questions</a>
+    </div>
+  </nav>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>AWS Certified AI Practitioner</h1>
+      <p><b>Exam code AIF-C01.</b> This single page holds two things: a fast <b>high-level overview</b> to orient you, and a <b>thorough study guide</b> covering every exam domain, AI/ML vocabulary, in-scope services, and community-recommended study materials. Overview items link straight into their deep-dive sections.</p>
+      <span class="pill"><b>65</b> questions</span>
+      <span class="pill"><b>90</b> minutes</span>
+      <span class="pill"><b>700</b>/1000 to pass</span>
+      <span class="pill"><b>$100</b> USD</span>
+      <span class="pill">Valid <b>3 years</b></span>
+      <div><a class="crambtn" href="cram.html">⚡ Open the 1-page Cram Jam sheet</a></div>
+    </div>
+
+    <!-- ==================================================== -->
+    <!-- ====================  OVERVIEW  ===================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 1 — High-Level Overview</h2>
+
+    <section id="ov-intro">
+      <h2>What &amp; Why</h2>
+      <p>The <b>AWS Certified AI Practitioner</b> is AWS's <b>foundational</b> AI/ML credential. It validates that you understand AI, ML, and generative AI concepts and can identify appropriate AWS services for a given use case — <i>not</i> that you can build, train, or tune a model. Think of it as the Cloud Practitioner (CLF-C02) exam's sibling for the AI/ML domain: broad vocabulary and service-selection knowledge over deep technical implementation.</p>
+      <p>You are <b>not</b> expected to write training code, engineer features, tune hyperparameters, or build ML pipelines. You <b>are</b> expected to read a business scenario, recognize the underlying AI/ML concept, and pick the right AWS service or the right responsible-AI/security control.</p>
+      <div class="callout note"><span class="lbl">Who it's for</span> AWS's target candidate has up to <b>6 months of exposure</b> to AI/ML on AWS, in a business or technical role, and <b>uses</b> AI/ML solutions without necessarily <b>building</b> them. Full detail in <a href="#t-exam">§1 Exam Details</a>.</div>
+    </section>
+
+    <section id="ov-glance">
+      <h2>Exam at a Glance</h2>
+      <table>
+        <tr><th>Attribute</th><th>Value</th></tr>
+        <tr><td>Exam code</td><td>AIF-C01</td></tr>
+        <tr><td>Level</td><td>Foundational</td></tr>
+        <tr><td>Questions</td><td>65 total — <b>50 scored</b> + 15 unscored (pretest, not identified)</td></tr>
+        <tr><td>Question types</td><td>Multiple choice, multiple response, ordering, and matching</td></tr>
+        <tr><td>Time</td><td>90 minutes</td></tr>
+        <tr><td>Passing score</td><td>700 out of 100–1000 (scaled, compensatory)</td></tr>
+        <tr><td>Cost</td><td>100 USD</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE test center or online proctored</td></tr>
+        <tr><td>Validity</td><td>3 years</td></tr>
+      </table>
+      <p><a class="jump" href="#t-exam">→ Deep dive: §1 Exam Details &amp; Logistics</a></p>
+    </section>
+
+    <section id="ov-domains">
+      <h2>The 5 Domains</h2>
+      <p>Applications of Foundation Models is the single biggest chunk — study prompt engineering, RAG, and FM customization tradeoffs hardest.</p>
+      <div class="domain-band">
+        <div class="db"><div class="pct">28%</div><div class="nm">Domain 3 — Applications of Foundation Models</div></div>
+        <div class="db"><div class="pct">24%</div><div class="nm">Domain 2 — Fundamentals of GenAI</div></div>
+        <div class="db"><div class="pct">20%</div><div class="nm">Domain 1 — Fundamentals of AI and ML</div></div>
+        <div class="db"><div class="pct">14%</div><div class="nm">Domain 4 — Guidelines for Responsible AI</div></div>
+        <div class="db"><div class="pct">14%</div><div class="nm">Domain 5 — Security, Compliance, and Governance for AI Solutions</div></div>
+      </div>
+      <table>
+        <tr><th>Domain</th><th>What it tests</th><th>Deep dive</th></tr>
+        <tr><td><b>1 · Fundamentals of AI/ML</b> <span class="tag d1">20%</span></td><td>Core AI/ML terminology, use-case fit, and the AI/ML development lifecycle.</td><td><a class="jump" href="#t-d1">→ §4</a></td></tr>
+        <tr><td><b>2 · Fundamentals of GenAI</b> <span class="tag d2">24%</span></td><td>Tokens/embeddings/transformers, GenAI advantages &amp; disadvantages, AWS GenAI infrastructure.</td><td><a class="jump" href="#t-d2">→ §5</a></td></tr>
+        <tr><td><b>3 · Applications of FMs</b> <span class="tag d3">28%</span></td><td>FM selection, RAG, prompt engineering, fine-tuning, and evaluation methods.</td><td><a class="jump" href="#t-d3">→ §6</a></td></tr>
+        <tr><td><b>4 · Responsible AI</b> <span class="tag d4">14%</span></td><td>Bias, fairness, transparency, explainability, and legal/environmental considerations.</td><td><a class="jump" href="#t-d4">→ §7</a></td></tr>
+        <tr><td><b>5 · Security, Compliance &amp; Governance</b> <span class="tag d5">14%</span></td><td>Securing AI systems, and governance/compliance frameworks for AI.</td><td><a class="jump" href="#t-d5">→ §8</a></td></tr>
+      </table>
+    </section>
+
+    <section id="ov-services">
+      <h2>Core Services Snapshot</h2>
+      <p>If you master this shortlist you cover the majority of questions. Each links to its detailed treatment.</p>
+      <div class="grid">
+        <div class="card"><h4>Generative AI</h4>Amazon Bedrock (+ Guardrails, Knowledge Bases, Agents, AgentCore, Prompt Management), Amazon Nova, Amazon Q. <a class="jump" href="#t-ref">→ details</a></div>
+        <div class="card"><h4>ML Platform</h4>Amazon SageMaker AI (+ JumpStart, Clarify, Model Cards, Model Monitor, Ground Truth). <a class="jump" href="#t-ref">→ details</a></div>
+        <div class="card"><h4>AI Services (pre-built)</h4>Comprehend, Rekognition, Textract, Transcribe, Translate, Polly, Lex, Personalize. <a class="jump" href="#t-ref">→ details</a></div>
+        <div class="card"><h4>Responsible AI &amp; Governance</h4>Bedrock Guardrails, SageMaker Clarify, AI Service Cards, Model Cards, Amazon A2I. <a class="jump" href="#t-eval">→ details</a></div>
+        <div class="card"><h4>Security</h4>IAM, KMS, Macie, PrivateLink, Secrets Manager, Inspector, Artifact. <a class="jump" href="#t-security">→ details</a></div>
+        <div class="card"><h4>Supporting Data/Compute</h4>S3, EC2, Lambda, VPC, RDS/Aurora, OpenSearch Service (vector search), Glue. <a class="jump" href="#t-ref">→ details</a></div>
+      </div>
+      <p><a class="jump" href="#t-scope">→ Full in-scope/out-of-scope service reference (§3)</a></p>
+    </section>
+
+    <section id="ov-materials">
+      <h2>Recommended Materials <span class="kbd">(community consensus)</span></h2>
+      <p>Synthesized from r/AWSCertifications pass write-ups and commonly recommended courses/practice exams for AIF-C01.</p>
+      <div class="consensus"><b>The consensus stack:</b> a video course — <b>Stephané Maarek</b> (Udemy), <b>Frank Kane</b> (Udemy), or the free <b>freeCodeCamp AIF-C01 course by Andrew Brown</b> (YouTube) — plus <b>AWS Skill Builder's free "Exam Prep Standard" course and official practice exam</b>, then drill <b>Tutorials Dojo practice exams</b>. That combination is recommended more than everything else combined.</div>
+      <p><a class="jump" href="#t-materials">→ Full breakdown with sources (§12)</a></p>
+    </section>
+
+    <section id="ov-plan">
+      <h2>Study Plan (Quick Version)</h2>
+      <p>Built on learning science — <b>active recall + spaced repetition</b> beat passive re-watching. This is a foundational exam, so the plan is short — don't over-pad it.</p>
+      <ol>
+        <li><b>Week 1:</b> Watch a full video course. After each domain, <b>close the notes and recall it</b>; make flashcards for every service and vocabulary term that's new to you.</li>
+        <li><b>Week 2:</b> Deep-dive Domain 3 (28%, the biggest) and Domain 2 (24%) — together over half the exam. Teach RAG, prompt engineering, and fine-tuning tradeoffs out loud (Feynman).</li>
+        <li><b>Week 3:</b> Practice exams in <i>review mode</i>, <b>interleaved</b> across domains; study every wrong answer's explanation and turn misses into flashcards. Repeat to <b>consistent 80%+</b>.</li>
+        <li><b>Final days:</b> AWS Skill Builder's free official practice questions, skim the in-scope/out-of-scope service lists and the Cram Jam, <b>sleep well</b>.</li>
+      </ol>
+      <p><a class="jump" href="#t-plan">→ Detailed retention-based plan (§13)</a> &nbsp;·&nbsp; <a class="jump" href="cram.html">⚡ Cram Jam one-pager</a> &nbsp;·&nbsp; <a class="jump" href="#t-tips">→ Exam-day tips &amp; traps (§14)</a></p>
+    </section>
+
+
+    <!-- ==================================================== -->
+    <!-- ================  THOROUGH GUIDE  =================== -->
+    <!-- ==================================================== -->
+    <h2 class="part">Part 2 — Thorough Study Guide</h2>
+
+    <!-- ---------- 1 EXAM DETAILS ---------- -->
+    <section id="t-exam">
+      <h2>1 · Exam Details &amp; Logistics</h2>
+      <p>AIF-C01 "validates a candidate's ability to explain and understand key concepts of AI, ML, and generative AI including relevant AWS services and tools." It is a scenario-light, terminology-heavy exam: recognize the term, recognize the right service, move on.</p>
+      <h3>Scoring mechanics</h3>
+      <ul>
+        <li><b>65 questions, only 50 are scored.</b> The other 15 are unscored "pretest" items AWS is trialing — they are not marked, so treat every question as if it counts.</li>
+        <li><b>Scaled score 100–1000, pass at 700.</b> It is <b>compensatory</b>: you do not need to pass each domain individually, only the overall exam. A strong domain can offset a weak one.</li>
+        <li><b>No penalty for guessing</b> — never leave a question blank. Unanswered = incorrect.</li>
+      </ul>
+      <h3>Question types</h3>
+      <table>
+        <tr><th>Type</th><th>Format</th></tr>
+        <tr><td><b>Multiple choice</b></td><td>1 correct answer among 4 options (3 distractors).</td></tr>
+        <tr><td><b>Multiple response</b></td><td>2 or more correct answers among 5 or more options; all-or-nothing scoring — every correct option must be selected and no incorrect ones.</td></tr>
+        <tr><td><b>Ordering</b></td><td>Place 3–5 responses into the correct order (e.g. steps of the ML lifecycle).</td></tr>
+        <tr><td><b>Matching</b></td><td>Match a list of responses against 3–7 prompts; all pairs must be correct for credit.</td></tr>
+      </table>
+      <h3>Target candidate</h3>
+      <p>Up to <b>6 months of exposure</b> to AI/ML technologies on AWS, in a business or technical role. Crucially, the candidate <b>uses</b> AI/ML solutions but does not necessarily <b>build</b> them. AWS recommends familiarity with core AWS services (Amazon EC2, Amazon S3, AWS Lambda, Amazon Bedrock, Amazon SageMaker AI), the <b>shared responsibility model</b>, <b>IAM</b>, and <b>AWS pricing models</b> before attempting the exam.</p>
+      <div class="callout trap"><span class="lbl">Explicitly out of scope</span> The exam guide is explicit that the candidate is <b>not</b> expected to: develop or code models or algorithms; perform data or feature engineering; tune hyperparameters or optimize models; build or deploy AI/ML pipelines or infrastructure; do mathematical/statistical analysis of models; implement security or compliance protocols for AI/ML systems; or develop governance frameworks and policies. If an answer choice sounds like "write the training script" or "hand-tune the learning rate," it's almost certainly a distractor — this is the single best scoping signal for the whole exam.</div>
+      <h3>Logistics</h3>
+      <table>
+        <tr><th>Item</th><th>Detail</th></tr>
+        <tr><td>Price</td><td>100 USD (plus local taxes / FX).</td></tr>
+        <tr><td>Delivery</td><td>Pearson VUE testing center, or online proctored from home (quiet private room, webcam, ID check).</td></tr>
+        <tr><td>Recertification</td><td>Valid 3 years. Recertify by re-passing the current exam version.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 2 VOCAB PRIMER ---------- -->
+    <section id="t-vocab">
+      <h2>2 · AI/ML Vocabulary Primer</h2>
+      <p>This exam is heavily terminology-driven, and many candidates are new to ML. Get these contrasts solid before the domain deep-dives — most questions are really testing whether you can tell two adjacent terms apart.</p>
+
+      <h3>AI vs ML vs deep learning vs GenAI vs agentic AI</h3>
+      <table>
+        <tr><th>Term</th><th>Definition</th></tr>
+        <tr><td><b>Artificial Intelligence (AI)</b></td><td>The broadest field: building systems that perform tasks normally requiring human intelligence.</td></tr>
+        <tr><td><b>Machine Learning (ML)</b></td><td>A subset of AI: systems that learn patterns from data rather than being explicitly programmed with rules.</td></tr>
+        <tr><td><b>Deep Learning</b></td><td>A subset of ML using multi-layer <b>neural networks</b>; powers computer vision, NLP, and foundation models.</td></tr>
+        <tr><td><b>Generative AI (GenAI)</b></td><td>A subset of deep learning: models that <b>generate</b> new content (text, image, audio, video, code) rather than just classify or predict, typically built on <b>foundation models (FMs)</b> and <b>large language models (LLMs)</b>.</td></tr>
+        <tr><td><b>Agentic AI</b></td><td>Systems where an AI <b>agent</b> plans, uses tools, and takes multi-step actions toward a goal with limited human intervention, rather than producing a single response to a single prompt.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Nesting</span> AI ⊃ ML ⊃ Deep Learning ⊃ GenAI. Agentic AI is a way of <i>using</i> GenAI (orchestrating FMs with tools/memory), not a separate nested circle.</div>
+
+      <h3>Supervised vs unsupervised vs reinforcement learning</h3>
+      <table>
+        <tr><th>Type</th><th>Data</th><th>Goal</th><th>Example</th></tr>
+        <tr><td><b>Supervised learning</b></td><td><b>Labeled</b> data (input + known correct output)</td><td>Learn a mapping from input to output</td><td>Classification, regression</td></tr>
+        <tr><td><b>Unsupervised learning</b></td><td><b>Unlabeled</b> data</td><td>Find structure/patterns without a target answer</td><td>Clustering, anomaly detection, dimensionality reduction</td></tr>
+        <tr><td><b>Reinforcement learning</b></td><td>An <b>agent</b>, an environment, and a <b>reward signal</b></td><td>Learn a policy that maximizes cumulative reward through trial and error</td><td>Game-playing agents, <b>RLHF</b> (reinforcement learning from human feedback) used to align LLMs</td></tr>
+      </table>
+
+      <h3>Classification vs regression vs clustering</h3>
+      <table>
+        <tr><th>Technique</th><th>Learning type</th><th>Output</th><th>Example</th></tr>
+        <tr><td><b>Classification</b></td><td>Supervised</td><td>A discrete category/label</td><td>Spam vs not-spam, fraud vs legitimate</td></tr>
+        <tr><td><b>Regression</b></td><td>Supervised</td><td>A continuous numeric value</td><td>Predicting house price, forecasting demand</td></tr>
+        <tr><td><b>Clustering</b></td><td>Unsupervised</td><td>Groups of similar items, no predefined labels</td><td>Customer segmentation</td></tr>
+      </table>
+
+      <h3>Training vs inference</h3>
+      <ul>
+        <li><b>Training</b> — the process of learning model parameters from data. Happens once (or periodically for re-training), is compute-intensive, and is largely <b>out of scope</b> for this exam beyond recognizing the concept.</li>
+        <li><b>Inference</b> — using a trained model to make a prediction/generate output on new input. This is what candidates actually configure and pay for day to day.</li>
+      </ul>
+      <table>
+        <tr><th>Inference type</th><th>Characteristics</th><th>Use when</th></tr>
+        <tr><td><b>Real-time</b></td><td>Low-latency, persistent endpoint, always-on cost</td><td>Interactive apps, chatbots, fraud checks at transaction time</td></tr>
+        <tr><td><b>Batch</b></td><td>Large volume processed together, no live endpoint needed</td><td>Nightly scoring of a whole dataset</td></tr>
+        <tr><td><b>Asynchronous</b></td><td>Queue-based; request submitted, result retrieved later</td><td>Large payloads or long-running inference where the caller doesn't need to block</td></tr>
+        <tr><td><b>Serverless</b></td><td>Auto-scales (including to zero), pay only for what you use</td><td>Intermittent or unpredictable traffic; avoid managing/paying for idle capacity</td></tr>
+      </table>
+
+      <h3>Labeled vs unlabeled, and data modalities</h3>
+      <table>
+        <tr><th>Concept</th><th>Meaning</th></tr>
+        <tr><td><b>Labeled data</b></td><td>Each example has a known, correct output attached — required for supervised learning.</td></tr>
+        <tr><td><b>Unlabeled data</b></td><td>No attached output — used for unsupervised learning or as raw pre-training corpus for FMs.</td></tr>
+        <tr><td><b>Structured data</b></td><td>Fits neatly into rows/columns (tabular) — e.g. a database table.</td></tr>
+        <tr><td><b>Unstructured data</b></td><td>No fixed schema — text, images, audio, video.</td></tr>
+        <tr><td><b>Time-series data</b></td><td>Ordered by time, e.g. sensor readings, stock prices — used for forecasting.</td></tr>
+      </table>
+
+      <h3>Bias, fairness, and model fit</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><b>Bias</b></td><td>Systematic error — a model that consistently favors or disfavors certain outcomes or groups, often inherited from unrepresentative training data.</td></tr>
+        <tr><td><b>Fairness</b></td><td>The property of a model treating different groups equitably; measured and improved using tools like SageMaker Clarify.</td></tr>
+        <tr><td><b>Overfitting</b></td><td>The model memorizes training data (including its noise) and performs poorly on new, unseen data — <b>high variance</b>.</td></tr>
+        <tr><td><b>Underfitting</b></td><td>The model is too simple to capture the underlying pattern — performs poorly on both training and new data — <b>high bias</b> in the statistical sense.</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">Two meanings of "bias"</span> Responsible-AI "bias" (unfair treatment of a demographic group) and statistical "bias" (underfitting, part of the bias-variance tradeoff) are <b>different concepts</b> that share a word. The exam guide uses both — read the surrounding sentence to tell which one a question means.</div>
+
+      <div class="callout note"><span class="lbl">Words vs tokens</span> A token is roughly a word or word-piece, not always a whole word — common words are often one token, rarer words split into several. Budget for more tokens than a raw word count would suggest when estimating context-window usage or per-call cost.</div>
+
+      <h3>GenAI-specific vocabulary</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><b>Token</b></td><td>The basic unit of text an LLM processes (roughly a word or word-piece); pricing and context limits are measured in tokens.</td></tr>
+        <tr><td><b>Chunking</b></td><td>Splitting a large document into smaller pieces before embedding, so retrieval returns relevant, appropriately-sized context.</td></tr>
+        <tr><td><b>Embedding</b></td><td>A numeric <b>vector</b> representation of text/image/audio capturing semantic meaning — similar meanings land close together in vector space.</td></tr>
+        <tr><td><b>Vector database</b></td><td>A database optimized to store embeddings and perform fast similarity search (nearest-neighbor search).</td></tr>
+        <tr><td><b>Foundation model (FM)</b></td><td>A large model pre-trained on broad data that can be adapted to many downstream tasks.</td></tr>
+        <tr><td><b>Large language model (LLM)</b></td><td>A foundation model specialized for text — the most common FM type discussed on the exam.</td></tr>
+        <tr><td><b>Multi-modal model</b></td><td>A model that accepts and/or generates more than one data type (e.g. text + image).</td></tr>
+        <tr><td><b>Diffusion model</b></td><td>A generative model architecture (commonly used for image generation) that learns to reverse a noise-adding process.</td></tr>
+        <tr><td><b>Transformer</b></td><td>The neural network architecture (self-attention based) underlying most modern LLMs.</td></tr>
+        <tr><td><b>Context window</b></td><td>The maximum amount of input + output text (in tokens) a model can consider at once.</td></tr>
+        <tr><td><b>Hallucination</b></td><td>Confident but factually incorrect or fabricated model output.</td></tr>
+        <tr><td><b>Grounding</b></td><td>Anchoring model output to verifiable source data (e.g. via RAG) to reduce hallucination.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 3 SCOPE ---------- -->
+    <section id="t-scope">
+      <h2>3 · In-Scope &amp; Out-of-Scope AWS Services</h2>
+      <p>AWS publishes explicit in-scope and out-of-scope service lists for AIF-C01. No other guide in this repo has an out-of-scope list — it is genuinely useful because it tells you exactly which services you can stop worrying about, even if they sound AI-adjacent.</p>
+
+      <h3>In-scope services by category</h3>
+      <table>
+        <tr><th>Category</th><th>Services</th></tr>
+        <tr><td><b>Machine Learning</b></td><td>Amazon Bedrock, Amazon Bedrock AgentCore, Amazon Comprehend, Amazon Lex, Amazon Nova, Amazon Personalize, Amazon Polly, Amazon Rekognition, Amazon SageMaker AI, Amazon SageMaker JumpStart, Amazon Textract, Amazon Transcribe, Amazon Translate, AWS Transform</td></tr>
+        <tr><td><b>Security, Identity &amp; Compliance</b></td><td>AWS Artifact, AWS IAM, Amazon Inspector, AWS KMS, Amazon Macie, AWS Secrets Manager</td></tr>
+        <tr><td><b>Management &amp; Governance</b></td><td>AWS CloudTrail, Amazon CloudWatch, AWS Config, AWS Trusted Advisor, AWS Well-Architected Tool</td></tr>
+        <tr><td><b>Analytics</b></td><td>AWS Data Exchange, Amazon EMR, AWS Glue, AWS Glue DataBrew, AWS Lake Formation, Amazon OpenSearch Service, Amazon Quick, Amazon Redshift</td></tr>
+        <tr><td><b>Database</b></td><td>Amazon Aurora, Amazon DocumentDB, Amazon DynamoDB, Amazon ElastiCache, Amazon Neptune, Amazon RDS</td></tr>
+        <tr><td><b>Compute</b></td><td>Amazon EC2, AWS Lambda</td></tr>
+        <tr><td><b>Containers</b></td><td>Amazon ECS, Amazon EKS</td></tr>
+        <tr><td><b>Storage</b></td><td>Amazon S3, Amazon S3 Glacier</td></tr>
+        <tr><td><b>Networking &amp; Content Delivery</b></td><td>Amazon CloudFront, Amazon VPC</td></tr>
+        <tr><td><b>Developer Tools</b></td><td>Kiro, Strands Agents</td></tr>
+        <tr><td><b>Cloud Financial Management</b></td><td>AWS Budgets, AWS Cost Explorer</td></tr>
+      </table>
+
+      <h3>Out-of-scope services (selected — services that sound AI-related but aren't tested)</h3>
+      <table>
+        <tr><th>Category</th><th>Services</th></tr>
+        <tr><td><b>Security, Identity &amp; Compliance</b></td><td>ACM, CloudHSM, Amazon Cognito, Amazon Detective, Directory Service, Firewall Manager, GuardDuty, IAM Identity Center, Payment Cryptography, Private CA, RAM, Security Hub, Security Lake, Shield, Signer, Verified Permissions, WAF</td></tr>
+        <tr><td><b>Machine Learning</b></td><td>AWS DeepComposer, AWS HealthImaging, AWS HealthOmics, Amazon Monitron, AWS Panorama</td></tr>
+        <tr><td><b>Management &amp; Governance</b></td><td>Control Tower, Health Dashboard, Launch Wizard, License Manager, Managed Grafana, Managed Service for Prometheus, OpsWorks, Organizations, Proton, Resilience Hub, Resource Explorer, Resource Groups, Systems Manager Incident Manager, Service Catalog, Service Quotas, Telco Network Builder, User Notifications</td></tr>
+        <tr><td><b>Developer Tools</b></td><td>AppConfig, Application Composer, CloudShell, CodeCatalyst, CodeStar, Fault Injection Service, X-Ray</td></tr>
+        <tr><td><b>Networking &amp; Content Delivery</b></td><td>App Mesh, Cloud Map, Direct Connect, Global Accelerator, Private 5G, Route 53 (+ Application Recovery Controller), VPC IP Address Manager</td></tr>
+        <tr><td><b>Compute / Containers</b></td><td>App Runner, Elastic Beanstalk, EC2 Image Builder, Lightsail, Red Hat OpenShift Service on AWS (ROSA)</td></tr>
+        <tr><td><b>Storage / Database</b></td><td>AWS Backup, Elastic Disaster Recovery, Keyspaces, QLDB, Timestream</td></tr>
+        <tr><td><b>Analytics / Application Integration</b></td><td>Clean Rooms, CloudSearch, Amazon MSK, AppFlow, Amazon MQ, Simple Workflow Service</td></tr>
+        <tr><td><b>Other</b></td><td>Entire IoT family (IoT Core, Greengrass, SiteWise, etc.), Media Services (Elastic Transcoder, Elemental*, IVS), Migration &amp; Transfer services (DMS, DataSync, Application Migration Service, etc.), End User Computing (WorkSpaces, AppStream), Frontend Web/Mobile (Amplify, Device Farm, Location Service), Business Applications (Chime, Pinpoint, SES, Wickr)</td></tr>
+      </table>
+      <div class="callout trap"><span class="lbl">The classic trap</span> Security services like <b>GuardDuty</b>, <b>Security Hub</b>, <b>WAF</b>, and <b>Shield</b> feel like they belong on a "secure your AI systems" exam — they are <b>explicitly out of scope</b>. For AIF-C01, "secure AI systems" means <b>IAM, encryption (KMS), Macie, PrivateLink, and Bedrock Guardrails</b> — a much narrower list than the SCS-C03 or SAA-C03 security toolbox.</div>
+      <p>Both lists are officially described as <b>non-exhaustive and subject to change</b> — treat them as the strongest available signal, not an exhaustive contract.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 1 ================= -->
+    <section id="t-d1">
+      <h2>4 · Domain 1 — Fundamentals of AI and ML <span class="tag d1">20%</span></h2>
+      <p>Three official task statements: <b>(1.1)</b> explain basic AI concepts and terminologies, <b>(1.2)</b> identify practical use cases for AI, and <b>(1.3)</b> describe the AI/ML development lifecycle.</p>
+
+      <h3 id="d1-concepts">4.1 · Basic AI Concepts &amp; Terminology</h3>
+      <p>Task 1.1 tests the vocabulary in <a href="#t-vocab">§2</a> directly: AI, ML, deep learning, neural networks, computer vision, NLP, model, algorithm, training/inferencing, bias, fairness, fit, LLM, GenAI, agentic AI, and the differences between them. It also covers the <b>types of inferencing</b> (batch, real-time, asynchronous, serverless — see §2's table), the <b>types of data</b> (labeled/unlabeled, tabular, time-series, image, text, structured/unstructured), and the three <b>learning paradigms</b> (supervised, unsupervised, reinforcement).</p>
+
+      <h3 id="d1-usecases">4.2 · Practical Use Cases for AI</h3>
+      <table>
+        <tr><th>When AI/ML adds value</th><th>Example</th></tr>
+        <tr><td>Assisting human decision-making</td><td>Fraud-risk scoring that a human reviewer still approves</td></tr>
+        <tr><td>Scaling a solution beyond manual capacity</td><td>Classifying millions of support tickets</td></tr>
+        <tr><td>Automating repetitive pattern-recognition work</td><td>Document data extraction, image tagging</td></tr>
+      </table>
+      <table>
+        <tr><th>When AI/ML is NOT appropriate</th><th>Why</th></tr>
+        <tr><td>The cost of building/operating the model exceeds the value it creates</td><td>Cost-benefit analysis fails</td></tr>
+        <tr><td>The business needs a guaranteed, deterministic outcome</td><td>ML produces probabilistic <b>predictions</b>, not certainties — e.g. don't use ML where a fixed business rule is required</td></tr>
+      </table>
+      <table>
+        <tr><th>Use case</th><th>Technique / service</th></tr>
+        <tr><td>Predict a category (spam/not-spam, fraud/legit)</td><td>Classification</td></tr>
+        <tr><td>Predict a number (price, demand)</td><td>Regression</td></tr>
+        <tr><td>Group similar items with no labels</td><td>Clustering</td></tr>
+        <tr><td>Understand image content</td><td>Computer vision — <b>Amazon Rekognition</b></td></tr>
+        <tr><td>Understand/generate language</td><td>NLP — <b>Amazon Comprehend</b>, Bedrock LLMs</td></tr>
+        <tr><td>Convert speech to text</td><td><b>Amazon Transcribe</b></td></tr>
+        <tr><td>Convert text to speech</td><td><b>Amazon Polly</b></td></tr>
+        <tr><td>Recommend products/content</td><td><b>Amazon Personalize</b></td></tr>
+        <tr><td>Build a conversational chatbot</td><td><b>Amazon Lex</b></td></tr>
+        <tr><td>Extract text/data from documents</td><td><b>Amazon Textract</b></td></tr>
+        <tr><td>Translate between languages</td><td><b>Amazon Translate</b></td></tr>
+        <tr><td>End-to-end ML build/train/deploy</td><td><b>Amazon SageMaker AI</b></td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Traditional ML vs foundation models</span> Choose a <b>traditional ML model</b> (trained for one narrow task) when you need strict <b>explainability</b>, tight <b>regulatory</b> control, or minimal <b>operational</b> footprint for a well-defined prediction task. Choose a <b>foundation model</b> when the task is broad, language/content-generation-heavy, or benefits from a model that's already pre-trained on massive data — at the cost of being harder to explain and more expensive per-inference.</div>
+
+      <h3 id="d1-lifecycle">4.3 · AI/ML Development Lifecycle</h3>
+      <table>
+        <tr><th>Stage</th><th>What happens</th></tr>
+        <tr><td>Business goal identification</td><td>Define the problem and success criteria before touching data or models.</td></tr>
+        <tr><td>Data collection &amp; preparation</td><td>Gather, clean, and label data (out of scope to perform yourself, but recognize it as a lifecycle stage).</td></tr>
+        <tr><td>Model selection</td><td>Choose an algorithm, a pre-trained open-source model, or a foundation model.</td></tr>
+        <tr><td>Training</td><td>Fit the model to data (custom training) — or skip this by using a pre-trained/foundation model.</td></tr>
+        <tr><td>Evaluation</td><td>Measure performance against metrics before deployment.</td></tr>
+        <tr><td>Deployment</td><td>Serve the model — via a <b>managed API service</b> (e.g. a Bedrock/SageMaker endpoint) or <b>self-hosted</b> (e.g. on EC2/containers).</td></tr>
+        <tr><td>Monitoring &amp; re-training</td><td>Watch for drift/degraded performance in production; retrain as needed.</td></tr>
+      </table>
+      <h4>MLOps concepts</h4>
+      <p><b>MLOps</b> applies DevOps discipline to ML: experimentation, repeatable processes, scalable systems, managing technical debt, achieving production readiness, model monitoring, and model re-training. On this exam, know the concept exists and what it aims to solve — not how to implement a pipeline (that's explicitly out of scope).</p>
+      <h4>Evaluating models: performance vs business metrics</h4>
+      <table>
+        <tr><th>Metric type</th><th>Examples</th></tr>
+        <tr><td><b>Model performance</b></td><td>Accuracy, precision, recall, F1 score</td></tr>
+        <tr><td><b>Business</b></td><td>Cost per user, development costs, customer feedback, return on investment (ROI)</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 2 ================= -->
+    <section id="t-d2">
+      <h2>5 · Domain 2 — Fundamentals of GenAI <span class="tag d2">24%</span></h2>
+      <p>Three official task statements: <b>(2.1)</b> explain the basic concepts of GenAI, <b>(2.2)</b> understand GenAI's capabilities and limitations for business problems, and <b>(2.3)</b> describe AWS infrastructure and technologies for building GenAI applications.</p>
+
+      <h3 id="d2-concepts">5.1 · Basic GenAI Concepts</h3>
+      <p>Task 2.1 covers tokens, chunking, embeddings, vectors, prompt engineering, transformer-based LLMs, FMs, multi-modal models, and diffusion models (all defined in <a href="#t-vocab">§2</a>), plus the following.</p>
+      <table>
+        <tr><th>GenAI use case</th><th>Example</th></tr>
+        <tr><td>Content generation</td><td>Image, video, audio generation</td></tr>
+        <tr><td>Summarization</td><td>Condensing long documents/meeting transcripts</td></tr>
+        <tr><td>AI assistants &amp; customer service agents</td><td>Conversational support, internal knowledge assistants</td></tr>
+        <tr><td>Translation &amp; code generation</td><td>Language translation, code completion/generation</td></tr>
+        <tr><td>Search &amp; recommendation</td><td>Semantic search, personalized recommendations</td></tr>
+      </table>
+      <h4>The FM lifecycle</h4>
+      <p>Data selection → model selection → <b>pre-training</b> → <b>fine-tuning</b> → evaluation → deployment → feedback. See <a href="#d3-training">§6.3</a> for the fine-tuning methods themselves.</p>
+      <h4>Token-based pricing</h4>
+      <p>Most FM APIs (including Bedrock) charge <b>per token</b>, counting both input and output tokens. Longer prompts and longer responses cost more and take longer to generate — this is why prompt length, output length, and <b>prompt caching</b> (reusing a cached, already-processed prompt prefix to cut cost/latency on repeated calls) matter for both cost and performance.</p>
+      <h4>Context engineering</h4>
+      <p>The practice of deliberately constructing what an FM sees at inference time — retrieved documents, conversation history, tool outputs, system instructions — rather than relying on the prompt text alone. It is the broader discipline that <b>prompt engineering</b> (§6.2) and <b>RAG</b> (§6.1) are both techniques within.</p>
+      <h4>Agentic AI concepts</h4>
+      <table>
+        <tr><th>Concept</th><th>Meaning</th></tr>
+        <tr><td>Multi-agent system patterns</td><td>Multiple specialized agents collaborating (e.g. a planner agent delegating to tool-using worker agents) rather than one monolithic prompt.</td></tr>
+        <tr><td><b>Model Context Protocol (MCP)</b></td><td>A standard protocol connecting agents to external tools/systems/data sources in a consistent way.</td></tr>
+        <tr><td>Multi-agent communication patterns</td><td>How agents pass messages/results between each other.</td></tr>
+        <tr><td>Memory management</td><td>How an agent retains context across turns/sessions (short-term vs long-term memory).</td></tr>
+        <tr><td>Tool usage</td><td>An agent invoking external functions/APIs to take action or fetch information.</td></tr>
+        <tr><td>Workflow orchestration</td><td>Coordinating multi-step agent tasks, retries, and branching logic.</td></tr>
+      </table>
+
+      <h3 id="d2-capabilities">5.2 · Capabilities &amp; Limitations</h3>
+      <table>
+        <tr><th>Advantage</th><th>What it means</th></tr>
+        <tr><td>Adaptability</td><td>One FM handles many tasks without task-specific training.</td></tr>
+        <tr><td>Responsiveness</td><td>Fast, interactive generation for real-time use cases.</td></tr>
+        <tr><td>Conversational capability</td><td>Multi-turn, natural-language interaction.</td></tr>
+        <tr><td>Content generation</td><td>Produces novel text/image/audio/video/code output.</td></tr>
+      </table>
+      <table>
+        <tr><th>Disadvantage</th><th>What it means</th></tr>
+        <tr><td><b>Hallucination</b></td><td>Confident but fabricated/incorrect output.</td></tr>
+        <tr><td><b>Interpretability</b></td><td>Hard to explain exactly why an FM produced a given output.</td></tr>
+        <tr><td>Inaccuracy</td><td>Output may simply be wrong, especially outside the training data's coverage.</td></tr>
+        <tr><td><b>Nondeterminism</b></td><td>The same prompt can produce different outputs on different runs.</td></tr>
+      </table>
+      <h4>Factors when selecting a GenAI model</h4>
+      <p>Model type, performance requirements, capabilities, constraints, compliance, <b>cost</b>, <b>latency</b>, and model complexity. See <a href="#d3-design">§6.1</a> for the full FM-selection criteria list.</p>
+      <h4>Business value &amp; metrics for GenAI applications</h4>
+      <table>
+        <tr><th>Metric</th><th>What it measures</th></tr>
+        <tr><td>Cross-domain performance</td><td>Consistency of quality across different topics/use cases</td></tr>
+        <tr><td>ROI</td><td>Value generated vs cost to build/run</td></tr>
+        <tr><td>Efficiency</td><td>Resources/time consumed per unit of output</td></tr>
+        <tr><td>Conversion rate</td><td>Business outcome driven by the application (e.g. purchases)</td></tr>
+        <tr><td>Average revenue per user (ARPU)</td><td>Revenue impact per user</td></tr>
+        <tr><td>Accuracy</td><td>Correctness of generated output against ground truth</td></tr>
+        <tr><td>Customer lifetime value</td><td>Long-term value of retained/satisfied customers</td></tr>
+      </table>
+
+      <div class="callout trap"><span class="lbl">Don't mix these up</span> <b>MCP</b> is a protocol connecting an agent to external tools/systems. <b>Multi-agent patterns</b> describe how multiple agents collaborate with each other. <b>Memory management</b> is about what one agent retains across turns. They are related but distinct exam objectives — a question naming one of the three is not testing the other two.</div>
+
+      <h3 id="d2-infra">5.3 · AWS Infrastructure for GenAI</h3>
+      <table>
+        <tr><th>Service/feature</th><th>Role</th></tr>
+        <tr><td><b>Amazon Bedrock</b></td><td>Managed access to multiple FMs (Amazon Nova, Anthropic Claude, Meta Llama, and others) through one API — no infrastructure to manage.</td></tr>
+        <tr><td><b>Amazon SageMaker AI</b> / <b>SageMaker JumpStart</b></td><td>Build/train/deploy custom models, or deploy pre-built/open-source foundation models with a few clicks.</td></tr>
+        <tr><td><b>Amazon Quick</b></td><td>AWS's business-user-facing AI/analytics assistant experience.</td></tr>
+        <tr><td><b>Kiro</b></td><td>Agentic AI IDE/development experience.</td></tr>
+        <tr><td><b>Strands Agents</b></td><td>A framework/SDK for building AI agents.</td></tr>
+        <tr><td><b>Amazon Bedrock AgentCore</b></td><td>Infrastructure and identity/tooling for running agents built with Bedrock or open-source frameworks at scale.</td></tr>
+      </table>
+      <h4>Why build GenAI apps on AWS</h4>
+      <ul>
+        <li><b>Accessibility &amp; lower barrier to entry</b> — no need to train an FM from scratch.</li>
+        <li><b>Efficiency &amp; cost-effectiveness</b> — pay only for what's used; no idle GPU clusters to manage.</li>
+        <li><b>Speed to market</b> — managed APIs let teams ship faster.</li>
+        <li><b>Security, compliance, responsibility, safety</b> — inherits AWS's compliance posture and Bedrock's built-in responsible-AI tooling (Guardrails).</li>
+      </ul>
+      <h4>Cost tradeoffs of AWS GenAI services</h4>
+      <p>Responsiveness, availability, redundancy, performance, regional coverage, <b>token-based pricing</b> vs <b>provisioned throughput</b> (reserved capacity for predictable, high-volume workloads at a flat rate instead of per-token), and the added cost of <b>custom models</b> (fine-tuning/continued pre-training) versus using a base FM as-is.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 3 ================= -->
+    <section id="t-d3">
+      <h2>6 · Domain 3 — Applications of Foundation Models <span class="tag d3">28%</span></h2>
+      <p>The largest domain. Four task statements: <b>(3.1)</b> design considerations for FM applications, <b>(3.2)</b> effective prompt engineering, <b>(3.3)</b> training and fine-tuning FMs, and <b>(3.4)</b> methods to evaluate FM performance.</p>
+
+      <h3 id="d3-design">6.1 · FM Application Design</h3>
+      <h4>Selection criteria for choosing an FM</h4>
+      <table>
+        <tr><th>Criterion</th><th>Consideration</th></tr>
+        <tr><td>Cost</td><td>Per-token pricing varies widely by model size/provider.</td></tr>
+        <tr><td>Modality</td><td>Text-only vs multi-modal (image/audio/video in or out).</td></tr>
+        <tr><td>Latency</td><td>Real-time chat needs fast, often smaller, models.</td></tr>
+        <tr><td>Multi-lingual support</td><td>Not every model performs equally across languages.</td></tr>
+        <tr><td>Model size &amp; complexity</td><td>Bigger isn't always better — smaller models can be cheaper/faster for narrow tasks.</td></tr>
+        <tr><td>Customization</td><td>Does it support fine-tuning / continued pre-training?</td></tr>
+        <tr><td>Input/output length</td><td>Context window size limits how much you can feed in or get back.</td></tr>
+        <tr><td>Prompt caching</td><td>Support for caching repeated prompt prefixes to cut cost/latency.</td></tr>
+      </table>
+      <h4>Inference parameters</h4>
+      <table>
+        <tr><th>Parameter</th><th>Effect</th></tr>
+        <tr><td><b>Temperature</b></td><td>Controls randomness. Low (near 0) → deterministic, focused output. High → more creative/varied, less predictable output.</td></tr>
+        <tr><td><b>Top-p / Top-k</b></td><td>Restrict sampling to the most probable next-token candidates, trading diversity for coherence.</td></tr>
+        <tr><td>Input/output length</td><td>Longer inputs consume more of the context window and cost more tokens; capping output length controls cost and runaway generations.</td></tr>
+      </table>
+      <h4>Retrieval Augmented Generation (RAG)</h4>
+      <p><b>RAG</b> retrieves relevant external data (via a vector similarity search) and injects it into the prompt at inference time, so the FM generates an answer <b>grounded</b> in that retrieved data instead of relying solely on what it memorized during training. <b>Amazon Bedrock Knowledge Bases</b> is the managed AWS implementation: it handles chunking, embedding, vector storage, and retrieval automatically.</p>
+      <table>
+        <tr><th>Business benefit of RAG</th><th>Why</th></tr>
+        <tr><td>Reduces hallucination</td><td>Answers are grounded in retrieved, verifiable source documents.</td></tr>
+        <tr><td>Keeps answers current</td><td>No need to retrain/fine-tune the FM every time source data changes — just update the knowledge base.</td></tr>
+        <tr><td>Cheaper than fine-tuning</td><td>No training job required to incorporate new domain knowledge.</td></tr>
+      </table>
+      <h4>Vector database options on AWS</h4>
+      <table>
+        <tr><th>Service</th><th>Vector capability</th></tr>
+        <tr><td><b>Amazon OpenSearch Service</b></td><td>Native vector search (k-NN) engine; a common Bedrock Knowledge Bases backend.</td></tr>
+        <tr><td><b>Amazon Aurora</b> (PostgreSQL-compatible)</td><td><code>pgvector</code> extension for embedding storage/search.</td></tr>
+        <tr><td><b>Amazon Neptune</b></td><td>Graph database with vector search support for graph-augmented retrieval.</td></tr>
+        <tr><td><b>Amazon RDS for PostgreSQL</b></td><td><code>pgvector</code> extension, same idea as Aurora PostgreSQL.</td></tr>
+      </table>
+      <h4>FM customization approaches — cost tradeoffs</h4>
+      <table>
+        <tr><th>Approach</th><th>Relative cost/effort</th><th>What it does</th></tr>
+        <tr><td><b>Pre-training</b></td><td>Highest</td><td>Train a model from scratch on your own corpus. Almost never the exam's correct answer — extremely expensive.</td></tr>
+        <tr><td><b>Fine-tuning</b></td><td>High</td><td>Further train an existing FM on your labeled data to specialize it.</td></tr>
+        <tr><td><b>Continued pre-training</b></td><td>Medium-high</td><td>Further train on unlabeled domain data to adapt the model's general knowledge without task-specific labels.</td></tr>
+        <tr><td><b>RAG</b></td><td>Low-medium</td><td>No model weights change; inject retrieved context at inference time.</td></tr>
+        <tr><td><b>In-context learning / prompt engineering</b></td><td>Lowest</td><td>No training at all — just craft the prompt (zero/few-shot examples).</td></tr>
+        <tr><td><b>Model distillation</b></td><td>Medium</td><td>Train a smaller "student" model to mimic a larger "teacher" model's behavior, for cheaper/faster inference.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Exam signal</span> When a scenario says "improve answers using our own company documents, without retraining," the answer is <b>RAG</b>. When it says "teach the model our specific tone/format on many labeled examples," the answer is <b>fine-tuning</b>. When it says "just get better output from the model we already have," the answer is <b>prompt engineering</b>.</div>
+      <h4>AI agents</h4>
+      <p>An <b>AI agent</b> uses an FM to reason about a task, decide which <b>tools</b> to call (APIs, retrieval, code execution), and take multi-step action toward a goal — rather than producing one static response. Business applications: automating multi-step workflows (e.g. booking a trip, resolving a support ticket end-to-end) that a single prompt-response can't handle.</p>
+
+      <h3 id="d3-prompt">6.2 · Prompt Engineering</h3>
+      <table>
+        <tr><th>Concept/construct</th><th>Meaning</th></tr>
+        <tr><td><b>Context</b></td><td>Background information given to the model to ground its response.</td></tr>
+        <tr><td><b>Instruction</b></td><td>The explicit task/command given to the model.</td></tr>
+        <tr><td><b>Negative prompt</b></td><td>Tells the model what to <i>avoid</i> generating (common in image generation).</td></tr>
+      </table>
+      <table>
+        <tr><th>Technique</th><th>Description</th></tr>
+        <tr><td><b>Zero-shot</b></td><td>No examples given — the model relies purely on its pre-trained knowledge.</td></tr>
+        <tr><td><b>Single-shot / one-shot</b></td><td>Exactly one example given in the prompt.</td></tr>
+        <tr><td><b>Few-shot</b></td><td>Multiple examples given, to demonstrate the desired pattern/format.</td></tr>
+        <tr><td><b>Chain-of-thought (CoT)</b></td><td>Prompt the model to reason step by step before answering, improving accuracy on complex/multi-step problems.</td></tr>
+        <tr><td><b>Prompt templates</b></td><td>Reusable prompt structures with variable slots, for consistency across many calls.</td></tr>
+      </table>
+      <h4>Benefits &amp; best practices</h4>
+      <p>Response-quality improvement, structured experimentation, layering in <b>guardrails</b>, discovery of model capabilities, <b>specificity and concision</b> in instructions, and using multiple comments/sections to organize a complex prompt.</p>
+      <h4>Prompt risks</h4>
+      <table>
+        <tr><th>Risk</th><th>Meaning</th></tr>
+        <tr><td><b>Prompt exposure</b></td><td>Leaking the system prompt or proprietary prompt engineering to an end user.</td></tr>
+        <tr><td><b>Prompt poisoning</b></td><td>Injecting malicious content into training/retrieval data to corrupt future outputs.</td></tr>
+        <tr><td><b>Prompt hijacking</b></td><td>An attacker's input redirects the model away from its intended task.</td></tr>
+        <tr><td><b>Jailbreaking</b></td><td>Crafting input specifically to bypass the model's safety guardrails/restrictions.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Best practice</span> Be specific and concise, give the model a defined role/persona, specify the desired output format, and iterate through experimentation rather than expecting the first prompt to be optimal.</div>
+
+      <h4>Prompt versioning &amp; management</h4>
+      <p><b>Amazon Bedrock Prompt Management</b> lets teams create, version, test, and share prompt templates across an organization — the answer to "manage and track changes to prompts used in production" questions.</p>
+
+      <h3 id="d3-training">6.3 · Training &amp; Fine-Tuning</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><b>Pre-training</b></td><td>Initial training of an FM from scratch on a massive, broad dataset.</td></tr>
+        <tr><td><b>Fine-tuning</b></td><td>Further training a pre-trained FM on a smaller, labeled, task/domain-specific dataset.</td></tr>
+        <tr><td><b>Continuous pre-training</b></td><td>Further training on additional unlabeled domain data, without task-specific labels.</td></tr>
+        <tr><td><b>Distillation</b></td><td>Training a smaller model to replicate a larger model's outputs/behavior.</td></tr>
+      </table>
+      <h4>Fine-tuning methods</h4>
+      <ul>
+        <li><b>Instruction tuning</b> — fine-tune on (instruction, response) pairs so the model follows directions better.</li>
+        <li><b>Domain adaptation</b> — specialize the model's language/knowledge for a specific industry or subject.</li>
+        <li><b>Transfer learning</b> — reuse a model trained on one task as the starting point for a related task.</li>
+        <li><b>Continuous pre-training</b> — as above, adapting general knowledge without labeled examples.</li>
+      </ul>
+      <h4>Preparing data to fine-tune</h4>
+      <p><b>Data curation</b> (selecting quality examples), <b>governance</b> (tracking provenance/consent), <b>size</b> (enough examples to move the model without overfitting), <b>labeling</b> (accuracy of the target outputs), <b>representativeness</b> (covering the range of real inputs), and <b>RLHF</b> (reinforcement learning from human feedback — humans rank model outputs, and that signal trains a reward model used to further align the FM).</p>
+
+      <h3 id="d3-eval">6.4 · Evaluating FM Performance</h3>
+      <table>
+        <tr><th>Evaluation approach</th><th>Description</th></tr>
+        <tr><td><b>Human-in-the-loop evaluation</b></td><td>People review/score model outputs directly — highest quality signal, most expensive/slowest.</td></tr>
+        <tr><td><b>Benchmark datasets</b></td><td>Standardized test sets used to compare models objectively.</td></tr>
+        <tr><td><b>Amazon Bedrock Model Evaluation</b></td><td>Managed tooling to run automatic or human evaluation jobs against candidate models directly in Bedrock.</td></tr>
+        <tr><td><b>LLM-as-a-judge</b></td><td>Using another (often larger/more capable) LLM to score a model's outputs — faster and cheaper than human review, though less authoritative.</td></tr>
+      </table>
+      <h4>Metrics for FM performance</h4>
+      <table>
+        <tr><th>Metric</th><th>Used for</th></tr>
+        <tr><td><b>ROUGE</b> (Recall-Oriented Understudy for Gisting Evaluation)</td><td>Summarization quality — overlap between generated and reference summaries.</td></tr>
+        <tr><td><b>BLEU</b> (Bilingual Evaluation Understudy)</td><td>Translation quality — n-gram overlap with reference translations.</td></tr>
+        <tr><td><b>BERTScore</b></td><td>Semantic similarity between generated and reference text using contextual embeddings, more meaning-aware than raw n-gram overlap.</td></tr>
+        <tr><td><b>Perplexity</b></td><td>How well a language model predicts a sample — lower is generally better (a classical LM fluency metric).</td></tr>
+        <tr><td>Human evaluation</td><td>Direct human judgment of quality/usefulness.</td></tr>
+      </table>
+      <h4>Evaluating FM-based applications and business alignment</h4>
+      <p>Beyond the base model, evaluate the whole application: <b>RAG</b> pipelines (retrieval relevance + generation quality), <b>agents</b> (task completion, tool-call correctness), and <b>workflows</b> (end-to-end success rate). Business-alignment metrics include <b>task completion rate</b>, <b>user satisfaction</b>, and <b>cost per interaction</b> — and whether the FM meets objectives like productivity or user engagement.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 4 ================= -->
+    <section id="t-d4">
+      <h2>7 · Domain 4 — Guidelines for Responsible AI <span class="tag d4">14%</span></h2>
+      <p>Two official task statements: <b>(4.1)</b> explain the development of responsible AI systems, and <b>(4.2)</b> recognize the importance of transparent and explainable models.</p>
+
+      <h3 id="d4-develop">7.1 · Developing Responsible AI Systems</h3>
+      <table>
+        <tr><th>Feature of responsible AI</th><th>Meaning</th></tr>
+        <tr><td>Bias / Fairness</td><td>Treating groups equitably; avoiding systematic disadvantage.</td></tr>
+        <tr><td>Inclusivity</td><td>Designing for a broad range of users and use cases.</td></tr>
+        <tr><td>Robustness</td><td>Performing reliably under varied/adversarial conditions.</td></tr>
+        <tr><td>Safety</td><td>Avoiding harmful outputs or actions.</td></tr>
+        <tr><td>Veracity</td><td>Truthfulness/accuracy of output — the opposite of hallucination.</td></tr>
+      </table>
+      <p><b>Amazon Bedrock Guardrails</b> is the named tool for identifying/enforcing these features in production: content filters, denied topics, word filters, sensitive-information filters, and contextual grounding checks — see <a href="#t-eval">§10</a> for the full breakdown.</p>
+      <h4>Responsible model selection</h4>
+      <p>Consider <b>environmental impact</b> and <b>sustainability</b> — larger models consume more energy per inference; choosing an appropriately-sized model for the task is itself a responsible-AI decision, not just a cost one.</p>
+      <h4>Legal risks of GenAI</h4>
+      <ul>
+        <li><b>Intellectual property infringement claims</b> — generated content resembling copyrighted training data.</li>
+        <li><b>Biased model outputs</b> — discriminatory or unfair results creating legal/reputational exposure.</li>
+        <li><b>Loss of customer trust</b> — from visible failures (hallucinations, bias, unsafe output).</li>
+        <li><b>End-user risk</b> and <b>hallucinations</b> — users acting on fabricated/incorrect information.</li>
+      </ul>
+      <h4>Dataset characteristics that reduce bias</h4>
+      <p><b>Inclusivity</b>, <b>diversity</b>, <b>curated data sources</b>, and <b>balanced datasets</b> (no group over/under-represented) — poor data on any of these dimensions is the most common root cause of a biased model.</p>
+      <h4>Bias vs variance effects</h4>
+      <table>
+        <tr><th>Problem</th><th>Effect</th></tr>
+        <tr><td>Bias (demographic)</td><td>Systematically worse outcomes for specific groups.</td></tr>
+        <tr><td>Overfitting (high variance)</td><td>Great on training data, poor generalization to new/real data.</td></tr>
+        <tr><td>Underfitting (high statistical bias)</td><td>Poor performance everywhere — the model never learned the pattern.</td></tr>
+      </table>
+      <h4>Tools to detect and monitor bias, trustworthiness, and truthfulness</h4>
+      <p>Analyzing label quality, human audits, and subgroup analysis (comparing model performance across demographic slices) — conceptually; <b>Amazon SageMaker Clarify</b> is the AWS tool that operationalizes this. See <a href="#t-eval">§10</a>.</p>
+
+      <h3 id="d4-transparent">7.2 · Transparent &amp; Explainable Models</h3>
+      <table>
+        <tr><th></th><th>Transparent &amp; explainable</th><th>Not transparent/explainable ("black box")</th></tr>
+        <tr><td>Example</td><td>Linear/logistic regression, decision trees</td><td>Deep neural networks, large FMs</td></tr>
+        <tr><td>Can you say <i>why</i> it made a decision?</td><td>Yes, directly from model structure</td><td>Difficult — requires post-hoc explainability tooling</td></tr>
+        <tr><td>Typical tradeoff</td><td>Often lower raw performance on complex tasks</td><td>Often higher performance, harder to audit/trust</td></tr>
+      </table>
+      <table>
+        <tr><th>Tool</th><th>Purpose</th></tr>
+        <tr><td><b>Amazon SageMaker Model Cards</b></td><td>Structured documentation of a model's intended use, training data, evaluation results, and limitations.</td></tr>
+        <tr><td><b>Amazon Bedrock Model Evaluations</b></td><td>Compare/evaluate FMs, including for responsible-AI dimensions.</td></tr>
+        <tr><td>Open-source models, data, and licensing</td><td>Openly published model weights/data/licenses increase transparency and independent auditability versus a fully closed model.</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Safety vs transparency tradeoff</span> A more interpretable model is easier to audit for safety, but interpretability and raw performance often trade off against each other — the exam expects you to recognize this tension exists, not to resolve it mathematically.</div>
+      <h4>Human-centered design for explainable AI</h4>
+      <p><b>User-feedback mechanisms</b> (letting users flag wrong/harmful output) and <b>AI decision transparency</b> (clearly communicating to users when they're interacting with AI and how a decision/output was produced) are the exam's named principles.</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ================= DOMAIN 5 ================= -->
+    <section id="t-d5">
+      <h2>8 · Domain 5 — Security, Compliance, and Governance for AI Solutions <span class="tag d5">14%</span></h2>
+      <p>Two official task statements: <b>(5.1)</b> explain methods to secure AI systems, and <b>(5.2)</b> recognize governance and compliance regulations for AI systems. Full deep dive in <a href="#t-security">§11</a>; this section maps the task statements to the exam guide's own objective language.</p>
+
+      <h3 id="d5-secure">8.1 · Securing AI Systems</h3>
+      <table>
+        <tr><th>AWS service/feature</th><th>Named for</th></tr>
+        <tr><td>IAM roles, policies, and permissions</td><td>Access control to Bedrock/SageMaker resources</td></tr>
+        <tr><td>Encryption</td><td>Data at rest and in transit</td></tr>
+        <tr><td>Amazon Macie</td><td>Discover sensitive data (PII) in S3 data used for AI</td></tr>
+        <tr><td>AWS PrivateLink</td><td>Keep inference/training traffic off the public internet</td></tr>
+        <tr><td>AWS shared responsibility model</td><td>Divides security duties between AWS and the customer</td></tr>
+        <tr><td>Amazon Bedrock AgentCore Identity / Policy in AgentCore</td><td>Identity and access control specifically for agentic workloads</td></tr>
+        <tr><td>Amazon Bedrock Guardrails</td><td>Runtime content/topic/PII filtering — see <a href="#t-eval">§10</a></td></tr>
+      </table>
+      <p><b>Source citation &amp; data lineage</b> — documenting where training/grounding data came from (data cataloging, <b>SageMaker Model Cards</b>) so outputs can be traced back to their origin. <b>Secure data engineering</b> best practices: assessing data quality, privacy-enhancing technologies, data access control, data integrity. <b>Security/privacy considerations</b>: application security, threat detection, vulnerability management, infrastructure protection, <b>prompt injection</b>, encryption at rest/in transit, data leakage prevention, output filtering/validation, audit trail and logging for AI interactions, and toxicity. <b>Hallucination detection &amp; grounding</b>: RAG grounding, output validation, and confidence scoring.</p>
+
+      <h3 id="d5-governance">8.2 · Governance &amp; Compliance</h3>
+      <table>
+        <tr><th>AWS service</th><th>Role in AI governance</th></tr>
+        <tr><td><b>AWS Config</b></td><td>Track resource configuration/compliance over time.</td></tr>
+        <tr><td><b>Amazon Inspector</b></td><td>Automated vulnerability scanning.</td></tr>
+        <tr><td><b>AWS Artifact</b></td><td>Self-serve compliance reports (SOC, PCI, ISO).</td></tr>
+        <tr><td><b>AWS CloudTrail</b></td><td>Audit log of API calls, including model invocation.</td></tr>
+        <tr><td><b>AWS Trusted Advisor</b></td><td>Best-practice checks across cost, performance, security, fault tolerance.</td></tr>
+      </table>
+      <p><b>Data governance strategies</b>: data lifecycles, logging, residency, monitoring/observation, retention. <b>Governance process</b>: policies, review cadence, review strategies, transparency standards, team training requirements, and named <b>governance frameworks</b> such as the <b>Generative AI Security Scoping Matrix</b> (AWS's framework for classifying a GenAI application's risk/ownership scope). See <a href="#t-security">§11</a> for external regulatory frameworks (ISO 42001, NIST AI RMF, EU AI Act, GDPR).</p>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 9 SERVICE REFERENCE ---------- -->
+    <section id="t-ref">
+      <h2>9 · AWS AI/ML Service Reference</h2>
+      <p>A category-organized reference of the in-scope AI/ML services, deeper than the domain sections above.</p>
+
+      <h3>Amazon Bedrock — building block by building block</h3>
+      <table>
+        <tr><th>Feature</th><th>What it does</th></tr>
+        <tr><td>Model access</td><td>Single API to multiple FM providers (Amazon Nova, Anthropic Claude, Meta Llama, Mistral, and others) without managing infrastructure.</td></tr>
+        <tr><td><b>Knowledge Bases</b></td><td>Managed RAG — handles chunking, embedding, vector storage, and retrieval automatically.</td></tr>
+        <tr><td><b>Agents</b> / <b>AgentCore</b></td><td>Build agents that plan, call tools/APIs, and take multi-step action; AgentCore adds identity, memory, and runtime infrastructure for scale.</td></tr>
+        <tr><td><b>Guardrails</b></td><td>Runtime safety controls — see <a href="#t-eval">§10</a> for full detail.</td></tr>
+        <tr><td><b>Prompt Management</b></td><td>Create, version, and share prompt templates.</td></tr>
+        <tr><td><b>Model Evaluation</b></td><td>Automatic or human evaluation jobs to compare candidate models.</td></tr>
+        <tr><td>Fine-tuning / continued pre-training</td><td>Customize a base FM on your own data directly within Bedrock.</td></tr>
+        <tr><td>Provisioned Throughput</td><td>Reserved inference capacity at a flat rate, for high-volume/predictable workloads instead of per-token pricing.</td></tr>
+      </table>
+
+      <h3>Amazon SageMaker AI — the ML platform</h3>
+      <table>
+        <tr><th>Feature</th><th>What it does</th></tr>
+        <tr><td>Studio / notebooks</td><td>Managed environment to build, train, and deploy custom ML models.</td></tr>
+        <tr><td><b>JumpStart</b></td><td>One-click access to pre-built/open-source and foundation models.</td></tr>
+        <tr><td><b>Clarify</b></td><td>Bias detection and feature-attribution explainability — see <a href="#t-eval">§10</a>.</td></tr>
+        <tr><td><b>Model Cards</b></td><td>Structured model documentation (intended use, training data, evaluation, limitations).</td></tr>
+        <tr><td><b>Model Monitor</b></td><td>Detects data/quality drift in deployed model endpoints over time.</td></tr>
+        <tr><td>Ground Truth</td><td>Managed data labeling (with human labelers) to prepare training data.</td></tr>
+        <tr><td>Endpoints</td><td>Real-time or serverless inference hosting for a trained/deployed model.</td></tr>
+      </table>
+
+      <h3>Pre-built AI services (no model-building required)</h3>
+      <table>
+        <tr><th>Service</th><th>Purpose</th></tr>
+        <tr><td><b>Amazon Comprehend</b></td><td>NLP — sentiment, entities, key phrases, language detection, PII detection in text.</td></tr>
+        <tr><td><b>Amazon Rekognition</b></td><td>Image and video analysis — object/scene detection, facial analysis, content moderation.</td></tr>
+        <tr><td><b>Amazon Textract</b></td><td>Extract text, forms, and tables from scanned documents.</td></tr>
+        <tr><td><b>Amazon Transcribe</b></td><td>Speech-to-text.</td></tr>
+        <tr><td><b>Amazon Translate</b></td><td>Language translation.</td></tr>
+        <tr><td><b>Amazon Polly</b></td><td>Text-to-speech.</td></tr>
+        <tr><td><b>Amazon Lex</b></td><td>Conversational chatbot/voice-bot interfaces.</td></tr>
+        <tr><td><b>Amazon Personalize</b></td><td>Recommendation engines.</td></tr>
+        <tr><td><b>Amazon Nova</b></td><td>Amazon's own family of foundation models, available via Bedrock.</td></tr>
+        <tr><td><b>AWS Transform</b></td><td>AI-powered tooling to accelerate application/code modernization.</td></tr>
+      </table>
+
+      <div class="callout trap"><span class="lbl">Pre-built AI service vs Bedrock</span> If a scenario needs one narrow, well-defined task (sentiment analysis, document text extraction, speech-to-text) with no prompt engineering involved, reach for a <b>pre-built AI service</b> (Comprehend, Textract, Transcribe). If it needs flexible, conversational, or generative behavior, reach for <b>Bedrock</b>. Picking Bedrock for a narrow task the pre-built service already solves is usually the more expensive, more complex wrong answer.</div>
+
+      <h3>Supporting infrastructure &amp; data services</h3>
+      <table>
+        <tr><th>Service</th><th>Role in an AI/ML architecture</th></tr>
+        <tr><td>Amazon S3 / S3 Glacier</td><td>Store training data, model artifacts, and archived data cost-effectively.</td></tr>
+        <tr><td>Amazon EC2 / AWS Lambda</td><td>Compute for self-hosted inference or event-driven pipeline steps.</td></tr>
+        <tr><td>Amazon ECS / EKS</td><td>Container orchestration for custom model-serving workloads.</td></tr>
+        <tr><td>Amazon VPC / CloudFront</td><td>Network isolation and content delivery for AI applications.</td></tr>
+        <tr><td>Aurora, DynamoDB, RDS, ElastiCache, DocumentDB, Neptune</td><td>Application data stores; several double as vector stores (§6.1).</td></tr>
+        <tr><td>AWS Glue / Glue DataBrew / EMR / Lake Formation</td><td>Data preparation and data lake tooling feeding ML pipelines.</td></tr>
+        <tr><td>Amazon OpenSearch Service</td><td>Vector search backend, commonly paired with Bedrock Knowledge Bases.</td></tr>
+        <tr><td>Amazon Redshift / Amazon Quick</td><td>Data warehousing and business-facing analytics/AI assistant experience.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 10 RESPONSIBLE AI TOOLING ---------- -->
+    <section id="t-eval">
+      <h2>10 · Responsible AI Tooling &amp; Evaluation Metrics</h2>
+
+      <h3>Documentation artifacts</h3>
+      <table>
+        <tr><th>Artifact</th><th>Purpose</th></tr>
+        <tr><td><b>AWS AI Service Cards</b></td><td>AWS-published documentation of a specific AWS AI service's intended use cases, limitations, and responsible-AI design choices (e.g. a card for Rekognition).</td></tr>
+        <tr><td><b>Amazon SageMaker Model Cards</b></td><td>Documentation you create for your own trained/deployed models — intended use, training data, evaluation results, limitations.</td></tr>
+      </table>
+
+      <h3>Bias detection &amp; explainability</h3>
+      <table>
+        <tr><th>Tool</th><th>What it does</th></tr>
+        <tr><td><b>Amazon SageMaker Clarify</b></td><td>Detects potential <b>bias</b> in training data and model predictions across demographic groups, and provides <b>feature attribution</b> (which input features drove a given prediction) for explainability.</td></tr>
+      </table>
+
+      <h3>Amazon Bedrock Guardrails</h3>
+      <table>
+        <tr><th>Guardrail component</th><th>What it filters/enforces</th></tr>
+        <tr><td>Content filters</td><td>Blocks harmful content categories (hate, violence, sexual content, etc.) at configurable strength.</td></tr>
+        <tr><td>Denied topics</td><td>Blocks a defined list of topics the application should never discuss.</td></tr>
+        <tr><td>Word filters</td><td>Blocks specific words/phrases (e.g. profanity, competitor names).</td></tr>
+        <tr><td>Sensitive-information filters</td><td>Detects/redacts PII in input or output.</td></tr>
+        <tr><td>Contextual grounding checks</td><td>Verifies a RAG response is actually grounded in the retrieved source content, flagging ungrounded (likely hallucinated) claims.</td></tr>
+      </table>
+
+      <h3>Human review</h3>
+      <p><b>Amazon Augmented AI (A2I)</b> inserts a human review step into an ML workflow for low-confidence predictions or a required compliance checkpoint, before output is acted upon.</p>
+
+      <h3>Evaluation metrics summary</h3>
+      <table>
+        <tr><th>Domain</th><th>Metrics</th></tr>
+        <tr><td>Classical ML</td><td>Accuracy, precision, recall, F1 score, AUC-ROC</td></tr>
+        <tr><td>GenAI text quality</td><td>BLEU, ROUGE, BERTScore, perplexity, human evaluation</td></tr>
+        <tr><td>Business</td><td>User satisfaction, cross-domain performance, conversion rate, average revenue per user, efficiency, ROI, cost per interaction</td></tr>
+      </table>
+      <div class="callout note"><span class="lbl">Classical vs GenAI metrics</span> <b>Precision/recall/F1/AUC-ROC</b> apply to classification-style ML. <b>BLEU/ROUGE/BERTScore/perplexity</b> apply specifically to generated text. If a question describes an FM's summarization or translation quality, reach for the GenAI-text metrics, not classification metrics.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 11 SECURITY DEEP DIVE ---------- -->
+    <section id="t-security">
+      <h2>11 · Security, Compliance and Governance Deep Dive</h2>
+
+      <h3>Shared responsibility applied to AI</h3>
+      <div class="callout"><span class="lbl orange">Security OF vs IN the cloud</span> AWS secures the underlying infrastructure running Bedrock/SageMaker (security <b>OF</b> the cloud). You are responsible for your data, your IAM configuration, your encryption choices, and how you configure guardrails/access to your AI applications (security <b>IN</b> the cloud). Using a fully managed service like Bedrock shifts more of the burden to AWS than self-hosting a model on EC2/SageMaker training jobs would.</div>
+
+      <h3>Identity &amp; access</h3>
+      <table>
+        <tr><th>Control</th><th>Use</th></tr>
+        <tr><td>IAM roles/policies</td><td>Grant least-privilege access to invoke Bedrock models, read/write SageMaker resources, or manage Knowledge Bases.</td></tr>
+        <tr><td>Resource-based policies</td><td>Control cross-account access to specific Bedrock/SageMaker resources.</td></tr>
+        <tr><td>Bedrock AgentCore Identity</td><td>Identity specifically scoped to agent runtime execution.</td></tr>
+      </table>
+
+      <h3>Encryption</h3>
+      <table>
+        <tr><th>State</th><th>Mechanism</th></tr>
+        <tr><td>At rest</td><td>AWS KMS-managed encryption for S3 training data, SageMaker storage volumes, and Bedrock resources.</td></tr>
+        <tr><td>In transit</td><td>TLS for API calls to Bedrock/SageMaker endpoints.</td></tr>
+      </table>
+
+      <h3>Network isolation</h3>
+      <p><b>VPC endpoints / AWS PrivateLink</b> keep inference and training traffic off the public internet by routing it privately within the AWS network — the standard answer for "our AI workload must not traverse the internet."</p>
+
+      <h3>Data protection &amp; discovery</h3>
+      <table>
+        <tr><th>Service</th><th>Role</th></tr>
+        <tr><td>Amazon Macie</td><td>Discover PII/sensitive data in S3 buckets used for training or RAG source data.</td></tr>
+        <tr><td>AWS Secrets Manager</td><td>Store credentials/API keys used by AI applications.</td></tr>
+        <tr><td>Data residency controls</td><td>Choosing which AWS Region processes/stores data to meet regulatory requirements.</td></tr>
+      </table>
+
+      <h3>Auditing</h3>
+      <p><b>AWS CloudTrail</b> logs model-invocation API calls (who called which model, when) for audit trails. <b>Source citation and documentation</b> — tracing an output back to the data/model version that produced it — is itself a governance control, supported by Model Cards and data cataloging.</p>
+
+      <h3>AI-specific threats</h3>
+      <table>
+        <tr><th>Threat</th><th>Description</th></tr>
+        <tr><td><b>Prompt injection</b></td><td>Malicious instructions embedded in user input (or retrieved content) attempting to override the system prompt or extract sensitive data.</td></tr>
+        <tr><td><b>Jailbreaking</b></td><td>Crafted input designed to bypass a model's built-in safety restrictions.</td></tr>
+        <tr><td><b>Model/data poisoning</b></td><td>Corrupting training or RAG source data so the model learns or retrieves incorrect/malicious content.</td></tr>
+        <tr><td>Data leakage</td><td>Sensitive information from training data or context inadvertently surfacing in output.</td></tr>
+      </table>
+
+      <h3>Governance &amp; compliance frameworks</h3>
+      <table>
+        <tr><th>Framework</th><th>What it is</th></tr>
+        <tr><td><b>ISO 42001</b></td><td>International standard for an AI management system.</td></tr>
+        <tr><td><b>NIST AI RMF</b></td><td>U.S. NIST's AI Risk Management Framework.</td></tr>
+        <tr><td><b>EU AI Act</b></td><td>European Union regulation classifying and governing AI systems by risk level.</td></tr>
+        <tr><td><b>GDPR</b></td><td>EU data-protection regulation, relevant wherever AI systems process personal data.</td></tr>
+      </table>
+      <table>
+        <tr><th>AWS compliance tooling</th><th>Purpose</th></tr>
+        <tr><td>AWS Config</td><td>Continuous resource configuration/compliance tracking.</td></tr>
+        <tr><td>AWS Audit Manager</td><td>Continuously collect evidence for audits against a chosen framework.</td></tr>
+        <tr><td>AWS Artifact</td><td>On-demand access to AWS's own compliance reports and agreements.</td></tr>
+      </table>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 12 STUDY MATERIALS ---------- -->
+    <section id="t-materials">
+      <h2>12 · Study Materials (Community)</h2>
+      <p>Synthesized from r/AWSCertifications AIF-C01 pass write-ups and threads recommending practice-exam providers.</p>
+      <table>
+        <tr><th>Resource</th><th>Type</th><th>Notes</th></tr>
+        <tr><td><b>AWS Skill Builder — "Exam Prep Standard Course: AWS Certified AI Practitioner"</b></td><td>Free official course</td><td>AWS's own prep course; pairs with the free official practice question set on the same platform.</td></tr>
+        <tr><td><b>freeCodeCamp — "AWS Certified AI Practitioner (AIF-C01)" by Andrew Brown</b></td><td>Free video course (YouTube)</td><td>Full-length free course by an AWS Hero; repeatedly cited in pass write-ups as a solid free option.</td></tr>
+        <tr><td><b>Stephané Maarek — Udemy AIF-C01 course</b></td><td>Paid video course</td><td>Same instructor whose SAA-C03/SCS-C03 courses are the community favorites; cited directly in a September 2025 pass write-up.</td></tr>
+        <tr><td><b>Frank Kane — "Mastering AWS Certified AI Practitioner AIF-C01"</b></td><td>Paid video course</td><td>Named alongside Maarek's course in community roundups.</td></tr>
+        <tr><td><b>Tutorials Dojo — AIF-C01 Practice Exams</b></td><td>Paid practice exams</td><td>Same provider whose practice exams are the top recommendation for SAA-C03/SCS-C03; offers a free sampler.</td></tr>
+        <tr><td><b>AWS Skill Builder official practice exam</b></td><td>Free official practice questions</td><td>Directly from AWS; the closest approximation to real question style/difficulty.</td></tr>
+      </table>
+      <div class="consensus"><b>Caution on other providers:</b> at least one community thread reported disappointment with a third-party bank (SkillCertPro) for AIF-C01 specifically — quality varies more for this newer exam than for the long-established SAA-C03/SCS-C03 markets, so cross-check any provider against recent (2025+) reviews before buying.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 13 STUDY PLAN ---------- -->
+    <section id="t-plan">
+      <h2>13 · Study Plan</h2>
+      <p>This is a <b>foundational</b> exam — the plan below is intentionally short (about 3 weeks), unlike the 8-week plan appropriate for a Specialty exam. Don't pad it.</p>
+      <table>
+        <tr><th>Principle</th><th>Why it works</th><th>How to apply it here</th></tr>
+        <tr><td><b>Active recall</b></td><td>Retrieving information strengthens memory more than re-reading it.</td><td>After each domain, close the notes and write out the vocabulary/service list from memory before checking §2/§9.</td></tr>
+        <tr><td><b>Spaced repetition</b></td><td>Reviewing just before you'd forget cements long-term retention.</td><td>Flashcard every service-selection contrast (RAG vs fine-tuning, Guardrails vs Clarify) and review daily.</td></tr>
+        <tr><td><b>Interleaving</b></td><td>Mixing topics beats blocked practice for discrimination tasks.</td><td>Practice exams that mix all five domains, not one domain per session.</td></tr>
+        <tr><td><b>Elaboration / Feynman technique</b></td><td>Explaining <i>why</i> exposes gaps.</td><td>Talk through the FM-customization cost tradeoff table (§6.1) out loud from memory.</td></tr>
+        <tr><td><b>Hands-on practice</b></td><td>Doing beats watching.</td><td>Try a Bedrock model in the console, run a Knowledge Base query, and configure a Guardrail in a sandbox account.</td></tr>
+      </table>
+      <h3>The weekly plan</h3>
+      <table>
+        <tr><th>Phase</th><th>Focus</th><th>Actions</th></tr>
+        <tr><td><b>Week 1</b><br>Foundations</td><td>Domain 1 (20%) and Domain 2 (24%) — vocabulary and GenAI basics</td><td><b>Learn:</b> first half of your video course. <b>Retrieve:</b> after each section, blank-page recall of §2's vocabulary tables; make flashcards. <b>Apply:</b> try Bedrock's model playground in a sandbox account.</td></tr>
+        <tr><td><b>Week 2</b><br>Domain 3 (28%, the biggest) + Domains 4/5</td><td>Prompt engineering, RAG, fine-tuning tradeoffs, responsible AI, security</td><td><b>Learn:</b> finish the course. <b>Apply:</b> stand up a Bedrock Knowledge Base against a small S3 document set; configure a Guardrail with a denied topic. <b>Retrieve:</b> daily flashcard review of Week 1 material.</td></tr>
+        <tr><td><b>Week 3</b><br>Practice &amp; polish</td><td>Full practice exams in review mode, interleaved</td><td>Take Tutorials Dojo (or the AWS Skill Builder official set). Read every explanation, even for correct answers. Turn each miss into a flashcard. Retake until <b>consistent 80%+</b>. Final day: light flashcard review only, skim the <a href="cram.html">Cram Jam</a>, sleep well.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">Readiness bar</span> You're ready when you can explain <i>why</i> each wrong answer option is wrong across all five domains, and can recite the FM-customization cost ladder (prompt engineering → RAG → fine-tuning → continued pre-training → pre-training) from a blank page.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 14 TIPS ---------- -->
+    <section id="t-tips">
+      <h2>14 · Exam-Day Tips &amp; Traps</h2>
+      <h4>Technique</h4>
+      <ul>
+        <li><b>Read the last sentence first.</b> Identify what's actually being asked for — "least operational overhead," "without retraining," "grounded in company data." That qualifier decides between two plausible-sounding options.</li>
+        <li><b>Watch for out-of-scope distractors.</b> Any option that involves writing training code, tuning hyperparameters, or building a pipeline yourself is very likely wrong on this exam — reread §1's out-of-scope list.</li>
+        <li><b>Flag &amp; move on.</b> 90 minutes / 65 questions ≈ 1.4 minutes each. Don't sink 5 minutes into one question — flag it and return later.</li>
+        <li><b>Never leave a blank</b> — there is no penalty for guessing.</li>
+        <li><b>Watch multiple-response questions closely.</b> They're all-or-nothing — selecting 3 of 2 correct answers scores zero, same as selecting 0.</li>
+      </ul>
+      <h4>Recurring traps</h4>
+      <ul>
+        <li><b>GuardDuty, Security Hub, Shield, WAF are out of scope</b> — despite sounding like "secure AI systems" answers, the exam's AI-security toolbox is IAM, KMS, Macie, PrivateLink, and Bedrock Guardrails.</li>
+        <li><b>RAG vs fine-tuning</b> — "use our own current documents without retraining" = RAG. "Teach the model our tone/format on many labeled examples" = fine-tuning.</li>
+        <li><b>SageMaker Clarify (bias detection) vs Bedrock Guardrails (runtime content filtering)</b> — Clarify analyzes training data/model predictions for bias; Guardrails filters live application input/output.</li>
+        <li><b>Statistical bias (underfitting) vs responsible-AI bias (unfair treatment)</b> — same word, different concept; read context.</li>
+        <li><b>Precision/recall/F1/AUC-ROC are for classical ML</b>; BLEU/ROUGE/BERTScore/perplexity are for GenAI text — don't cross-apply them.</li>
+        <li><b>Training vs inference</b> — the exam almost never expects you to configure training; it expects you to pick the right <i>inference</i> pattern (real-time, batch, async, serverless).</li>
+        <li><b>Compensatory scoring</b> — you don't need to pass Domain 3 specifically; an overall 700+ across all domains passes.</li>
+        <li><b>Amazon Q / Amazon Quick / Kiro / Strands Agents</b> are named AWS-branded tools in the objectives — recognize what each does at a glance rather than confusing them with generic "an AI agent."</li>
+      </ul>
+      <div class="callout note"><span class="lbl">Keyword → intent</span> "ground answers in our own documents" = RAG / Bedrock Knowledge Bases · "block certain topics/PII in output" = Bedrock Guardrails · "detect bias in training data" = SageMaker Clarify · "document a model's intended use and limitations" = SageMaker Model Cards · "no infrastructure to manage, access multiple FMs" = Amazon Bedrock · "build/train a custom model end-to-end" = SageMaker AI · "keep AI traffic off the public internet" = PrivateLink/VPC endpoints.</div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 15 GLOSSARY ---------- -->
+    <section id="t-glossary">
+      <h2>15 · Glossary</h2>
+      <p>A fast lookup table for acronyms and terms the exam guide and practice questions drop without expansion.</p>
+      <div class="two-col">
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td>A2I</td><td>Amazon Augmented AI (human review step)</td></tr>
+          <tr><td>ARPU</td><td>Average Revenue Per User</td></tr>
+          <tr><td>AUC-ROC</td><td>Area Under the Curve – Receiver Operating Characteristic</td></tr>
+          <tr><td>BLEU</td><td>Bilingual Evaluation Understudy</td></tr>
+          <tr><td>CoT</td><td>Chain-of-Thought (prompting)</td></tr>
+          <tr><td>F1 score</td><td>Harmonic mean of precision and recall</td></tr>
+          <tr><td>FM</td><td>Foundation Model</td></tr>
+          <tr><td>GenAI</td><td>Generative AI</td></tr>
+          <tr><td>KMS</td><td>Key Management Service</td></tr>
+          <tr><td>LLM</td><td>Large Language Model</td></tr>
+          <tr><td>MCP</td><td>Model Context Protocol</td></tr>
+        </table>
+        <table>
+          <tr><th>Term</th><th>Meaning</th></tr>
+          <tr><td>MLOps</td><td>Machine Learning Operations</td></tr>
+          <tr><td>NLP</td><td>Natural Language Processing</td></tr>
+          <tr><td>PII</td><td>Personally Identifiable Information</td></tr>
+          <tr><td>RAG</td><td>Retrieval Augmented Generation</td></tr>
+          <tr><td>RLHF</td><td>Reinforcement Learning from Human Feedback</td></tr>
+          <tr><td>ROI</td><td>Return on Investment</td></tr>
+          <tr><td>ROUGE</td><td>Recall-Oriented Understudy for Gisting Evaluation</td></tr>
+          <tr><td>RMF</td><td>Risk Management Framework (NIST AI RMF)</td></tr>
+          <tr><td>VPC</td><td>Virtual Private Cloud</td></tr>
+          <tr><td>WORM</td><td>Write Once, Read Many</td></tr>
+        </table>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <!-- ---------- 16 WORKED EXAMPLES ---------- -->
+    <section id="t-samples">
+      <h2>16 · Worked Example Questions</h2>
+      <p>Ten scenario-style questions worked through the way you should approach the real exam: identify the optimization keyword, eliminate the wrong-service distractors, then pick between what's left.</p>
+
+      <div class="card">
+        <h4>Example 1 — Applications of Foundation Models</h4>
+        <p><i>"A company wants its customer-support chatbot to answer questions using the company's internal knowledge-base documents, which change daily, without retraining the underlying model. Which approach best meets this requirement?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> fine-tuning the model on the documents — requires a training job every time documents change, which fights "change daily."</li>
+          <li><b>Eliminate:</b> pre-training a new model — vastly disproportionate cost/effort for this use case.</li>
+          <li><b>Correct:</b> <b>Retrieval Augmented Generation (RAG)</b> via <b>Amazon Bedrock Knowledge Bases</b> — retrieves current documents at query time and grounds the response, with no retraining needed when documents change.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 2 — Fundamentals of GenAI</h4>
+        <p><i>"A team notices their generative AI model sometimes produces confident, fluent answers that are factually incorrect and not supported by any source. What is this phenomenon called?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> "nondeterminism" — describes output varying between runs, not fabricated content specifically.</li>
+          <li><b>Eliminate:</b> "bias" — describes systematic unfairness toward a group, not fabrication.</li>
+          <li><b>Correct:</b> <b>hallucination</b> — confident but incorrect/fabricated output, the defining limitation of generative models covered in Domain 2.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 3 — Fundamentals of AI and ML</h4>
+        <p><i>"A retailer wants to group customers into segments based on purchasing behavior, with no predefined categories. Which ML approach fits?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> classification — requires predefined labeled categories, which the scenario says don't exist.</li>
+          <li><b>Eliminate:</b> regression — predicts a continuous number, not a group assignment.</li>
+          <li><b>Correct:</b> <b>clustering</b>, an unsupervised learning technique that groups similar items without predefined labels — exactly "segment with no predefined categories."</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 4 — Guidelines for Responsible AI</h4>
+        <p><i>"A company wants to check whether its trained fraud-detection model performs equally well across different age groups before deploying it. Which AWS service should it use?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> Amazon Bedrock Guardrails — filters live content/topics at inference time in GenAI applications; doesn't analyze a trained model's fairness across demographic subgroups.</li>
+          <li><b>Eliminate:</b> SageMaker Model Monitor — watches for data/quality drift after deployment, not pre-deployment subgroup bias analysis.</li>
+          <li><b>Correct:</b> <b>Amazon SageMaker Clarify</b> — purpose-built to detect bias in training data and model predictions across defined groups, plus explain feature attribution.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 5 — Security, Compliance and Governance</h4>
+        <p><i>"An organization's AI application calls Amazon Bedrock from within a VPC and must ensure inference traffic never traverses the public internet. What should it configure?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> AWS Shield — DDoS protection, unrelated to keeping traffic off the public internet, and explicitly out of scope for this exam.</li>
+          <li><b>Eliminate:</b> Amazon Macie — discovers sensitive data in S3, doesn't control network paths.</li>
+          <li><b>Correct:</b> a <b>VPC interface endpoint (AWS PrivateLink)</b> for Bedrock — keeps the API traffic on the AWS private network instead of routing over the internet.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 6 — Applications of Foundation Models</h4>
+        <p><i>"A developer wants a generated response to be more focused and deterministic, with less creative variation between runs on the same prompt. Which inference parameter should they lower?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> context window / input length — controls how much text fits in a prompt, not output randomness.</li>
+          <li><b>Eliminate:</b> token count limit — caps response length, not its variability.</li>
+          <li><b>Correct:</b> <b>temperature</b> — lowering it makes output more deterministic and focused; raising it increases creativity/variation.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 7 — Fundamentals of GenAI</h4>
+        <p><i>"A company is comparing two Bedrock-hosted foundation models for a chat application and wants to reduce cost on repeated calls that reuse the same long system prompt. Which capability should it use?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> fine-tuning — solves a customization problem, not a per-call cost/latency problem for a repeated prompt prefix.</li>
+          <li><b>Eliminate:</b> reducing the context window — not a capability the developer chooses per-call; it's a fixed model property.</li>
+          <li><b>Correct:</b> <b>prompt caching</b> — reuses the already-processed portion of a repeated prompt prefix, cutting token cost and latency on subsequent calls.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 8 — Guidelines for Responsible AI</h4>
+        <p><i>"A model performs very well on its training data but poorly on new, unseen data in production. What is this called, and what underlying problem does it indicate?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> underfitting — describes poor performance on <i>both</i> training and new data, the opposite pattern.</li>
+          <li><b>Eliminate:</b> demographic bias — describes unequal treatment of groups, not a training/generalization gap.</li>
+          <li><b>Correct:</b> <b>overfitting</b> (high variance) — the model memorized training data, including its noise, and failed to generalize.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 9 — Security, Compliance and Governance</h4>
+        <p><i>"A security team is worried an attacker could embed hidden instructions inside a document that gets retrieved by their RAG application, causing the model to ignore its original instructions. What is this attack called?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> model poisoning — corrupts training data itself, a different (though related) attack than manipulating retrieved content at inference time.</li>
+          <li><b>Eliminate:</b> data leakage — describes sensitive information surfacing in output, not an attacker's instructions being followed.</li>
+          <li><b>Correct:</b> <b>prompt injection</b> — malicious instructions embedded in input (including retrieved RAG content) attempting to override the system prompt.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h4>Example 10 — Fundamentals of AI and ML</h4>
+        <p><i>"A company needs to score a very large historical dataset overnight, with no requirement for a live, always-on endpoint. Which inference type minimizes cost?"</i></p>
+        <ul>
+          <li><b>Eliminate:</b> real-time inference — requires a persistent endpoint incurring cost even when idle, unnecessary for an overnight job.</li>
+          <li><b>Eliminate:</b> asynchronous inference — designed for large individual payloads processed one at a time via a queue, not the most efficient fit for scoring an entire large dataset together.</li>
+          <li><b>Correct:</b> <b>batch inference</b> — processes the whole dataset together with no live endpoint required, minimizing cost for exactly this offline, non-interactive use case.</li>
+        </ul>
+      </div>
+      <p class="backtop"><a href="#top">↑ back to top</a></p>
+    </section>
+
+    <div class="footer">
+      <p><b>Sources:</b> the official AIF-C01 exam guide and its domain/task-statement pages and in-scope/out-of-scope service lists (docs.aws.amazon.com), the AWS Certified AI Practitioner product page (aws.amazon.com), and study-material recommendations synthesized from r/AWSCertifications pass write-ups, AWS Skill Builder, freeCodeCamp, and Tutorials Dojo. Always verify service capabilities &amp; pricing against current AWS docs before the exam — figures here are study aids, not guarantees.</p>
+      <p>Built as a personal study aid for the AWS Certified AI Practitioner (AIF-C01) exam. Not affiliated with or endorsed by AWS.</p>
+    </div>
+    <p class="backtop"><a href="#top">↑ back to top</a></p>
+
+  </main>
+</div>
+<a id="top"></a>
+<script>
+  // Scrollspy: highlight the TOC link for the section currently in view.
+  (function(){
+    var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+    var map = {};
+    tocLinks.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if(el) map[id] = a;
+    });
+    var ids = Object.keys(map);
+    function onScroll(){
+      var pos = window.scrollY + 120;
+      var currentId = ids[0];
+      for(var i=0;i<ids.length;i++){
+        var el = document.getElementById(ids[i]);
+        if(el && el.offsetTop <= pos) currentId = ids[i];
+      }
+      tocLinks.forEach(function(a){ a.classList.remove('active'); });
+      if(map[currentId]){
+        map[currentId].classList.add('active');
+        // keep active link visible in the sidebar
+        var sb = document.getElementById('sidebar');
+        var link = map[currentId];
+        var lt = link.offsetTop, lb = lt + link.offsetHeight;
+        if(lt < sb.scrollTop || lb > sb.scrollTop + sb.clientHeight){
+          sb.scrollTop = lt - sb.clientHeight/2;
+        }
+      }
+    }
+    var ticking=false;
+    window.addEventListener('scroll',function(){
+      if(!ticking){ window.requestAnimationFrame(function(){onScroll();ticking=false;}); ticking=true; }
+    });
+    onScroll();
+  })();
+</script>
+</body>
+</html>

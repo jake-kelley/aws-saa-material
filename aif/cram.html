@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIF-C01 — Cram Jam (1-page)</title>
+<link rel="stylesheet" href="../assets/cram.css">
+</head>
+<body class="theme-aws">
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <h1>⚡ AWS AIF-C01 — Cram Jam</h1>
+      <div class="sub">Last-minute dense recall sheet · read fast, stash in memory. Not a substitute for the <a href="index.html" style="color:#fff;text-decoration:underline;">full guide</a>.</div>
+    </div>
+    <div class="meta">
+      <b>65 Q</b> · 90 min · pass <b>700</b>/1000<br>
+      50 scored + 15 unscored · $100 · 3-yr valid<br>
+      AI/ML 20% · GenAI 24% · FM Apps 28% · Resp AI 14% · Security 14%
+    </div>
+    <div class="btns">
+      <a class="btn ghost" href="index.html">Full guide</a>
+      <button class="btn" onclick="window.print()">Print</button>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <div class="box">
+      <h2>Domain Weights</h2>
+      <table class="mini">
+        <tr><th>Domain</th><th>%</th></tr>
+        <tr><td>1 · Fundamentals of AI and ML</td><td><b>20</b></td></tr>
+        <tr><td>2 · Fundamentals of Generative AI</td><td><b>24</b></td></tr>
+        <tr><td>3 · Applications of Foundation Models</td><td><b>28</b></td></tr>
+        <tr><td>4 · Guidelines for Responsible AI</td><td><b>14</b></td></tr>
+        <tr><td>5 · Security, Compliance, and Governance for AI Solutions</td><td><b>14</b></td></tr>
+      </table>
+      <p>Compensatory scoring — pass the whole exam, not each domain. No penalty for guessing. Question types: multiple choice, multiple response (all-or-nothing), ordering, matching.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">AI vs ML vs DL vs GenAI</h2>
+      <ul>
+        <li><b>AI</b> = broadest field, machines performing tasks that normally need human intelligence.</li>
+        <li><b>ML</b> = subset of AI, systems learn patterns from data instead of explicit rules.</li>
+        <li><b>Deep Learning</b> = subset of ML, multi-layer neural networks, needs lots of data + compute.</li>
+        <li><b>GenAI</b> = subset of DL, models (often <b>foundation models</b>) that generate new content: text, image, code, audio.</li>
+        <li><b>Foundation Model</b> = huge model pretrained on broad data, adaptable to many downstream tasks.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Learning Types</h2>
+      <table class="mini">
+        <tr><th>Type</th><th>What / example</th></tr>
+        <tr><td><b>Supervised</b></td><td>labeled data → classification (spam/not-spam) or regression (predict price)</td></tr>
+        <tr><td><b>Unsupervised</b></td><td>no labels → clustering (customer segmentation), dim reduction</td></tr>
+        <tr><td><b>Reinforcement</b></td><td>agent + reward signal → game playing, RLHF for FM alignment</td></tr>
+      </table>
+      <p>Classification = discrete label. Regression = continuous number. Clustering = group similar unlabeled points.</p>
+    </div>
+
+    <div class="box">
+      <h2>Training / Fit / Bias-Variance</h2>
+      <ul>
+        <li><b>Training</b> = model learns weights from data. <b>Inference</b> = trained model produces predictions on new input.</li>
+        <li><b>Overfitting</b> = memorizes training data, fails on new data. Fix: more data, regularization, simpler model, dropout, early stopping.</li>
+        <li><b>Underfitting</b> = too simple, misses patterns even in training data. Fix: more features, bigger/complex model, train longer.</li>
+        <li><b>High bias</b> = systematic error, underfits. <b>High variance</b> = overreacts to training data noise, overfits. Fix bias → more complex model. Fix variance → more data / regularization.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>FM Vocabulary</h2>
+      <ul>
+        <li><b>Tokens</b> = chunks of text (word/sub-word) the model processes; billing + limits are per-token.</li>
+        <li><b>Embeddings</b> = numeric vector representation capturing semantic meaning, used for similarity search.</li>
+        <li><b>Context window</b> = max tokens (input + output) the model can consider at once.</li>
+        <li><b>Temperature</b> = randomness knob; low = deterministic/focused, high = creative/diverse.</li>
+        <li><b>Top-k</b> = sample from the k most likely next tokens. <b>Top-p</b> (nucleus) = sample from smallest set whose cumulative probability ≥ p.</li>
+        <li><b>Hallucination</b> = model states confident but false/unfounded output; mitigate with RAG, grounding, lower temperature, Guardrails.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Customization Ladder (cheap → expensive)</h2>
+      <table class="mini">
+        <tr><th>Approach</th><th>When</th></tr>
+        <tr><td><b>Prompt engineering</b></td><td>fastest, no training, reshape instructions/examples</td></tr>
+        <tr><td><b>RAG</b></td><td>need current/proprietary facts, cite sources, reduce hallucination</td></tr>
+        <tr><td><b>Fine-tuning</b></td><td>need consistent style/format/domain behavior, have labeled examples</td></tr>
+        <tr><td><b>Continued pre-training</b></td><td>large unlabeled domain corpus, teach new domain knowledge broadly</td></tr>
+        <tr><td><b>Train from scratch</b></td><td>rare, huge cost, only when nothing existing fits (highly specialized/proprietary)</td></tr>
+      </table>
+      <div class="warn">Highest-yield table on the exam. Read scenario for "needs facts to stay current" (RAG) vs "needs a different tone/format every time" (fine-tune).</div>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Prompt Engineering</h2>
+      <ul>
+        <li><b>Zero-shot</b> = ask directly, no examples. <b>Few-shot</b> = give a handful of example input/output pairs.</li>
+        <li><b>Chain-of-thought</b> = ask model to reason step by step before answering; improves multi-step/logic tasks.</li>
+        <li><b>Prompt templates</b> = reusable structured prompt with variable slots for consistency at scale.</li>
+        <li><b>Negative prompting</b> = tell the model what to avoid / not include in the output.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Amazon Bedrock</h2>
+      <ul>
+        <li>Fully managed, serverless access to multiple <b>foundation models</b> from AWS + 3rd parties (Anthropic Claude, Meta Llama, Amazon Nova/Titan, etc.) via one API.</li>
+        <li><b>Model access</b> = request/enable specific FMs per account before use.</li>
+        <li><b>Agents</b> = orchestrate multi-step tasks, call APIs/Lambda, use a reasoning loop.</li>
+        <li><b>Knowledge Bases</b> = managed RAG: ingest docs, chunk, embed, store in a vector DB, retrieve at query time.</li>
+        <li><b>Guardrails</b> = policy layer to filter harmful content, PII, topics, and block prompt attacks.</li>
+        <li><b>Model Evaluation</b> = automatic or human-based comparison of FM outputs on your data/metrics.</li>
+        <li><b>On-demand</b> = pay per token, no commitment. <b>Provisioned Throughput</b> = reserved capacity, $/hr commitment, needed for high sustained volume or custom/fine-tuned models.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Amazon SageMaker AI</h2>
+      <ul>
+        <li><b>Studio</b> = IDE for the full ML lifecycle (build/train/deploy).</li>
+        <li><b>JumpStart</b> = hub of pretrained models + prebuilt solutions, one-click deploy/fine-tune.</li>
+        <li><b>Canvas</b> = no-code visual ML for business analysts.</li>
+        <li><b>Data Wrangler</b> = visual data prep/cleaning/feature transforms.</li>
+        <li><b>Ground Truth</b> = data labeling (human + automated) to build training sets.</li>
+        <li><b>Clarify</b> = detect bias in data/models and explain predictions (feature attribution).</li>
+        <li><b>Model Monitor</b> = detect data/model drift and quality decay in production.</li>
+        <li><b>Feature Store</b> = central repo of reusable ML features for training + inference consistency.</li>
+        <li><b>Model Cards</b> = document a model's intended use, training data, performance, and limitations.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Managed AI Services (by input type)</h2>
+      <table class="mini">
+        <tr><th>Input</th><th>Service · does</th></tr>
+        <tr><td>Text</td><td><b>Comprehend</b> — NLP: entities, sentiment, PII, key phrases</td></tr>
+        <tr><td>Documents</td><td><b>Textract</b> — extract text/forms/tables from scans</td></tr>
+        <tr><td>Images/video</td><td><b>Rekognition</b> — object/face/moderation detection</td></tr>
+        <tr><td>Speech → text</td><td><b>Transcribe</b></td></tr>
+        <tr><td>Text → speech</td><td><b>Polly</b></td></tr>
+        <tr><td>Language</td><td><b>Translate</b></td></tr>
+        <tr><td>Conversational bot</td><td><b>Lex</b> — voice/text chatbots</td></tr>
+        <tr><td>Recommendations</td><td><b>Personalize</b></td></tr>
+        <tr><td>AWS-built FM family</td><td><b>Amazon Nova</b> — text/image/video FMs in Bedrock</td></tr>
+        <tr><td>Agent runtime at scale</td><td><b>Bedrock AgentCore</b> — deploy/operate agents</td></tr>
+        <tr><td>Build agents in code</td><td><b>Strands Agents</b> (SDK) · <b>Kiro</b> (agentic IDE)</td></tr>
+        <tr><td>Modernize/migrate workloads</td><td><b>AWS Transform</b></td></tr>
+        <tr><td>BI &amp; dashboards over data</td><td><b>Amazon Quick</b></td></tr>
+        <tr><td>Assistant / business Q&amp;A / coding</td><td><b>Amazon Q</b> (Business / Developer)</td></tr>
+      </table>
+      <p class="warn"><b>Not on the AIF-C01 in-scope list:</b> Kendra, Forecast, Fraud Detector, Augmented AI (A2I). They appear in older AIF study material; the current exam guide dropped them.</p>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Which Service for Which Job</h2>
+      <ul>
+        <li>"extract text from scanned invoice/form" → <b>Textract</b></li>
+        <li>"understand sentiment / entities in reviews" → <b>Comprehend</b></li>
+        <li>"search across internal enterprise documents" → <b>Amazon Q Business</b></li>
+        <li>"build my own RAG app with any FM" → <b>Bedrock Knowledge Bases</b></li>
+        <li>"recommend products to a shopper" → <b>Personalize</b></li>
+        <li>"deploy and operate an AI agent at scale" → <b>Bedrock AgentCore</b></li>
+        <li>"assistant answering questions about my company data" → <b>Amazon Q Business</b></li>
+        <li>"AI pair programmer in my IDE" → <b>Amazon Q Developer</b></li>
+        <li>"no-code ML for a business analyst" → <b>SageMaker Canvas</b></li>
+        <li>"detect bias / explain a model's prediction" → <b>SageMaker Clarify</b></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>RAG Pipeline &amp; Vector Stores</h2>
+      <p><b>Pipeline:</b> ingest docs → chunk → embed (embedding model) → store vectors → user query embedded → similarity search retrieves relevant chunks → chunks + query sent to FM as context → grounded answer.</p>
+      <table class="mini">
+        <tr><th>Vector store</th><th>Note</th></tr>
+        <tr><td><b>OpenSearch Serverless</b></td><td>common Bedrock KB default, managed vector search</td></tr>
+        <tr><td><b>Aurora (pgvector)</b></td><td>vectors alongside relational data</td></tr>
+        <tr><td><b>Neptune Analytics</b></td><td>graph + vector similarity</td></tr>
+        <tr><td><b>DocumentDB</b></td><td>vector search on document/JSON data</td></tr>
+        <tr><td><b>OpenSearch Service</b></td><td>the provisioned sibling; you manage the domain</td></tr>
+        <tr><td><b>ElastiCache</b></td><td>in-memory, low-latency vector search</td></tr>
+      </table>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Evaluation Metrics</h2>
+      <ul>
+        <li><b>Classical ML:</b> Accuracy (overall correct), Precision (of predicted positives, how many right — false-positive cost), Recall (of actual positives, how many caught — false-negative cost), F1 (harmonic mean of P/R), AUC-ROC (ranking quality across thresholds).</li>
+        <li><b>GenAI text:</b> BLEU (n-gram overlap, translation), ROUGE (recall-oriented overlap, summarization), BERTScore (semantic similarity via embeddings), Perplexity (how "surprised" the model is — lower is more confident/fluent).</li>
+        <li><b>Business metrics:</b> user satisfaction, task completion rate, cost per inference, latency, adoption/conversion — tie model choice back to business value, not just benchmark scores.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Responsible AI</h2>
+      <ul>
+        <li><b>Bias</b> = systematic skew in data/model favoring/disfavoring a group. <b>Fairness</b> = mitigating that skew across outcomes.</li>
+        <li><b>Explainability</b> = why did the model make THIS decision (feature attribution, SHAP-style). <b>Interpretability</b> = how the model works overall (simpler models are inherently more interpretable).</li>
+        <li><b>AI Service Cards</b> = AWS-published transparency docs for its own AI services (intended use, limitations). <b>Model Cards</b> = you document your own model similarly.</li>
+        <li><b>SageMaker Clarify</b> = detects bias pre/post-training and explains predictions.</li>
+        <li><b>Bedrock Guardrails filters:</b> denied topics, content filters (hate/violence/insults/sexual), word filters, PII redaction, contextual grounding checks (reduce hallucination).</li>
+        <li><b>Human review</b> = keep a human in the loop on low-confidence or sensitive predictions; <b>SageMaker Ground Truth</b> is the in-scope labeling/review path.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Security &amp; Governance</h2>
+      <ul>
+        <li><b>IAM</b> = least-privilege access to Bedrock/SageMaker APIs and models.</li>
+        <li><b>KMS</b> = encrypt training data, model artifacts, endpoints at rest.</li>
+        <li><b>PrivateLink / VPC endpoints</b> = keep Bedrock/SageMaker traffic off the public internet.</li>
+        <li><b>CloudTrail</b> = audit who invoked which model/API when.</li>
+        <li><b>Macie</b> = discover PII in S3 data used for training/RAG.</li>
+        <li><b>Data residency</b> = choose Region to keep data/processing within required geography.</li>
+        <li><b>Prompt injection / jailbreak</b> = malicious input tries to override system instructions or extract hidden data — mitigate with Guardrails, input validation, least-privilege tool access for Agents.</li>
+        <li><b>Model poisoning</b> = attacker corrupts training data to bias/backdoor the model — mitigate with data validation, provenance, access control on training pipelines.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Compliance Frameworks</h2>
+      <ul>
+        <li><b>ISO 42001</b> = AI management system standard.</li>
+        <li><b>NIST AI RMF</b> = US risk management framework for trustworthy AI.</li>
+        <li><b>EU AI Act</b> = risk-tiered EU regulation on AI systems.</li>
+        <li><b>GDPR</b> = EU data protection/privacy, relevant when AI processes personal data.</li>
+        <li><b>AWS Config</b> = track resource configuration/compliance over time.</li>
+        <li><b>Audit Manager</b> = continuously collect evidence for audits.</li>
+        <li><b>Artifact</b> = on-demand access to AWS's own compliance reports/agreements.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2 class="alt">Cost Levers</h2>
+      <ul>
+        <li><b>Model choice</b> = smaller/cheaper model when task allows; don't over-provision capability.</li>
+        <li><b>Token count</b> = shorter prompts/outputs = lower cost; trim unnecessary context.</li>
+        <li><b>Provisioned vs on-demand</b> = provisioned for steady high volume, on-demand for spiky/light use.</li>
+        <li><b>Batch inference</b> = cheaper for large non-real-time workloads vs real-time endpoints.</li>
+        <li><b>Caching</b> = reuse repeated prompt/response pairs to skip re-inference.</li>
+        <li><b>Small vs large model</b> = route simple tasks to a small/fast model, reserve large FM for complex reasoning.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Top Traps</h2>
+      <div class="warn">
+        RAG (fresh/proprietary facts, no retrain) vs fine-tuning (new style/behavior, needs labeled data) · Bedrock (managed FM API, no infra) vs SageMaker (full custom ML build/train/deploy control) · Amazon Q Business (org knowledge assistant) vs Q Developer (code assistant) · Amazon Q Business (managed assistant over your data, minimal setup) vs Bedrock Knowledge Bases (you choose FM, chunking and vector store) · Comprehend (analyze existing text) vs Textract (extract text from documents/images) · Personalize (recommendations) vs Bedrock AgentCore (running agents, not predicting) · explainability (why this output) vs interpretability (how the model works overall)
+      </div>
+      <div class="tip">Read the <b>last sentence first</b>: "least operational overhead," "most cost-effective," "without retraining" — that qualifier picks the winner between two right-looking answers.</div>
+    </div>
+
+  </div>
+
+  <div class="footnote">Cram Jam · AWS AIF-C01 · pairs with the full study guide · verify limits/pricing against current AWS docs · not affiliated with AWS.</div>
+</div>
+</body>
+</html>
+
