@@ -12,7 +12,6 @@ A personal, research-backed hub of exam study guides — each with a high-level 
 | AWS AI Practitioner | AIF-C01 | [guide](aif/index.html) | [cram](aif/cram.html) |
 | AWS Solutions Architect – Associate | SAA-C03 | [guide](saa/index.html) | [cram](saa/cram.html) |
 | AWS Security – Specialty | SCS-C03 | [guide](scs/index.html) | [cram](scs/cram.html) |
-| NVIDIA AI Infrastructure and Operations | NCA-AIIO | [guide](nvidia-aiio/index.html) | [cram](nvidia-aiio/cram.html) |
 | Claude Certified Associate | CCAO-F | [guide](claude-associate/index.html) | [cram](claude-associate/cram.html) |
 | Claude Certified Developer | CCDV-F | [guide](claude-developer/index.html) | [cram](claude-developer/cram.html) |
 | Claude Certified Architect | CCAR-F | [guide](claude-architect/index.html) | [cram](claude-architect/cram.html) |
@@ -47,7 +46,6 @@ study-materials/
 ├── aif/
 ├── saa/
 ├── scs/
-├── nvidia-aiio/
 ├── claude-associate/
 ├── claude-developer/
 ├── claude-architect/
@@ -67,7 +65,6 @@ Guides are compiled from official exam guides/objectives and community consensus
 - **Terraform Associate 004** is built against Terraform 1.12.
 - **Security+ SY0-701** domain weightings and objectives were verified verbatim against the official CompTIA objectives PDF.
 - **AWS AI Practitioner (AIF-C01)** domain titles and weightings were verified verbatim against the official AWS exam guide (`docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/`): Fundamentals of AI and ML 20%, Fundamentals of GenAI 24%, Applications of Foundation Models 28%, Guidelines for Responsible AI 14%, Security/Compliance/Governance for AI Solutions 14%. 65 questions (50 scored + 15 unscored), 90 minutes, 700/1000 to pass, $100, valid 3 years, cross-checked against the AWS certification product page. The generative-AI service surface moves faster than any other area in this repo, so treat the Bedrock and SageMaker AI feature lists as a snapshot and re-check them against AWS docs before the exam.
-- **NVIDIA NCA-AIIO** question count (50), duration (one hour), price ($125), two-year validity and the three topic weights (Essential AI Knowledge 38%, AI Infrastructure 40%, AI Operations 22%) come from NVIDIA's own certification page. **NVIDIA does not publish a passing score** and reports the result as pass/fail only; the ~70% figure circulating on training sites is a community estimate. Several of those sites also list a 90-minute limit, which contradicts NVIDIA's own "one hour" - trust NVIDIA.
 - **The three Claude certifications (CCAO-F, CCDV-F, CCAR-F)** are built from Anthropic's own exam guide PDFs, which are linked publicly from the partner academy certifications page and need no login. All three share the same shape: **120 minutes, scaled score of 720 on a 100-1,000 scale, 12-month validity**, multiple-choice and multiple-response items, proctored online or at a test center, scheduled through Pearson VUE, with percent-correct by domain on the score report. Item counts and fees differ: Associate 60 items / $99, Developer 53 items / $125, Architect 60 items / $125. Official blueprints:
   - **CCAO-F**: Prompting and Task Execution 14%, Output Evaluation and Validation 21%, Product and Model Selection 12%, Workflow Integration and Solution Design 16%, Configuration and Knowledge Management 12%, Governance/Risk/Responsible Use 15%, Troubleshooting and Optimization 10%.
   - **CCDV-F**: Agents and Workflows 14.7%, Applications and Integration 33.1%, Claude Code 3.1%, Eval/Testing/Debugging 2.6%, Model Selection and Optimization 16.8%, Prompt and Context Engineering 11.0%, Security and Safety 8.1%, Tools and MCPs 10.6%.
